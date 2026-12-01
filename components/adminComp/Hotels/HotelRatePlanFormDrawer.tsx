@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { FiSave } from "react-icons/fi";
 import { toast } from "sonner";
 import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { useAdminLanguageToggle } from "@/features/i18n/useAdminLanguageToggle";
+import LanguageToggleButton from "@/components/adminComp/Common/LanguageToggleButton";
+import CollapsibleLanguageSection from "@/components/adminComp/Common/CollapsibleLanguageSection";
 import {
   createEmptyRatePlanTranslation,
   RatePlanTranslationInput,
@@ -35,6 +38,7 @@ export default function HotelRatePlanFormDrawer({
   onSuccess,
 }: HotelRatePlanFormDrawerProps) {
   const isEdit = Boolean(ratePlanId);
+  const { showAllLanguages, toggleLanguages } = useAdminLanguageToggle();
 
   const [name, setName] = useState<RatePlanTranslationInput>(
     createEmptyRatePlanTranslation()
@@ -157,22 +161,23 @@ export default function HotelRatePlanFormDrawer({
     >
       <form onSubmit={handleSubmit} className="space-y-6 pb-6">
         <div className="space-y-4">
-          <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
-            Rate Plan Name &amp; Description Across Languages
-          </label>
+          <div>
+            <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+              Rate Plan Name &amp; Description
+            </label>
+            <p className="text-[11px] text-[#888888] mt-0.5">
+              English is required. Other languages are optional and will fallback to English if left blank.
+            </p>
+          </div>
 
           <div className="space-y-4">
-            {TRIP_TYPE_LANGUAGES.map((lang) => {
+            {TRIP_TYPE_LANGUAGES.filter(lang => lang.code === "EN").map((lang) => {
               const key = lang.code.toLowerCase() as keyof RatePlanTranslationInput;
-              const isEn = lang.code === "EN";
 
               return (
                 <div
                   key={lang.code}
-                  className={`p-4 rounded-2xl border space-y-3 ${isEn
-                    ? "border-[#013E51]/20 bg-[#FAF7F2]/50 ring-1 ring-[#013E51]/10"
-                    : "border-gray-200 bg-white"
-                    }`}
+                  className="p-4 rounded-2xl border space-y-3 border-[#013E51]/20 bg-[#FAF7F2]/50 ring-1 ring-[#013E51]/10"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
@@ -180,29 +185,98 @@ export default function HotelRatePlanFormDrawer({
                       <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
                         {lang.code}
                       </span>
-                      <span>{lang.label}</span>
-                      {isEn && <span>*</span>}
+                      <span>{lang.label} *</span>
                     </span>
-                    {!isEn && (
-                      <span className="text-[10px] text-gray-400 font-medium">
-                        Auto-falls back to EN
-                      </span>
-                    )}
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-[11px] font-bold text-gray-600 block">
-                      Plan Name ({lang.code}) {isEn ? "*" : ""}
+                      Plan Name ({lang.code}) *
                     </label>
                     <input
                       type="text"
-                      required={isEn}
+                      required
                       value={name[key] || ""}
                       onChange={(e) => handleNameChange(key, e.target.value)}
-                      placeholder={`e.g. Deluxe Sea View Room - Bed & Breakfast (${lang.code})...`}
+                      placeholder={`e.g. Deluxe Sea View Room - Bed & Breakfast...`}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
                     />
                   </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-bold text-gray-600 block">
+                      Detailed Description ({lang.code}) *
+                    </label>
+                    <textarea
+                      rows={2}
+                      required
+                      value={description[key] || ""}
+                      onChange={(e) => handleDescriptionChange(key, e.target.value)}
+                      placeholder={`Detailed description for this plan...`}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+
+            <LanguageToggleButton
+              isExpanded={showAllLanguages}
+              onToggle={toggleLanguages}
+              hiddenLanguageCount={4}
+            />
+
+            <CollapsibleLanguageSection isExpanded={showAllLanguages}>
+              {TRIP_TYPE_LANGUAGES.filter(lang => lang.code !== "EN").map((lang) => {
+                const key = lang.code.toLowerCase() as keyof RatePlanTranslationInput;
+
+                return (
+                  <div
+                    key={lang.code}
+                    className="p-4 rounded-2xl border space-y-3 border-gray-200 bg-white"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
+                        <LanguageFlag code={lang.code} size="sm" />
+                        <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
+                          {lang.code}
+                        </span>
+                        <span>{lang.label}</span>
+                      </span>
+                      <span className="text-[10px] px-2 py-1 rounded-md bg-blue-50 text-blue-600 font-medium">
+                        Optional - Auto-falls back to EN
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-bold text-gray-600 block">
+                        Plan Name ({lang.code})
+                      </label>
+                      <input
+                        type="text"
+                        value={name[key] || ""}
+                        onChange={(e) => handleNameChange(key, e.target.value)}
+                        placeholder={`e.g. Deluxe Sea View Room - Bed & Breakfast (${lang.code})...`}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-bold text-gray-600 block">
+                        Detailed Description ({lang.code})
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={description[key] || ""}
+                        onChange={(e) => handleDescriptionChange(key, e.target.value)}
+                        placeholder={`Detailed description for this plan in ${lang.label.split(" ")[0]}...`}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </CollapsibleLanguageSection>
 
                   <div className="space-y-1.5">
                     <label className="text-[11px] font-bold text-[#013E51] block">

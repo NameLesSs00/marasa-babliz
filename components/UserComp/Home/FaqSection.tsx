@@ -3,192 +3,109 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiPlus, FiMinus } from "react-icons/fi";
+import { FiArrowRight, FiMinus, FiPlus } from "react-icons/fi";
+import { GiSeaTurtle } from "react-icons/gi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useFaqList } from "@/features/faq/useFaq";
 import { QuestionItem } from "@/models/question";
 
-const VALID_API_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
-type ApiLang = (typeof VALID_API_LANGS)[number];
-
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-function getValidApiLang(locale: string): ApiLang {
-  const code = locale.toLowerCase().slice(0, 2);
-  if (VALID_API_LANGS.includes(code as ApiLang)) {
-    return code as ApiLang;
-  }
-  return "en";
-}
-
 export default function FaqSection() {
-  const { locale, dictionary: dict } = useLocale();
+  const { locale } = useLocale();
   const shouldReduce = useReducedMotion();
-  const apiLang = getValidApiLang(locale);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   const { data, isLoading, isError } = useFaqList(
     { PageNumber: 1, PageSize: 50 },
-    apiLang
+    "en"
   );
-
-  const rawQuestions: QuestionItem[] = data?.data ?? [];
-
-  // Filter questions with valid translations; do not invent or fall back to English
-  const questions = rawQuestions.filter(
-    (q) => Boolean(q.text && q.text.trim() && q.answer && q.answer.trim())
+  const questions = (data?.data ?? []).filter(
+    (question: QuestionItem) => Boolean(question.text?.trim() && question.answer?.trim())
   );
-
-  const toggleAccordion = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  const showSkeleton = isLoading;
-  const showEmpty = !isLoading && !isError && questions.length === 0;
-  const showItems = !isLoading && !isError && questions.length > 0;
 
   return (
-    <section id="faq" className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#F7EDE1] overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.85fr] gap-10 lg:gap-14 xl:gap-20 items-start">
-          {/* Left Column: Heading, Subtitle & CTA */}
-          <div className="lg:sticky lg:top-28">
-            <motion.span
-              initial={shouldReduce ? undefined : { opacity: 0, y: 20 }}
-              whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, ease: BRAND_EASE }}
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#708A93] mb-2 sm:mb-3"
+    <section id="faq" className="relative overflow-hidden bg-[#FFF6E8] py-16 sm:py-20 lg:py-24">
+      <div className="relative mx-auto grid w-[calc(100%_-_36px)] max-w-[1320px] grid-cols-1 gap-10 lg:w-[calc(100%_-_56px)] lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+        <div className="relative">
+          <p className="flex items-center gap-2 font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.2em] text-[#087EA5]">
+            <span className="h-px w-6 bg-[#087EA5]" /> FAQs
+          </p>
+          <h2 className="mt-4 font-[family-name:var(--font-cormorant)] text-4xl font-bold leading-[0.96] text-[#102C4C] sm:text-5xl lg:text-6xl">
+            Before you take the plunge.
+          </h2>
+          <p className="mt-5 max-w-sm font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#4C6577] sm:text-base">
+            Answers to common questions about planning your next Egypt adventure.
+          </p>
+          <div className="mt-7 max-w-sm rounded-[14px] bg-[#E7F8FA] p-7 sm:p-8">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102C4C]">
+              Still have questions?
+            </h3>
+            <p className="mt-2 font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#4C6577]">
+              Tell us about the trip you have in mind.
+            </p>
+            <Link
+              href={`/${locale}/contact`}
+              className="mt-5 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#087DA5] px-6 py-3 font-[family-name:var(--font-lato)] text-sm font-bold text-white transition hover:bg-[#075F7D]"
             >
-              {dict.homePage.faq.eyebrow}
-            </motion.span>
-
-            <motion.h2
-              initial={shouldReduce ? undefined : { opacity: 0, y: 20 }}
-              whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: 0.08, ease: BRAND_EASE }}
-              className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[48px] xl:text-[54px] font-bold text-[#013E51] leading-[1.12] mb-4 sm:mb-5"
-            >
-              {dict.homePage.faq.heading}
-            </motion.h2>
-
-            <motion.p
-              initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
-              whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: 0.1, ease: BRAND_EASE }}
-              className="font-[family-name:var(--font-lato)] text-xs sm:text-sm lg:text-base text-[#013E51]/75 font-normal leading-relaxed mb-7 sm:mb-9 max-w-sm"
-            >
-              {dict.homePage.faq.subtitle}
-            </motion.p>
-
-            <motion.div
-              initial={shouldReduce ? undefined : { opacity: 0, y: 12 }}
-              whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: 0.2, ease: BRAND_EASE }}
-            >
-              <Link
-                href={`/${locale}/contact`}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 sm:px-9 sm:py-4 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#024f68] transition-colors text-center"
-              >
-                {dict.homePage.faq.contactUs}
-              </Link>
-            </motion.div>
-          </div>
-
-          {/* Right Column: Accordion List */}
-          <div className="space-y-3.5 sm:space-y-4">
-            {/* Loading Skeletons */}
-            {showSkeleton &&
-              Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="bg-white rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_4px_14px_0px_#013E510D] animate-pulse"
-                >
-                  <div className="p-5 sm:p-6 lg:px-7">
-                    <div className="h-5 bg-gray-200 rounded-lg w-3/4" />
-                  </div>
-                </div>
-              ))}
-
-            {/* Error State */}
-            {isError && !isLoading && (
-              <div className="bg-white rounded-[20px] sm:rounded-[24px] p-6 shadow-[0px_4px_14px_0px_#013E510D] text-center">
-                <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888]">
-                  Unable to load questions at this time.
-                </p>
-              </div>
-            )}
-
-            {/* Empty State */}
-            {showEmpty && (
-              <div className="bg-white rounded-[20px] sm:rounded-[24px] p-8 sm:p-10 shadow-[0px_4px_14px_0px_#013E510D] text-center">
-                <p className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] mb-2">
-                  No questions have been added yet.
-                </p>
-                <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888]">
-                  Check back soon or reach out to us directly.
-                </p>
-              </div>
-            )}
-
-            {/* Accordion Items from Questions API */}
-            {showItems &&
-              questions.map((item, index) => {
-                const isOpen = openIndex === index;
-                return (
-                  <motion.div
-                    key={item.id}
-                    initial={shouldReduce ? undefined : { opacity: 0, y: 20 }}
-                    whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{
-                      duration: 0.5,
-                      delay: shouldReduce ? 0 : index * 0.08,
-                      ease: BRAND_EASE,
-                    }}
-                    className="bg-white rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_4px_14px_0px_#013E510D] transition-all duration-300"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleAccordion(index)}
-                      aria-expanded={isOpen}
-                      className="w-full text-left p-5 sm:p-6 lg:px-7 flex items-center justify-between gap-4 cursor-pointer group"
-                    >
-                      <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] leading-snug group-hover:text-[#E8B34A] transition-colors">
-                        {item.text}
-                      </span>
-
-                      <span className="shrink-0 flex items-center justify-center w-7 h-7">
-                        {isOpen ? (
-                          <FiMinus className="text-[#E07A5F] text-xl" />
-                        ) : (
-                          <FiPlus className="text-gray-400 group-hover:text-[#013E51] transition-colors text-xl" />
-                        )}
-                      </span>
-                    </button>
-
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: BRAND_EASE }}
-                        className="px-5 pb-5 sm:px-7 sm:pb-6 pt-0"
-                      >
-                        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/75 leading-relaxed">
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </motion.div>
-                );
-              })}
+              <span>Ask about a trip</span>
+              <FiArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
+
+        <div className="border-t border-[#DBE8ED]">
+          {isLoading && <FaqSkeleton />}
+          {!isLoading && isError && <FaqNotice message="Unable to load questions at this time." />}
+          {!isLoading && !isError && questions.length === 0 && <FaqNotice message="No questions have been added yet. Please contact us for help planning your trip." />}
+          {!isLoading && !isError && questions.map((question, index) => (
+            <FaqItem
+              key={question.id}
+              question={question}
+              isOpen={openIndex === index}
+              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+              index={index}
+              shouldReduce={shouldReduce}
+            />
+          ))}
+        </div>
       </div>
+      <GiSeaTurtle aria-hidden="true" className="pointer-events-none absolute bottom-7 left-10 hidden h-36 w-36 -rotate-12 text-[#1499AD]/25 xl:block" />
     </section>
   );
+}
+
+interface FaqItemProps {
+  question: QuestionItem;
+  isOpen: boolean;
+  onToggle: () => void;
+  index: number;
+  shouldReduce: boolean | null;
+}
+
+function FaqItem({ question, isOpen, onToggle, index, shouldReduce }: FaqItemProps) {
+  return (
+    <motion.article
+      initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
+      whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.4, delay: shouldReduce ? 0 : index * 0.05, ease: BRAND_EASE }}
+      className="border-b border-[#DBE8ED]"
+    >
+      <button type="button" onClick={onToggle} aria-expanded={isOpen} className="group flex min-h-[76px] w-full items-center justify-between gap-5 py-5 text-left">
+        <span className="font-[family-name:var(--font-lato)] text-base font-bold text-[#102C4C] transition group-hover:text-[#087EA5] sm:text-lg">
+          {question.text}
+        </span>
+        {isOpen ? <FiMinus className="h-6 w-6 shrink-0 text-[#087EA5]" /> : <FiPlus className="h-6 w-6 shrink-0 text-[#087EA5]" />}
+      </button>
+      {isOpen && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={{ duration: 0.25, ease: BRAND_EASE }} className="overflow-hidden"><p className="max-w-2xl pb-6 pr-8 font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#4C6577]">{question.answer}</p></motion.div>}
+    </motion.article>
+  );
+}
+
+function FaqSkeleton() {
+  return <div className="space-y-0">{[1, 2, 3, 4].map((index) => <div key={index} className="flex min-h-[76px] items-center border-b border-[#DBE8ED]"><div className="h-4 w-3/4 animate-pulse rounded bg-[#DBE8ED]" /></div>)}</div>;
+}
+
+function FaqNotice({ message }: { message: string }) {
+  return <p className="border-b border-[#DBE8ED] py-7 font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#4C6577]">{message}</p>;
 }

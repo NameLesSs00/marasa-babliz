@@ -15,18 +15,23 @@ import {
   emptyLocalizedField,
 } from "@/models/question";
 import FaqLanguageSection from "./FaqLanguageSection";
+import FaqLanguageToggle from "./FaqLanguageToggle";
+import { useAdminLanguageToggle } from "@/features/i18n/useAdminLanguageToggle";
+import LanguageToggleButton from "@/components/adminComp/Common/LanguageToggleButton";
+import CollapsibleLanguageSection from "@/components/adminComp/Common/CollapsibleLanguageSection";
 
 export const FAQ_LANG_CONFIG: {
   key: keyof QuestionLocalizedField;
   label: string;
   nativeLabel: string;
   isRequired?: boolean;
+  enabled?: boolean;
 }[] = [
-  { key: "en", label: "English", nativeLabel: "English", isRequired: true },
-  { key: "fr", label: "French", nativeLabel: "Français" },
-  { key: "ru", label: "Russian", nativeLabel: "Русский" },
-  { key: "ro", label: "Romanian", nativeLabel: "Română" },
-  { key: "it", label: "Italian", nativeLabel: "Italiano" },
+  { key: "en", label: "English", nativeLabel: "English", isRequired: true, enabled: true },
+  { key: "fr", label: "French", nativeLabel: "Français", enabled: false },
+  { key: "ru", label: "Russian", nativeLabel: "Русский", enabled: false },
+  { key: "ro", label: "Romanian", nativeLabel: "Română", enabled: false },
+  { key: "it", label: "Italian", nativeLabel: "Italiano", enabled: false },
 ];
 
 interface FaqSidebarFormProps {
@@ -229,7 +234,7 @@ export default function FaqSidebarForm({
 
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
           <div className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
-            {FAQ_LANG_CONFIG.map((lang) => (
+            {FAQ_LANG_CONFIG.filter(lang => lang.enabled).map((lang) => (
               <FaqLanguageSection
                 key={lang.key}
                 langKey={lang.key}
@@ -244,6 +249,14 @@ export default function FaqSidebarForm({
                 onCopyEnglish={() => handleCopyEnglish(lang.key)}
               />
             ))}
+
+            <FaqLanguageToggle
+              text={text}
+              answer={answer}
+              onTextChange={setText}
+              onAnswerChange={setAnswer}
+              onCopyEnglish={handleCopyEnglish}
+            />
           </div>
 
           <div className="p-5 sm:p-6 border-t border-[#013E51]/10 bg-white flex items-center justify-between gap-3 shrink-0">

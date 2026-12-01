@@ -9,6 +9,9 @@ import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 import HotelFacilityIcon from "./HotelFacilityIcon";
 import IconPickerField from "@/components/adminComp/Common/IconPickerField";
+import { useAdminLanguageToggle } from "@/features/i18n/useAdminLanguageToggle";
+import LanguageToggleButton from "@/components/adminComp/Common/LanguageToggleButton";
+import CollapsibleLanguageSection from "@/components/adminComp/Common/CollapsibleLanguageSection";
 
 interface HotelFacilityCardProps {
   facility: HotelFacilityPayload;
@@ -23,6 +26,8 @@ export default function HotelFacilityCard({
   onChange,
   onRemove,
 }: HotelFacilityCardProps) {
+  const { showAllLanguages, toggleLanguages } = useAdminLanguageToggle();
+
   const handleNameChange = (
     langKey: keyof HotelTranslationInput,
     value: string
@@ -71,9 +76,11 @@ export default function HotelFacilityCard({
     });
   };
 
+  const englishLanguage = TRIP_TYPE_LANGUAGES.filter((lang) => lang.code === "EN");
+  const otherLanguages = TRIP_TYPE_LANGUAGES.filter((lang) => lang.code !== "EN");
+
   return (
     <div className="rounded-2xl border border-gray-200 bg-[#FAF7F2]/40 p-4 space-y-4">
-      {/* Facility Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200/80 pb-3">
         <div className="flex items-center gap-2">
           <span className="w-6 h-6 rounded-lg bg-[#013E51] text-[#E8B34A] text-xs font-bold flex items-center justify-center">
@@ -91,7 +98,6 @@ export default function HotelFacilityCard({
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Pop-up Icon Picker Trigger */}
           <div className="w-36 sm:w-44">
             <IconPickerField
               compact
@@ -111,43 +117,74 @@ export default function HotelFacilityCard({
         </div>
       </div>
 
-      {/* Facility Name (5 languages) */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         <label className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
-          Facility Name (EN required, others fallback to EN)
+          Facility Name
         </label>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {TRIP_TYPE_LANGUAGES.map((lang) => {
+        
+        <div className="space-y-2">
+          {englishLanguage.map((lang) => {
             const key = lang.code.toLowerCase() as keyof HotelTranslationInput;
-            const isEn = lang.code === "EN";
-
             return (
-              <div key={lang.code} className="space-y-1">
+              <div key={lang.code} className="space-y-1 p-2 rounded-lg bg-[#FAF7F2]/80 border border-[#013E51]/10">
                 <div className="flex items-center gap-1.5">
                   <LanguageFlag code={lang.code} size="xs" />
                   <span className="text-[10px] font-bold text-gray-600">
-                    {lang.code} {isEn ? "*" : ""}
+                    {lang.code} *
                   </span>
                 </div>
                 <input
                   type="text"
-                  required={isEn}
+                  required
                   value={facility.name[key] || ""}
                   onChange={(e) => handleNameChange(key, e.target.value)}
-                  placeholder={`Facility name in ${lang.code}...`}
+                  placeholder={`Facility name...`}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
                 />
               </div>
             );
           })}
+
+          <LanguageToggleButton
+            isExpanded={showAllLanguages}
+            onToggle={toggleLanguages}
+            hiddenLanguageCount={otherLanguages.length}
+            className="mt-2"
+          />
+
+          <CollapsibleLanguageSection isExpanded={showAllLanguages}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {otherLanguages.map((lang) => {
+                const key = lang.code.toLowerCase() as keyof HotelTranslationInput;
+                return (
+                  <div key={lang.code} className="space-y-1">
+                    <div className="flex items-center gap-1.5">
+                      <LanguageFlag code={lang.code} size="xs" />
+                      <span className="text-[10px] font-bold text-gray-600">
+                        {lang.code}
+                      </span>
+                      <span className="text-[9px] px-1 py-0.5 rounded bg-blue-50 text-blue-600 font-medium ml-auto">
+                        Optional
+                      </span>
+                    </div>
+                    <input
+                      type="text"
+                      value={facility.name[key] || ""}
+                      onChange={(e) => handleNameChange(key, e.target.value)}
+                      placeholder={`Facility name in ${lang.code}...`}
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </CollapsibleLanguageSection>
         </div>
       </div>
-
-      {/* Facility Values List */}
       <div className="space-y-2 pt-2 border-t border-gray-200/60">
         <div className="flex items-center justify-between">
           <label className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
-            Specific Highlights / Features ({facility.values.length})
+            Feature Details ({facility.values.length})
           </label>
           <button
             type="button"
@@ -155,7 +192,7 @@ export default function HotelFacilityCard({
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#013E51]/20 bg-white text-[11px] font-bold text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
           >
             <FiPlus className="w-3 h-3" />
-            <span>Add Highlight</span>
+            <span>Add Feature</span>
           </button>
         </div>
 
@@ -183,7 +220,6 @@ export default function HotelFacilityCard({
                   </button>
                 </div>
 
-                {/* Primary EN input */}
                 <input
                   type="text"
                   value={val.en}
@@ -192,12 +228,17 @@ export default function HotelFacilityCard({
                   className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF7F2]/40 text-xs text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
                 />
 
-                {/* Other 4 languages */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                  {TRIP_TYPE_LANGUAGES.filter((l) => l.code !== "EN").map(
-                    (lang) => {
-                      const k =
-                        lang.code.toLowerCase() as keyof HotelTranslationInput;
+                <LanguageToggleButton
+                  isExpanded={showAllLanguages}
+                  onToggle={toggleLanguages}
+                  hiddenLanguageCount={4}
+                  className="!py-1 !text-[10px]"
+                />
+
+                <CollapsibleLanguageSection isExpanded={showAllLanguages}>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    {otherLanguages.map((lang) => {
+                      const k = lang.code.toLowerCase() as keyof HotelTranslationInput;
                       return (
                         <div key={lang.code} className="space-y-0.5">
                           <span className="text-[9px] font-bold text-gray-400 uppercase">
@@ -206,17 +247,15 @@ export default function HotelFacilityCard({
                           <input
                             type="text"
                             value={val[k] || ""}
-                            onChange={(e) =>
-                              handleValueChange(vIdx, k, e.target.value)
-                            }
+                            onChange={(e) => handleValueChange(vIdx, k, e.target.value)}
                             placeholder={lang.code}
                             className="w-full px-2 py-1 rounded-md border border-gray-200 bg-white text-[11px] text-[#013E51] placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
                           />
                         </div>
                       );
-                    }
-                  )}
-                </div>
+                    })}
+                  </div>
+                </CollapsibleLanguageSection>
               </div>
             ))}
           </div>

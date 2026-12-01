@@ -5,7 +5,7 @@ import { SiteSettingsProvider } from "@/shared/providers/SiteSettingsProvider";
 import { fetchSiteSettings } from "@/shared/utils/fetchSiteSettings";
 import Navbar from "@/components/UserComp/Common/Navbar";
 import Footer from "@/components/UserComp/Common/Footer";
-import { isValidLocale, SupportedLocale } from "@/features/i18n/i18nConfig";
+import { isValidLocale } from "@/features/i18n/i18nConfig";
 import {
   DEFAULT_OG_IMAGE,
   getLocalizedRouteMetadata,
@@ -62,7 +62,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <LocaleProvider locale={locale as SupportedLocale}>
+    <LocaleProvider>
       <SiteSettingsProvider settings={siteSettings}>
         <script
           type="application/ld+json"

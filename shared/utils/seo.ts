@@ -23,10 +23,6 @@ export const DEFAULT_OG_IMAGE = "/home/hero/Hero.png";
 
 const LOCALE_TO_OG: Record<SupportedLocale, string> = {
   en: "en_US",
-  fr: "fr_FR",
-  ru: "ru_RU",
-  ro: "ro_RO",
-  it: "it_IT",
 };
 
 export function resolveSupportedLocale(locale?: string): SupportedLocale {

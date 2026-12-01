@@ -1,10 +1,7 @@
 import { IconType } from "react-icons";
-import { FaCar, FaHotel, FaLifeRing } from "react-icons/fa";
 import {
   FiGrid,
   FiCalendar,
-  FiHome,
-  FiSend,
   FiCompass,
   FiTag,
   FiMapPin,
@@ -15,10 +12,7 @@ import {
   FiHelpCircle,
   FiPercent,
   FiShield,
-  FiUsers,
   FiLayers,
-  FiNavigation,
-  FiGlobe,
   FiLink,
 } from "react-icons/fi";
 
@@ -61,30 +55,6 @@ export function getAdminNavGroups(pathname: string): NavGroupConfig[] {
           icon: FiCalendar,
           active: pathname.startsWith("/admin/bookings"),
         },
-        {
-          label: "Hotel Bookings",
-          href: "/admin/hotel-bookings",
-          icon: FiHome,
-          active: pathname.startsWith("/admin/hotel-bookings"),
-        },
-        {
-          label: "Flight Bookings",
-          href: "/admin/flight-bookings",
-          icon: FiSend,
-          active: pathname.startsWith("/admin/flight-bookings"),
-        },
-        {
-          label: "Transfer Bookings",
-          href: "/admin/transfer-bookings",
-          icon: FiNavigation,
-          active: pathname.startsWith("/admin/transfer-bookings"),
-        },
-        {
-          label: "Diving Course Bookings",
-          href: "/admin/diving-course-bookings",
-          icon: FaLifeRing,
-          active: pathname.startsWith("/admin/diving-course-bookings"),
-        },
       ],
     },
     {
@@ -101,12 +71,6 @@ export function getAdminNavGroups(pathname: string): NavGroupConfig[] {
           href: "/admin/services",
           icon: FiLayers,
           active: pathname.startsWith("/admin/services"),
-        },
-        {
-          label: "Private Trip Pricing",
-          href: "/admin/private-vehicles",
-          icon: FaCar,
-          active: pathname.startsWith("/admin/private-vehicles"),
         },
         {
           label: "Trip Types",
@@ -132,37 +96,11 @@ export function getAdminNavGroups(pathname: string): NavGroupConfig[] {
           icon: FiImage,
           active: pathname.startsWith("/admin/hero-images"),
         },
-        // {
-        //   label: "Media Gallery",
-        //   href: "/admin/gallery",
-        //   icon: FiImage,
-        //   active: pathname.startsWith("/admin/gallery"),
-        // },
         {
-          label: "Hotels & Resorts",
-          href: "/admin/hotels",
-          icon: FaHotel,
-          active: pathname.startsWith("/admin/hotels"),
-        },
-        {
-          label: "Diving Courses",
-          href: "/admin/diving-courses",
-          icon: FaLifeRing,
-          active: pathname.startsWith("/admin/diving-courses"),
-        },
-        {
-          label: "Transfer Service",
-          href: "/admin/transfer-service",
-          icon: FiNavigation,
-          active:
-            pathname.startsWith("/admin/transfer-service") ||
-            pathname.startsWith("/admin/transfer-locations"),
-        },
-        {
-          label: "Flight Locations",
-          href: "/admin/flight-locations",
-          icon: FiGlobe,
-          active: pathname.startsWith("/admin/flight-locations"),
+          label: "Media Gallery",
+          href: "/admin/gallery",
+          icon: FiImage,
+          active: pathname.startsWith("/admin/gallery"),
         },
         // {
         //   label: "Team Members",

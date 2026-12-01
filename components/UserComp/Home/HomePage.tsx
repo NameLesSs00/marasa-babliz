@@ -5,14 +5,11 @@ import { HeroImageItem } from "@/models/heroImage";
 import CategoriesSection from "./CategoriesSection";
 import BestTripsSection from "./BestTripsSection";
 import TopDestinationsSection from "./TopDestinationsSection";
-import DivingCoursesSection from "./DivingCoursesSection";
-import AccommodationSection from "./AccommodationSection";
-import FlightBookingInquirySection from "./FlightBookingInquirySection";
-import TransfersSection from "./TransfersSection";
 import WhyChooseUsSection from "./WhyChooseUsSection";
 import BlogSection from "./BlogSection";
 import FaqSection from "./FaqSection";
 import ReviewsSection from "./ReviewsSection";
+import ReadyToDiscoverSection from "./ReadyToDiscoverSection";
 
 interface HomePageProps {
   initialHeroImages?: HeroImageItem[];
@@ -25,14 +22,11 @@ export default function HomePage({ initialHeroImages }: HomePageProps) {
       <CategoriesSection />
       <BestTripsSection />
       <TopDestinationsSection />
-      <DivingCoursesSection />
-      <AccommodationSection />
-      <FlightBookingInquirySection />
-      <TransfersSection />
       <WhyChooseUsSection />
       <BlogSection />
-      <FaqSection />
       <ReviewsSection />
+      <FaqSection />
+      <ReadyToDiscoverSection />
     </div>
   );
 }

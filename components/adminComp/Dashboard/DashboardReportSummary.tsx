@@ -5,8 +5,6 @@ import {
   FiArrowRight,
   FiCalendar,
   FiCompass,
-  FiHome,
-  FiSend,
 } from "react-icons/fi";
 import { ReportData, ReportPeriod } from "@/models/report";
 
@@ -73,16 +71,6 @@ export default function DashboardReportSummary({
       label: "Tour Bookings",
       href: "/admin/bookings",
       icon: FiCalendar,
-    },
-    {
-      label: "Hotel Bookings",
-      href: "/admin/hotel-bookings",
-      icon: FiHome,
-    },
-    {
-      label: "Flight Bookings",
-      href: "/admin/flight-bookings",
-      icon: FiSend,
     },
     {
       label: "Manage Trips",

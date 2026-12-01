@@ -8,9 +8,6 @@ export default function NotFoundPage() {
     { label: "Home", href: "/" },
     { label: "Trips", href: "/trips" },
     { label: "Destinations", href: "/destinations" },
-    { label: "Diving Courses", href: "/diving-courses" },
-    { label: "Accommodation", href: "/accommodation" },
-    { label: "Transfers", href: "/transfers" },
     { label: "Blog", href: "/blog" },
   ];
 

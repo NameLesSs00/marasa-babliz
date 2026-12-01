@@ -8,7 +8,6 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { HeroImageItem } from "@/models/heroImage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import SafeImage from "@/shared/components/SafeImage";
-import HeroSearchBar from "./HeroSearchBar";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const AUTO_SLIDE_MS = 5000;
@@ -256,19 +255,6 @@ export default function HeroSection({
         </div>
       </div>
 
-      {/* Floating Search Bar (Animated smooth slide-up entrance) */}
-      <motion.div
-        initial={shouldReduce ? undefined : { opacity: 0, y: 32 }}
-        animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-        transition={{
-          duration: 0.65,
-          delay: shouldReduce ? 0 : 0.35,
-          ease: BRAND_EASE,
-        }}
-        className="relative z-20 px-4 sm:px-6 lg:px-10 -mt-24 sm:-mt-28 lg:-mt-20"
-      >
-        <HeroSearchBar />
-      </motion.div>
     </section>
   );
 }

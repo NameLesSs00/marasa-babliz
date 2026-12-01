@@ -89,7 +89,7 @@ export default function CheckoutPaymentPage() {
             </h2>
             <p className="text-sm text-[#013E51]/70 max-w-md mx-auto">
               {t.noSessionDesc ||
-                "Your payment session could not be found or has already been completed. Please return to your cart or diving courses to start a booking."}
+                "Your payment session could not be found or has already been completed. Please return to your cart to start a booking."}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link
@@ -98,12 +98,6 @@ export default function CheckoutPaymentPage() {
               >
                 <FiArrowLeft className="w-4 h-4" />
                 <span>{t.backToCart || "Back to Cart"}</span>
-              </Link>
-              <Link
-                href={`/${locale}/diving-courses`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#013E51]/20 text-[#013E51] text-xs sm:text-sm font-bold hover:bg-[#013E51]/5 transition"
-              >
-                <span>{t.browseDiving || "Browse Diving Courses"}</span>
               </Link>
             </div>
           </div>

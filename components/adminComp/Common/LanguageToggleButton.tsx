@@ -1,0 +1,40 @@
+"use client";
+
+import { FiChevronDown, FiChevronUp, FiGlobe } from "react-icons/fi";
+
+interface LanguageToggleButtonProps {
+  isExpanded: boolean;
+  onToggle: () => void;
+  hiddenLanguageCount?: number;
+  className?: string;
+}
+
+export default function LanguageToggleButton({
+  isExpanded,
+  onToggle,
+  hiddenLanguageCount = 4,
+  className = "",
+}: LanguageToggleButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-gray-300 bg-white hover:bg-gray-50 hover:border-[#013E51]/30 transition-all duration-200 group ${className}`}
+    >
+      <FiGlobe className="w-4 h-4 text-[#888888] group-hover:text-[#013E51] transition-colors" />
+      <span className="text-sm font-semibold text-[#013E51]">
+        {isExpanded
+          ? "Hide optional languages"
+          : `Show ${hiddenLanguageCount} other languages`}
+      </span>
+      <span className="text-xs text-[#888888] font-medium">
+        {isExpanded ? "" : "(FR, RU, RO, IT)"}
+      </span>
+      {isExpanded ? (
+        <FiChevronUp className="w-4 h-4 text-[#888888] group-hover:text-[#013E51] transition-colors" />
+      ) : (
+        <FiChevronDown className="w-4 h-4 text-[#888888] group-hover:text-[#013E51] transition-colors" />
+      )}
+    </button>
+  );
+}
