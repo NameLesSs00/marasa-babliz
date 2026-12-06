@@ -44,7 +44,7 @@ export default function PublicFaqPage() {
   }, [debouncedQuery, validQuestions]);
 
   return (
-    <div className="min-h-screen w-full bg-[#fff6e8]">
+    <div className="min-h-screen w-full bg-[#f1fafb]">
       <FaqHero
         dict={dict.faq.hero}
         searchQuery={searchQuery}
@@ -56,7 +56,7 @@ export default function PublicFaqPage() {
         <LuCompass
           aria-hidden="true"
           strokeWidth={1.25}
-          className="pointer-events-none absolute top-6 -right-4 z-0 h-28 w-28 rotate-12 select-none text-[#087da5]/12 sm:top-10 sm:right-10 sm:h-36 sm:w-36"
+          className="pointer-events-none absolute top-6 -right-4 z-0 h-28 w-28 rotate-12 select-none text-[#087ea5]/12 sm:top-10 sm:right-10 sm:h-36 sm:w-36"
         />
         <LuShell
           aria-hidden="true"
@@ -76,7 +76,7 @@ export default function PublicFaqPage() {
           {!isLoading && !isError && validQuestions.length > 0 && (
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
               <div>
-                <div className="mb-5 flex items-center justify-between text-xs font-bold uppercase tracking-[0.14em] text-[#087fa5]">
+                <div className="mb-5 flex items-center justify-between text-xs font-bold uppercase tracking-[0.14em] text-[#087ea5]">
                   <span>
                     {filteredQuestions.length}{" "}
                     {filteredQuestions.length === 1 ? "Question" : "Questions"}

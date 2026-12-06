@@ -154,7 +154,7 @@ export default function TransferLocationFormDrawer({
             type="button"
             onClick={onClose}
             disabled={isPending}
-            className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+            className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-[#102c4c] hover:bg-[#f7fcfd] transition cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -162,16 +162,16 @@ export default function TransferLocationFormDrawer({
             type="submit"
             form="transfer-location-form"
             disabled={isPending || isLoadingTranslations}
-            className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-[#102c4c] hover:bg-[#087ea5] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer disabled:opacity-50"
           >
             {isPending ? (
               <>
-                <FiLoader className="w-3.5 h-3.5 animate-spin text-[#E8B34A]" />
+                <FiLoader className="w-3.5 h-3.5 animate-spin text-[#087ea5]" />
                 <span>Saving...</span>
               </>
             ) : (
               <>
-                <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiCheck className="w-3.5 h-3.5 text-[#087ea5]" />
                 <span>
                   {mode === "create" ? "Create Location" : "Save Changes"}
                 </span>

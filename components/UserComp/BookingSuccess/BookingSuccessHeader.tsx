@@ -72,7 +72,7 @@ export default function BookingSuccessHeader({
         variants={shouldReduce ? undefined : badgeVariants}
         initial="hidden"
         animate="visible"
-        className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#19B8A5]/15 border-2 border-[#19B8A5]/40 text-[#19B8A5] shadow-xs"
+        className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#1692a4]/15 border-2 border-[#1692a4]/40 text-[#1692a4] shadow-xs"
       >
         <FiCheck className="w-10 h-10 stroke-[2.5]" />
       </motion.div>
@@ -84,13 +84,13 @@ export default function BookingSuccessHeader({
         animate="visible"
         className="space-y-2"
       >
-        <span className="block font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-widest text-[#E8B34A]">
+        <span className="block font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-widest text-[#087ea5]">
           {getReadableType()}
         </span>
-        <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#013E51] leading-tight">
+        <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102c4c] leading-tight">
           {tHeader.title}
         </h1>
-        <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#555555] leading-relaxed">
+        <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#4c6577] leading-relaxed">
           {greeting} {tHeader.description}
         </p>
       </motion.div>

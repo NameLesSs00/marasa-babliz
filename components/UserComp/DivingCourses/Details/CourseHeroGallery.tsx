@@ -37,7 +37,7 @@ interface CourseHeroGalleryProps {
 const renderHighlightIcon = (icon?: string, fallbackIdx?: number) => {
   const norm = (icon || "").toLowerCase();
   if (norm.includes("clock") || norm.includes("duration") || fallbackIdx === 0) {
-    return <FiClock className="w-4 h-4 text-[#E8B34A]" />;
+    return <FiClock className="w-4 h-4 text-[#087ea5]" />;
   }
   if (
     norm.includes("compass") ||
@@ -45,16 +45,16 @@ const renderHighlightIcon = (icon?: string, fallbackIdx?: number) => {
     norm.includes("water") ||
     fallbackIdx === 1
   ) {
-    return <FiCompass className="w-4 h-4 text-[#E8B34A]" />;
+    return <FiCompass className="w-4 h-4 text-[#087ea5]" />;
   }
   if (
     norm.includes("award") ||
     norm.includes("cert") ||
     fallbackIdx === 2
   ) {
-    return <FiAward className="w-4 h-4 text-[#E8B34A]" />;
+    return <FiAward className="w-4 h-4 text-[#087ea5]" />;
   }
-  return <FiCheckCircle className="w-4 h-4 text-[#E8B34A]" />;
+  return <FiCheckCircle className="w-4 h-4 text-[#087ea5]" />;
 };
 
 export default function CourseHeroGallery({
@@ -104,26 +104,26 @@ export default function CourseHeroGallery({
 
   return (
     <>
-      <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-sm border border-[#E5DDD0]">
+      <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-sm border border-[#dbe8ed]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Course Identity, Features & CTA */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             {/* Academy Badge */}
             <div className="mb-4">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF7EE] border border-[#E8B34A]/40 text-[#013E51] text-xs font-bold tracking-wider uppercase">
-                <span className="w-2 h-2 rounded-full bg-[#013E51]" />
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f1fafb] border border-[#e1f6fa]/40 text-[#102c4c] text-xs font-bold tracking-wider uppercase">
+                <span className="w-2 h-2 rounded-full bg-[#102c4c]" />
                 {padiBadge}
               </span>
             </div>
 
             {/* Course Name */}
-            <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#013E51] leading-[1.12] mb-4">
+            <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#102c4c] leading-[1.12] mb-4">
               {name}
             </h1>
 
             {/* Description */}
             {description && (
-              <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#013E51]/80 leading-relaxed mb-6 line-clamp-3">
+              <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#102c4c]/80 leading-relaxed mb-6 line-clamp-3">
                 {description}
               </p>
             )}
@@ -134,16 +134,16 @@ export default function CourseHeroGallery({
                 {highlightItems.map((item, idx) => (
                   <div
                     key={item.id || `hl-${idx}`}
-                    className="flex items-center gap-3 p-3 rounded-[16px] bg-[#FAF7F2] border border-[#013E51]/5"
+                    className="flex items-center gap-3 p-3 rounded-[16px] bg-[#f7fcfd] border border-[#102c4c]/5"
                   >
-                    <div className="w-8 h-8 rounded-full bg-[#013E51] text-white flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#102c4c] text-white flex items-center justify-center shrink-0">
                       {renderHighlightIcon(item.icon, idx)}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#013E51] truncate">
+                      <p className="font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#102c4c] truncate">
                         {item.name}
                       </p>
-                      <p className="font-[family-name:var(--font-lato)] text-xs text-[#013E51]/70 truncate">
+                      <p className="font-[family-name:var(--font-lato)] text-xs text-[#102c4c]/70 truncate">
                         {item.values}
                       </p>
                     </div>
@@ -157,13 +157,13 @@ export default function CourseHeroGallery({
               <button
                 type="button"
                 onClick={onEnrollClick}
-                className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white font-[family-name:var(--font-lato)] font-semibold text-sm shadow-md transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#102c4c] hover:bg-[#09395a] text-white font-[family-name:var(--font-lato)] font-semibold text-sm shadow-md transition-all duration-300 hover:scale-[1.02] cursor-pointer"
               >
                 <span>{enrollCta}</span>
                 <FiArrowRight className="w-4 h-4" />
               </button>
 
-              <div className="inline-flex items-center px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#013E51]/10 text-sm font-bold text-[#013E51]">
+              <div className="inline-flex items-center px-6 py-3.5 rounded-full bg-[#f7fcfd] border border-[#102c4c]/10 text-sm font-bold text-[#102c4c]">
                 <span>
                   {fromLabel} {symbol}
                   {price} {perPersonLabel}
@@ -177,7 +177,7 @@ export default function CourseHeroGallery({
             {/* Main Photo Card (Click to open fullscreen modal) */}
             <div
               onClick={() => hasImages && setIsViewerOpen(true)}
-              className={`group relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[20px] overflow-hidden shadow-md bg-[#012533] ${hasImages ? "cursor-pointer" : ""}`}
+              className={`group relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[20px] overflow-hidden shadow-md bg-[#09395a] ${hasImages ? "cursor-pointer" : ""}`}
             >
               <SafeImage
                 src={activeImageSrc}
@@ -192,7 +192,7 @@ export default function CourseHeroGallery({
               {/* Top Right Fullscreen Icon Pill */}
               {hasImages && (
                 <div className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/50 text-white opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
-                  <FiMaximize2 className="w-4 h-4 text-[#E8B34A]" />
+                  <FiMaximize2 className="w-4 h-4 text-[#087ea5]" />
                 </div>
               )}
 
@@ -213,7 +213,7 @@ export default function CourseHeroGallery({
 
                   {/* Counter Pill */}
                   <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-medium backdrop-blur-xs">
-                    <FiCamera className="w-3.5 h-3.5 text-[#E8B34A]" />
+                    <FiCamera className="w-3.5 h-3.5 text-[#087ea5]" />
                     <span>
                       {selectedIdx + 1} / {totalImages}
                     </span>
@@ -249,7 +249,7 @@ export default function CourseHeroGallery({
                       onClick={() => setSelectedIdx(idx)}
                       className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-[14px] overflow-hidden shrink-0 transition-all ${
                         isSelected
-                          ? "ring-2 ring-[#E8B34A] scale-102 shadow-sm"
+                          ? "ring-2 ring-[#e1f6fa] scale-102 shadow-sm"
                           : "opacity-70 hover:opacity-100"
                       }`}
                     >

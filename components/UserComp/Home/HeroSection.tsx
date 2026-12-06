@@ -165,7 +165,7 @@ export default function HeroSection({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{ fontFamily: '"Segoe UI", Arial, sans-serif' }}
-      className="relative h-[690px] w-full overflow-hidden bg-[#073f64] text-white sm:h-[780px]"
+      className="relative h-[520px] w-full overflow-hidden bg-[#09395a] text-white sm:h-[640px] lg:h-[780px]"
     >
       {/* Background Image */}
       <AnimatePresence mode="sync" initial={false}>
@@ -230,7 +230,7 @@ export default function HeroSection({
                 }}
                 className={`h-2 cursor-pointer rounded-full transition-all ${
                   idx === activeIndex
-                    ? "w-6 bg-[#ffad3d]"
+                    ? "w-6 bg-[#e1f6fa]"
                     : "w-2 bg-white/50 hover:bg-white/80"
                 }`}
               />
@@ -253,26 +253,26 @@ export default function HeroSection({
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-[780px] pb-[92px] sm:pt-[44px] sm:pb-0"
+          className="max-w-[780px] pb-[76px] sm:pt-[44px] sm:pb-0"
         >
           <motion.div
             variants={itemVariants}
             className="mb-[15px] flex items-center gap-[10px] text-xs font-extrabold uppercase tracking-[0.15em] text-[#b5e8e4]"
           >
-            <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+            <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
             <span>{t.eyebrow}</span>
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
             style={{ fontFamily: '"Segoe UI", Arial, sans-serif' }}
-            className="max-w-[720px] text-[51px] font-extrabold leading-[1.02] tracking-[-0.045em] text-white md:text-[64px] lg:text-[86px]"
+            className="max-w-[720px] text-[40px] font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-[51px] md:text-[64px] lg:text-[86px]"
           >
             {parsedTitle ? (
               <>
                 <span>{parsedTitle.prefix}</span>
                 <br />
-                <em className="relative inline-block not-italic font-extrabold tracking-[-0.05em] text-[#ffd06c] after:absolute after:left-1 after:-bottom-2 after:h-[9px] after:w-[95%] after:-rotate-2 after:rounded-[50%] after:border-t-[3px] after:border-[#ffb949] sm:after:-bottom-2.5">
+                <em className="relative inline-block not-italic font-extrabold tracking-[-0.05em] text-[#e1f6fa] after:absolute after:left-1 after:-bottom-2 after:h-[9px] after:w-[95%] after:-rotate-2 after:rounded-[50%] after:border-t-[3px] after:border-[#e1f6fa] sm:after:-bottom-2.5">
                   {parsedTitle.highlight}
                 </em>
               </>
@@ -282,7 +282,7 @@ export default function HeroSection({
               <>
                 <span>{t.titlePart1}</span>
                 <br />
-                <em className="relative inline-block not-italic font-extrabold tracking-[-0.05em] text-[#ffd06c] after:absolute after:left-1 after:-bottom-2 after:h-[9px] after:w-[95%] after:-rotate-2 after:rounded-[50%] after:border-t-[3px] after:border-[#ffb949] sm:after:-bottom-2.5">
+                <em className="relative inline-block not-italic font-extrabold tracking-[-0.05em] text-[#e1f6fa] after:absolute after:left-1 after:-bottom-2 after:h-[9px] after:w-[95%] after:-rotate-2 after:rounded-[50%] after:border-t-[3px] after:border-[#e1f6fa] sm:after:-bottom-2.5">
                   {t.titleHighlight}
                 </em>
               </>
@@ -291,7 +291,7 @@ export default function HeroSection({
 
           <motion.p
             variants={itemVariants}
-            className="mt-6 mb-7 max-w-[540px] text-[17px] leading-[1.65] text-[#e4f1ef] sm:mt-[35px] sm:mb-[34px] sm:text-[19px]"
+            className="mt-4 mb-5 max-w-[540px] text-[15px] leading-[1.55] text-[#e4f1ef] sm:mt-[35px] sm:mb-[34px] sm:text-[19px]"
           >
             {currentSlide.description || t.description}
           </motion.p>
@@ -302,15 +302,15 @@ export default function HeroSection({
           >
             <Link
               href={`/${locale}/trips`}
-              className="inline-flex min-h-[54px] items-center justify-center gap-3.5 rounded-full bg-[#ffac31] px-[25px] py-[14px] text-[15px] font-bold whitespace-nowrap text-[#122e43] transition hover:brightness-95"
+              className="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-full bg-[#e1f6fa] px-5 py-3 text-sm font-bold whitespace-nowrap text-[#122e43] transition hover:brightness-95 sm:min-h-[54px] sm:px-[25px] sm:py-[14px] sm:text-[15px]"
             >
               <span>{t.exploreTrips}</span>
               <FiArrowRight className="h-[18px] w-[18px]" />
             </Link>
 
             <Link
-              href={`/${locale}/destinations`}
-              className="inline-flex min-h-[54px] items-center justify-center gap-3.5 rounded-full border border-white bg-transparent px-[25px] py-[14px] text-[15px] font-bold whitespace-nowrap text-white transition hover:bg-white/10"
+              href={`/${locale}/dive-sites`}
+              className="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-full border border-white bg-transparent px-5 py-3 text-sm font-bold whitespace-nowrap text-white transition hover:bg-white/10 sm:min-h-[54px] sm:px-[25px] sm:py-[14px] sm:text-[15px]"
             >
               <span>{t.exploreDestinations}</span>
               <FiArrowRight className="h-[18px] w-[18px]" />

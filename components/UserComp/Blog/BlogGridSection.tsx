@@ -62,20 +62,20 @@ export default function BlogGridSection() {
   return (
     <section
       id="blog-grid"
-      className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-24"
+      className="w-full bg-[#f1fafb] py-16 sm:py-20 lg:py-24"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}
         <div className="text-center sm:text-left mb-10 sm:mb-14">
           <motion.span
             {...sectionHeaderVariant(0)}
-            className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#E8B34A] mb-2 sm:mb-3"
+            className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#087ea5] mb-2 sm:mb-3"
           >
             {dict.blog.grid.eyebrow}
           </motion.span>
           <motion.h2
             {...sectionHeaderVariant(0.1)}
-            className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#013E51] tracking-wide leading-tight"
+            className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#102c4c] tracking-wide leading-tight"
           >
             {dict.blog.grid.heading}
           </motion.h2>
@@ -107,7 +107,7 @@ export default function BlogGridSection() {
             {Array.from({ length: 3 }).map((_, idx) => (
               <div
                 key={`next-${idx}`}
-                className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-sm h-[380px] animate-pulse border border-[#888888]/15"
+                className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-sm h-[380px] animate-pulse border border-[#4c6577]/15"
               />
             ))}
           </div>

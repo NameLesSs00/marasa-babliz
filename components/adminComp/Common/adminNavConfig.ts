@@ -14,6 +14,7 @@ import {
   FiShield,
   FiLayers,
   FiLink,
+  FiAnchor,
 } from "react-icons/fi";
 
 export interface NavItemConfig {
@@ -77,6 +78,12 @@ export function getAdminNavGroups(pathname: string): NavGroupConfig[] {
           href: "/admin/trip-types",
           icon: FiTag,
           active: pathname.startsWith("/admin/trip-types"),
+        },
+        {
+          label: "Ships",
+          href: "/admin/ships",
+          icon: FiAnchor,
+          active: pathname.startsWith("/admin/ships"),
         },
         {
           label: "Destinations",

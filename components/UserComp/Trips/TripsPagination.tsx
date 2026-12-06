@@ -57,7 +57,7 @@ export default function TripsPagination({
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
         aria-label="Previous page"
-        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gray-300 bg-white text-gray-700 flex items-center justify-center hover:border-[#013E51] hover:text-[#013E51] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-xs cursor-pointer"
+        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gray-300 bg-white text-gray-700 flex items-center justify-center hover:border-[#102c4c] hover:text-[#102c4c] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-xs cursor-pointer"
       >
         <FiChevronLeft className="w-5 h-5" />
       </button>
@@ -86,8 +86,8 @@ export default function TripsPagination({
             aria-current={isActive ? "page" : undefined}
             className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full text-sm font-semibold transition-all shadow-xs cursor-pointer ${
               isActive
-                ? "bg-[#013E51] text-white shadow-sm"
-                : "bg-white text-gray-700 hover:bg-gray-100 hover:text-[#013E51]"
+                ? "bg-[#102c4c] text-white shadow-sm"
+                : "bg-white text-gray-700 hover:bg-gray-100 hover:text-[#102c4c]"
             }`}
           >
             {page}
@@ -101,7 +101,7 @@ export default function TripsPagination({
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
         aria-label="Next page"
-        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gray-300 bg-white text-gray-700 flex items-center justify-center hover:border-[#013E51] hover:text-[#013E51] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-xs cursor-pointer"
+        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gray-300 bg-white text-gray-700 flex items-center justify-center hover:border-[#102c4c] hover:text-[#102c4c] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-xs cursor-pointer"
       >
         <FiChevronRight className="w-5 h-5" />
       </button>

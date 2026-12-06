@@ -24,7 +24,7 @@ export default function TripServiceSelectCard({
       onClick={() => onToggle(service.id)}
       className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${
         isSelected
-          ? "border-[#E8B34A] bg-[#FAF7F2] ring-1 ring-[#E8B34A]/50 shadow-xs"
+          ? "border-[#e1f6fa] bg-[#f7fcfd] ring-1 ring-[#e1f6fa]/50 shadow-xs"
           : "border-gray-200 bg-white hover:border-gray-300"
       }`}
     >
@@ -32,16 +32,16 @@ export default function TripServiceSelectCard({
         <button
           type="button"
           aria-label="Toggle selection"
-          className="text-lg shrink-0 text-[#013E51]"
+          className="text-lg shrink-0 text-[#102c4c]"
         >
           {isSelected ? (
-            <FiCheckSquare className="w-5 h-5 text-[#013E51] fill-[#E8B34A]/20" />
+            <FiCheckSquare className="w-5 h-5 text-[#102c4c] fill-[#087ea5]/20" />
           ) : (
             <FiSquare className="w-5 h-5 text-gray-300" />
           )}
         </button>
 
-        <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
+        <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-[#102c4c]/10 shrink-0">
           <SafeImage
             src={fullUrl}
             alt={service.name}
@@ -55,7 +55,7 @@ export default function TripServiceSelectCard({
 
         <div className="min-w-0 space-y-0.5">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-[#013E51] text-xs sm:text-sm truncate">
+            <span className="font-bold text-[#102c4c] text-xs sm:text-sm truncate">
               {service.name || "(Unnamed Service)"}
             </span>
             <span className="text-[10px] font-mono text-gray-400">
@@ -71,7 +71,7 @@ export default function TripServiceSelectCard({
       </div>
 
       <div className="text-right shrink-0">
-        <span className="font-bold text-[#013E51] text-xs sm:text-sm block">
+        <span className="font-bold text-[#102c4c] text-xs sm:text-sm block">
           €{service.adultPrice}
         </span>
         <span className="text-[10px] text-gray-400 block">

@@ -36,18 +36,18 @@ export default function TripsGrid({
 
   if (trips.length === 0) {
     return (
-      <div className="bg-white rounded-[28px] p-8 sm:p-12 text-center shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 max-w-xl mx-auto space-y-4 font-[family-name:var(--font-lato)]">
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+      <div className="bg-white rounded-[28px] p-8 sm:p-12 text-center shadow-[0px_12px_32px_0px_#102c4c1A] border border-gray-100 max-w-xl mx-auto space-y-4 font-[family-name:var(--font-lato)]">
+        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
           {t.noTrips}
         </h3>
-        <p className="text-sm text-[#013E51]/70">
+        <p className="text-sm text-[#102c4c]/70">
           {t.noTripsDesc}
         </p>
         <div>
           <button
             type="button"
             onClick={onClearFilters}
-            className="px-6 py-3 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-sm font-semibold transition-colors cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] text-white text-sm font-semibold transition-colors cursor-pointer"
           >
             {t.resetFilters}
           </button>

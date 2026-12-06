@@ -125,9 +125,9 @@ export default function AdminBlogsPage() {
             setEditingBlog(null);
             setIsFormOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#013E51] text-white text-xs sm:text-sm font-semibold hover:bg-[#024f67] transition-colors shadow-xs cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102c4c] text-white text-xs sm:text-sm font-semibold hover:bg-[#0c5675] transition-colors shadow-xs cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#087ea5]" />
           <span>New Article</span>
         </button>
       }
@@ -177,7 +177,7 @@ export default function AdminBlogsPage() {
         />
 
         {/* Pagination */}
-        <div className="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] text-xs text-gray-600">
+        <div className="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] text-xs text-gray-600">
           <span>Page {pageNumber}</span>
           <div className="flex items-center gap-2">
             <button

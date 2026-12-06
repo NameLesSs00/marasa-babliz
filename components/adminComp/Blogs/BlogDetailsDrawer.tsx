@@ -94,9 +94,9 @@ export default function BlogDetailsDrawer({
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-2xl bg-white shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
+          <div className="px-6 py-5 bg-[#102c4c] text-white flex items-center justify-between">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#087ea5] font-bold block">
                 Article Preview
               </span>
               <h2 className="text-lg font-bold font-mono">
@@ -110,7 +110,7 @@ export default function BlogDetailsDrawer({
                   onClose();
                   onEdit(activeBlog);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E8B34A] text-[#013E51] text-xs font-bold hover:bg-[#d9a43d] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#e1f6fa] text-[#102c4c] text-xs font-bold hover:bg-[#c2e8ee] transition-colors cursor-pointer"
               >
                 <FiEdit2 className="w-3.5 h-3.5" />
                 <span>Edit</span>
@@ -127,7 +127,7 @@ export default function BlogDetailsDrawer({
 
           {/* Language Preview Switcher */}
           <div className="px-6 py-3 bg-[#F8F9FA] border-b border-gray-200 flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#013E51]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#102c4c]">
               Preview Language
             </span>
             <div className="flex items-center gap-1.5">
@@ -138,8 +138,8 @@ export default function BlogDetailsDrawer({
                   onClick={() => setPreviewLang(lang.key)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                     previewLang === lang.key
-                      ? "bg-[#013E51] text-white"
-                      : "bg-white border border-gray-200 text-[#013E51] hover:bg-gray-50"
+                      ? "bg-[#102c4c] text-white"
+                      : "bg-white border border-gray-200 text-[#102c4c] hover:bg-gray-50"
                   }`}
                 >
                   <LanguageFlag code={lang.code} size="sm" />
@@ -165,7 +165,7 @@ export default function BlogDetailsDrawer({
               </div>
 
               <div className="flex items-center justify-end gap-2">
-                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-[#013E51] cursor-pointer transition-colors">
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-[#102c4c] cursor-pointer transition-colors">
                   <FiUpload className="w-3.5 h-3.5" />
                   <span>{coverUrl ? "Change Cover Image" : "Upload Cover Image"}</span>
                   <input
@@ -191,7 +191,7 @@ export default function BlogDetailsDrawer({
 
             {/* Title & Main Content */}
             <div className="space-y-2">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#013E51]">
+              <h1 className="text-xl sm:text-2xl font-bold text-[#102c4c]">
                 {activeBlog.title}
               </h1>
               <p className="text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line bg-gray-50/70 p-4 rounded-xl border border-gray-100">
@@ -202,8 +202,8 @@ export default function BlogDetailsDrawer({
             {/* Blog Sections */}
             <div className="space-y-4 pt-2">
               <div className="flex items-center justify-between border-b border-gray-200 pb-2">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-2">
-                  <FiLayers className="w-4 h-4 text-[#E8B34A]" />
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#102c4c] flex items-center gap-2">
+                  <FiLayers className="w-4 h-4 text-[#087ea5]" />
                   <span>Article Sections ({sections.length})</span>
                 </h3>
               </div>
@@ -218,7 +218,7 @@ export default function BlogDetailsDrawer({
                         className="bg-gray-50/70 p-4 rounded-2xl border border-gray-100 space-y-3"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#013E51]/10 text-[#013E51] font-bold text-xs">
+                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#102c4c]/10 text-[#102c4c] font-bold text-xs">
                             Section {section.sectionNumber}
                           </span>
                           {secImgUrl && (
@@ -234,7 +234,7 @@ export default function BlogDetailsDrawer({
                           )}
                         </div>
 
-                        <h4 className="font-bold text-[#013E51] text-sm sm:text-base">
+                        <h4 className="font-bold text-[#102c4c] text-sm sm:text-base">
                           {section.title}
                         </h4>
 

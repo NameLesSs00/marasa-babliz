@@ -201,17 +201,17 @@ export default function CartCheckoutForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 space-y-6 font-[family-name:var(--font-lato)]"
+      className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-[0px_12px_32px_0px_#102c4c1A] border border-gray-100 space-y-6 font-[family-name:var(--font-lato)]"
     >
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold text-[#E8B34A] uppercase tracking-wider mb-1">
-          <FiCheckCircle className="w-4 h-4 text-[#E8B34A]" />
+        <div className="flex items-center gap-2 text-xs font-bold text-[#087ea5] uppercase tracking-wider mb-1">
+          <FiCheckCircle className="w-4 h-4 text-[#087ea5]" />
           <span>{t?.checkoutEyebrow || "Final Step"}</span>
         </div>
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
           {t?.checkoutTitle || "Lead Guest & Hotel Pickup Details"}
         </h2>
-        <p className="text-xs sm:text-sm text-[#013E51]/70 mt-1">
+        <p className="text-xs sm:text-sm text-[#102c4c]/70 mt-1">
           {t?.checkoutDesc ||
             "We need this information to organize hotel transfers and dispatch your booking voucher."}
         </p>
@@ -224,7 +224,7 @@ export default function CartCheckoutForm({
 
       {/* Embedded Promo Code Field directly in the Form */}
       <div className="pt-2 border-t border-gray-100">
-        <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block mb-2">
+        <label className="text-xs font-bold text-[#102c4c] uppercase tracking-wider block mb-2">
           {t?.promoCode || "Promo Code"}
         </label>
         <CartPromoCodeSection
@@ -252,13 +252,13 @@ export default function CartCheckoutForm({
             items.length === 0 ||
             hasInvalidDateItem
           }
-          className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#E8B34A] to-[#D49E35] text-[#013E51] font-bold text-base shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center justify-center gap-2"
+          className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#e1f6fa] to-[#c2e8ee] text-[#102c4c] font-bold text-base shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center justify-center gap-2"
         >
           {createBookingMutation.isPending ||
           initializePaymentMutation.isPending ||
           isRedirecting ? (
             <>
-              <div className="w-5 h-5 border-2 border-[#013E51] border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-[#102c4c] border-t-transparent rounded-full animate-spin" />
               <span>
                 {summary.hasOnContactTrip
                   ? "Redirecting to confirmation..."
@@ -267,7 +267,7 @@ export default function CartCheckoutForm({
             </>
           ) : (
             <>
-              <FiCheckCircle className="w-5 h-5 text-[#013E51]" />
+              <FiCheckCircle className="w-5 h-5 text-[#102c4c]" />
               <span>
                 {summary.hasOnContactTrip
                   ? `${t?.confirmAndBook || "Confirm & Book"} (${summary.itemCount} ${summary.itemCount === 1 ? "Trip" : "Trips"})`
@@ -283,8 +283,8 @@ export default function CartCheckoutForm({
           </div>
         )}
 
-        <div className="mt-3 flex items-center justify-center gap-2 text-xs text-[#013E51]/70">
-          <FiLock className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <div className="mt-3 flex items-center justify-center gap-2 text-xs text-[#102c4c]/70">
+          <FiLock className="w-3.5 h-3.5 text-[#087ea5]" />
           <span>
             {summary.hasOnContactTrip
               ? t?.noPrepayment ||

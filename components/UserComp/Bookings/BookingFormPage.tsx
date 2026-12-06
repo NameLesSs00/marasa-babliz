@@ -20,22 +20,22 @@ export default function BookingFormPage() {
 
   if (!hasHydrated) {
     return (
-      <div className="w-full bg-[#F7EDE1] min-h-screen py-16 flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-[#013E51] border-t-transparent animate-spin" />
+      <div className="w-full bg-[#f1fafb] min-h-screen py-16 flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#102c4c] border-t-transparent animate-spin" />
       </div>
     );
   }
 
   if (isRedirecting) {
     return (
-      <div className="w-full bg-[#F7EDE1] min-h-screen py-24 flex flex-col items-center justify-center space-y-4 font-[family-name:var(--font-lato)]">
-        <div className="w-12 h-12 rounded-full border-3 border-[#013E51] border-t-transparent animate-spin" />
+      <div className="w-full bg-[#f1fafb] min-h-screen py-24 flex flex-col items-center justify-center space-y-4 font-[family-name:var(--font-lato)]">
+        <div className="w-12 h-12 rounded-full border-3 border-[#102c4c] border-t-transparent animate-spin" />
         <div className="text-center space-y-1">
-          <p className="font-bold text-lg text-[#013E51] flex items-center justify-center gap-2">
-            <FiCheckCircle className="text-[#E8B34A] w-5 h-5" />
+          <p className="font-bold text-lg text-[#102c4c] flex items-center justify-center gap-2">
+            <FiCheckCircle className="text-[#087ea5] w-5 h-5" />
             Booking Submitted Successfully!
           </p>
-          <p className="text-xs text-[#013E51]/70">
+          <p className="text-xs text-[#102c4c]/70">
             Redirecting to your booking confirmation...
           </p>
         </div>
@@ -44,37 +44,37 @@ export default function BookingFormPage() {
   }
 
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
+    <div className="w-full bg-[#f1fafb] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-8">
         {/* Breadcrumb & Header */}
         <div>
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs sm:text-sm text-[#013E51]/70 mb-3"
+            className="flex items-center gap-2 text-xs sm:text-sm text-[#102c4c]/70 mb-3"
           >
             <Link
               href={`/${locale}`}
-              className="hover:text-[#013E51] transition-colors"
+              className="hover:text-[#102c4c] transition-colors"
             >
               {t?.breadcrumbHome || "Home"}
             </Link>
             <FiChevronRight className="w-3.5 h-3.5" />
             <Link
               href={`/${locale}/cart`}
-              className="hover:text-[#013E51] transition-colors"
+              className="hover:text-[#102c4c] transition-colors"
             >
               {t?.breadcrumbCart || "Cart"}
             </Link>
             <FiChevronRight className="w-3.5 h-3.5" />
-            <span className="font-bold text-[#013E51]">
+            <span className="font-bold text-[#102c4c]">
               {t?.bookingFormBreadcrumb || "Booking Form"}
             </span>
           </nav>
 
-          <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#013E51]">
+          <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102c4c]">
             {t?.bookingFormPageTitle || "Complete Your Booking"}
           </h1>
-          <p className="text-sm sm:text-base text-[#013E51]/75 max-w-xl mt-1">
+          <p className="text-sm sm:text-base text-[#102c4c]/75 max-w-xl mt-1">
             {t?.bookingFormPageDesc ||
               "Enter your lead guest and hotel pickup details to confirm your itinerary and dispatch your booking voucher."}
           </p>

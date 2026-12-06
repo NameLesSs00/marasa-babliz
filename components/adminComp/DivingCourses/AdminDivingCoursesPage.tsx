@@ -79,9 +79,9 @@ export default function AdminDivingCoursesPage() {
         <button
           type="button"
           onClick={handleCreateNew}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#013E51] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#013E51]/90 transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102c4c] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#102c4c]/90 transition cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#087ea5]" />
           <span>New Course</span>
         </button>
       }
@@ -95,13 +95,13 @@ export default function AdminDivingCoursesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search courses..."
-              className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#013E51]"
+              className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#102c4c]"
             />
           </div>
 
           <div className="text-xs text-gray-500 font-medium">
-            Showing <span className="font-bold text-[#013E51]">{filteredCourses.length}</span> of{" "}
-            <span className="font-bold text-[#013E51]">{totalCount}</span> courses
+            Showing <span className="font-bold text-[#102c4c]">{filteredCourses.length}</span> of{" "}
+            <span className="font-bold text-[#102c4c]">{totalCount}</span> courses
           </div>
         </div>
 
@@ -121,18 +121,18 @@ export default function AdminDivingCoursesPage() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="p-2 rounded-xl border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              className="p-2 rounded-xl border border-gray-200 bg-white text-gray-600 hover:text-[#102c4c] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
               <FiChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs font-semibold text-[#013E51] px-2">
+            <span className="text-xs font-semibold text-[#102c4c] px-2">
               Page {page} of {totalPages}
             </span>
             <button
               type="button"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page >= totalPages}
-              className="p-2 rounded-xl border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              className="p-2 rounded-xl border border-gray-200 bg-white text-gray-600 hover:text-[#102c4c] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
               <FiChevronRight className="w-4 h-4" />
             </button>

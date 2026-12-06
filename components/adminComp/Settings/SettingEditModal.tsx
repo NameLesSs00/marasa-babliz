@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { FiSave } from "react-icons/fi";
 import { toast } from "sonner";
 import { SettingItem } from "@/models/setting";
-import { useUpdateSettingMutation } from "@/features/settings/useSettings";
+import {
+  isValidWhatsAppNumber,
+  useUpdateSettingMutation,
+} from "@/features/settings/useSettings";
 import AdminDrawer from "@/components/adminComp/Common/AdminDrawer";
 
 interface SettingEditModalProps {
@@ -21,12 +24,23 @@ export default function SettingEditModal({
   const isOpen = Boolean(setting);
 
   useEffect(() => {
-    setValue(setting?.value ?? "");
+    const currentValue = setting?.value?.trim() ?? "";
+    setValue(currentValue === "#" ? "" : setting?.value ?? "");
   }, [setting]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!setting) return;
+    if (
+      setting.key.toLowerCase().includes("whatsapp") &&
+      !isValidWhatsAppNumber(value)
+    ) {
+      toast.error(
+        "WhatsApp phone number is not set correctly. Use international format with the country code, such as +<country code><number>."
+      );
+      return;
+    }
+
     try {
       await updateMutation.mutateAsync({
         id: setting.id,
@@ -58,7 +72,7 @@ export default function SettingEditModal({
             type="button"
             onClick={onClose}
             disabled={updateMutation.isPending}
-            className="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-[#013E51]/80 hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
+            className="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-[#102c4c]/80 hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -66,7 +80,7 @@ export default function SettingEditModal({
             type="submit"
             form="setting-edit-form"
             disabled={updateMutation.isPending}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#02526b] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
           >
             <FiSave className="w-4 h-4" />
             <span>{updateMutation.isPending ? "Saving..." : "Save Changes"}</span>
@@ -76,7 +90,7 @@ export default function SettingEditModal({
     >
       <form id="setting-edit-form" onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]/70 mb-1.5">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1.5">
             Setting Key (Read-Only)
           </label>
           <input
@@ -84,14 +98,14 @@ export default function SettingEditModal({
             value={setting?.key ?? ""}
             readOnly
             disabled
-            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-100 text-sm font-mono font-semibold text-[#013E51]/80 cursor-not-allowed"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-100 text-sm font-mono font-semibold text-[#102c4c]/80 cursor-not-allowed"
           />
         </div>
 
         <div>
           <label
             htmlFor="setting-value-input"
-            className="block text-xs font-bold uppercase tracking-wider text-[#013E51]/70 mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1.5"
           >
             Value / URL
           </label>
@@ -102,9 +116,9 @@ export default function SettingEditModal({
             onChange={(e) => setValue(e.target.value)}
             placeholder="https://..."
             autoFocus
-            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-[#013E51] focus:outline-none focus:border-[#013E51] focus:ring-2 focus:ring-[#013E51]/10"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-[#102c4c] focus:outline-none focus:border-[#102c4c] focus:ring-2 focus:ring-[#102c4c]/10"
           />
-          <p className="text-xs text-[#013E51]/50 mt-1.5">
+          <p className="text-xs text-[#102c4c]/50 mt-1.5">
             Leave empty to hide this link across the site.
           </p>
         </div>

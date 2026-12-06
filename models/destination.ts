@@ -51,6 +51,7 @@ export interface DestinationsQueryParams {
   PageSize?: number;
   searchTerm?: string;
   language?: BackendLanguageCode;
+  isDeleted?: boolean;
 }
 
 /**

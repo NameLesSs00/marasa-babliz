@@ -149,14 +149,14 @@ export default function ReviewsSection() {
       <LuShell
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087da5]/12 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087ea5]/12 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
       />
 
       <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">
         <div className="mb-10 flex flex-col gap-7 md:mb-12 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[660px]">
-            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087fa5]">
-              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
+              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
               <span>{t.eyebrow}</span>
             </p>
             <h2
@@ -187,7 +187,7 @@ export default function ReviewsSection() {
                   onClick={() => moveRail(1)}
                   disabled={!canGoPrevious}
                   aria-label={t.previousReviews}
-                  className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white text-[#087da5] transition hover:border-[#087da5] hover:bg-[#087da5] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                  className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white text-[#087ea5] transition hover:border-[#087ea5] hover:bg-[#087ea5] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <FiChevronLeft size={20} aria-hidden="true" />
                 </button>
@@ -196,7 +196,7 @@ export default function ReviewsSection() {
                   onClick={() => moveRail(-1)}
                   disabled={!canGoNext}
                   aria-label={t.nextReviews}
-                  className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white text-[#087da5] transition hover:border-[#087da5] hover:bg-[#087da5] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                  className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white text-[#087ea5] transition hover:border-[#087ea5] hover:bg-[#087ea5] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <FiChevronRight size={20} aria-hidden="true" />
                 </button>
@@ -213,7 +213,7 @@ export default function ReviewsSection() {
             <button
               type="button"
               onClick={() => void refetch()}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#087da5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#076b8b]"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#087ea5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#076b8b]"
             >
               <FiRefreshCw size={15} aria-hidden="true" />
               {t.retry}
@@ -230,7 +230,7 @@ export default function ReviewsSection() {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#087da5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#076b8b]"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#087ea5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#076b8b]"
             >
               {t.writeReview}
               <FiArrowRight size={16} aria-hidden="true" />
@@ -239,7 +239,7 @@ export default function ReviewsSection() {
         ) : (
           <>
             {isError && (
-              <p role="status" className="mb-2 text-sm text-[#9a6a22]">
+              <p role="status" className="mb-2 text-sm text-[#b42318]">
                 {t.refreshError}
               </p>
             )}

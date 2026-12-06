@@ -19,14 +19,14 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
   const { items } = useCartStore();
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl p-6 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 space-y-5 font-[family-name:var(--font-lato)] sticky top-28">
+    <div className="bg-white rounded-2xl sm:rounded-3xl p-6 shadow-[0px_12px_32px_0px_#102c4c1A] border border-gray-100 space-y-5 font-[family-name:var(--font-lato)] sticky top-28">
       <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c]">
           {t?.summaryTitle || "Order Summary"}
         </h3>
         <Link
           href={`/${locale}/cart`}
-          className="text-xs font-semibold text-[#19B8A5] hover:text-[#013E51] transition-colors flex items-center gap-1"
+          className="text-xs font-semibold text-[#1692a4] hover:text-[#102c4c] transition-colors flex items-center gap-1"
         >
           <FiArrowLeft className="w-3 h-3" />
           <span>{t?.backToCart || "Back to Cart"}</span>
@@ -51,14 +51,14 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
               />
             </div>
             <div className="min-w-0 flex-1 text-xs">
-              <h4 className="font-bold text-[#013E51] truncate">{it.name}</h4>
+              <h4 className="font-bold text-[#102c4c] truncate">{it.name}</h4>
               <div className="flex items-center gap-2 text-slate-500 mt-0.5">
                 <span className="flex items-center gap-1">
-                  <FiCalendar className="w-3 h-3 text-[#E8B34A]" />
+                  <FiCalendar className="w-3 h-3 text-[#087ea5]" />
                   {it.leaveDate}
                 </span>
                 <span className="flex items-center gap-1">
-                  <FiUsers className="w-3 h-3 text-[#E8B34A]" />
+                  <FiUsers className="w-3 h-3 text-[#087ea5]" />
                   {(it.noAdult || 0) + (it.noChild || 0)}
                 </span>
               </div>
@@ -68,10 +68,10 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
       </div>
 
       {/* Pricing Breakdown */}
-      <div className="pt-3 border-t border-gray-100 space-y-2.5 text-xs text-[#013E51]/80">
+      <div className="pt-3 border-t border-gray-100 space-y-2.5 text-xs text-[#102c4c]/80">
         <div className="flex items-center justify-between">
           <span>{t?.subtotal || "Subtotal"}</span>
-          <span className="font-semibold text-[#013E51]">
+          <span className="font-semibold text-[#102c4c]">
             &euro;{summary.subtotal.toFixed(2)}
           </span>
         </div>
@@ -88,7 +88,7 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
 
         <div className="pt-3 border-t border-gray-100 flex items-baseline justify-between">
           <div>
-            <span className="font-bold text-sm text-[#013E51] block">
+            <span className="font-bold text-sm text-[#102c4c] block">
               {summary.hasOnContactTrip
                 ? "Partial Estimated Total"
                 : (t?.estimatedTotal || "Total Amount")}
@@ -99,7 +99,7 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
               </span>
             )}
           </div>
-          <span className="font-bold text-xl text-[#013E51]">
+          <span className="font-bold text-xl text-[#102c4c]">
             {summary.hasOnContactTrip ? (
               summary.finalTotal > 0 ? (
                 <>
@@ -121,10 +121,10 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
 
         {/* 50% Deposit Breakdown */}
         {!summary.hasOnContactTrip && summary.finalTotal > 0 && (
-          <div className="pt-2.5 border-t border-gray-100 space-y-1.5 bg-[#FAF7F2] p-2.5 rounded-xl border border-[#013E51]/10 text-xs">
-            <div className="flex items-center justify-between text-[#013E51]">
+          <div className="pt-2.5 border-t border-gray-100 space-y-1.5 bg-[#f7fcfd] p-2.5 rounded-xl border border-[#102c4c]/10 text-xs">
+            <div className="flex items-center justify-between text-[#102c4c]">
               <span className="font-semibold">Deposit Due Online (50%):</span>
-              <span className="font-bold text-[#E8B34A]">
+              <span className="font-bold text-[#087ea5]">
                 &euro;{formatPriceAmount(summary.finalTotal * 0.5)}
               </span>
             </div>
@@ -140,7 +140,7 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
 
       {/* Trust Notice */}
       <div className="pt-3 border-t border-gray-100 flex items-start gap-2 text-xs text-slate-500 leading-snug">
-        <FiShield className="w-4 h-4 text-[#E8B34A] shrink-0 mt-0.5" />
+        <FiShield className="w-4 h-4 text-[#087ea5] shrink-0 mt-0.5" />
         <span>Free cancellation up to 24h before excursion departure. No booking fees.</span>
       </div>
     </div>

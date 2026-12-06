@@ -80,9 +80,9 @@ export default function AdminHeroImagesPage() {
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#102c4c] hover:bg-[#087ea5] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#087ea5]" />
           <span>Add Hero Image</span>
         </button>
       }
@@ -93,7 +93,7 @@ export default function AdminHeroImagesPage() {
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden animate-pulse"
+                className="bg-white rounded-2xl border border-[#102c4c]/10 overflow-hidden animate-pulse"
               >
                 <div className="h-44 bg-gray-100" />
                 <div className="p-4 space-y-2">
@@ -113,7 +113,7 @@ export default function AdminHeroImagesPage() {
             <button
               type="button"
               onClick={() => refetch()}
-              className="px-4 py-2 rounded-xl bg-[#013E51] text-white text-sm font-semibold hover:bg-[#02526b] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#102c4c] text-white text-sm font-semibold hover:bg-[#0c5675] transition-colors cursor-pointer"
             >
               Try Again
             </button>
@@ -121,12 +121,12 @@ export default function AdminHeroImagesPage() {
         )}
 
         {!isLoading && !isError && heroImages.length === 0 && (
-          <div className="bg-white rounded-2xl border border-[#013E51]/10 p-12 text-center space-y-3">
-            <FiImage className="w-10 h-10 text-[#013E51]/30 mx-auto" />
-            <p className="text-sm font-semibold text-[#013E51]">
+          <div className="bg-white rounded-2xl border border-[#102c4c]/10 p-12 text-center space-y-3">
+            <FiImage className="w-10 h-10 text-[#102c4c]/30 mx-auto" />
+            <p className="text-sm font-semibold text-[#102c4c]">
               No hero images yet
             </p>
-            <p className="text-xs text-[#013E51]/60">
+            <p className="text-xs text-[#102c4c]/60">
               Upload your first hero slide to replace the default homepage background.
             </p>
           </div>
@@ -139,10 +139,10 @@ export default function AdminHeroImagesPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-2xs flex flex-col justify-between"
+                  className="bg-white rounded-2xl border border-[#102c4c]/10 overflow-hidden shadow-2xs flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative h-48 bg-[#013E51]/5 overflow-hidden">
+                    <div className="relative h-48 bg-[#102c4c]/5 overflow-hidden">
                       <SafeImage
                         src={imgUrl}
                         alt={item.title || `Hero slide ${item.displayOrder}`}
@@ -151,29 +151,29 @@ export default function AdminHeroImagesPage() {
                         className="object-cover"
                         unoptimized
                       />
-                      <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#013E51]/90 text-white text-[11px] font-bold">
+                      <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#102c4c]/90 text-white text-[11px] font-bold">
                         Order #{item.displayOrder}
                       </span>
                     </div>
 
                     <div className="p-4 space-y-1 font-[family-name:var(--font-lato)]">
-                      <h3 className="font-[family-name:var(--font-lato)] font-bold text-sm text-[#013E51] truncate">
+                      <h3 className="font-[family-name:var(--font-lato)] font-bold text-sm text-[#102c4c] truncate">
                         {item.title || "Untitled Slide"}
                       </h3>
-                      <p className="text-xs text-[#013E51]/60 line-clamp-2 min-h-[2rem]">
+                      <p className="text-xs text-[#102c4c]/60 line-clamp-2 min-h-[2rem]">
                         {item.description || "No custom description"}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-4 py-3 border-t border-[#013E51]/10 bg-[#FAF7F2]/60 flex items-center justify-between gap-2">
+                  <div className="px-4 py-3 border-t border-[#102c4c]/10 bg-[#f7fcfd]/60 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
                         aria-label="Move slide up"
                         disabled={idx === 0 || reorderMutation.isPending}
                         onClick={() => handleMove(idx, "up")}
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#013E51] hover:bg-[#013E51] hover:text-white transition-colors disabled:opacity-35 cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition-colors disabled:opacity-35 cursor-pointer"
                       >
                         <FiArrowUp className="w-3.5 h-3.5" />
                       </button>
@@ -185,7 +185,7 @@ export default function AdminHeroImagesPage() {
                           reorderMutation.isPending
                         }
                         onClick={() => handleMove(idx, "down")}
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#013E51] hover:bg-[#013E51] hover:text-white transition-colors disabled:opacity-35 cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition-colors disabled:opacity-35 cursor-pointer"
                       >
                         <FiArrowDown className="w-3.5 h-3.5" />
                       </button>
@@ -195,7 +195,7 @@ export default function AdminHeroImagesPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenEdit(item)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#013E51]/8 hover:bg-[#013E51] text-[#013E51] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#102c4c]/8 hover:bg-[#102c4c] text-[#102c4c] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <FiEdit2 className="w-3.5 h-3.5" />
                         <span>Edit</span>

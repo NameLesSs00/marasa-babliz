@@ -46,55 +46,55 @@ export default function CheckoutPaymentPage() {
 
   if (!hydrated) {
     return (
-      <div className="w-full bg-[#F7EDE1] min-h-screen py-16 flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-[#013E51] border-t-transparent animate-spin" />
+      <div className="w-full bg-[#f1fafb] min-h-screen py-16 flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#102c4c] border-t-transparent animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
+    <div className="w-full bg-[#f1fafb] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
         <div>
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs sm:text-sm text-[#013E51]/70 mb-3"
+            className="flex items-center gap-2 text-xs sm:text-sm text-[#102c4c]/70 mb-3"
           >
-            <Link href={`/${locale}`} className="hover:text-[#013E51] transition-colors">
+            <Link href={`/${locale}`} className="hover:text-[#102c4c] transition-colors">
               {t.breadcrumbHome || "Home"}
             </Link>
             <FiChevronRight className="w-3.5 h-3.5" />
-            <span className="font-bold text-[#013E51]">
+            <span className="font-bold text-[#102c4c]">
               {t.breadcrumbPayment || "Secure Card Payment"}
             </span>
           </nav>
 
-          <div className="flex items-center gap-2 text-xs font-bold text-[#E8B34A] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#087ea5] uppercase tracking-wider mb-1">
             <FiLock className="w-3.5 h-3.5" />
             <span>{t.eyebrow || "Encrypted Online Checkout"}</span>
           </div>
-          <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#013E51]">
+          <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102c4c]">
             {t.pageTitle || "Complete Your Payment"}
           </h1>
-          <p className="text-sm sm:text-base text-[#013E51]/75 max-w-2xl mt-1">
+          <p className="text-sm sm:text-base text-[#102c4c]/75 max-w-2xl mt-1">
             {t.pageSubtitle ||
               "Pay securely with your debit or credit card directly on our website to confirm your booking immediately."}
           </p>
         </div>
 
         {!session ? (
-          <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#013E51]/10 shadow-sm text-center space-y-4">
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#102c4c]/10 shadow-sm text-center space-y-4">
+            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
               {t.noSessionTitle || "No Active Payment Session"}
             </h2>
-            <p className="text-sm text-[#013E51]/70 max-w-md mx-auto">
+            <p className="text-sm text-[#102c4c]/70 max-w-md mx-auto">
               {t.noSessionDesc ||
                 "Your payment session could not be found or has already been completed. Please return to your cart to start a booking."}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link
                 href={`/${locale}/cart`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#013E51] text-white text-xs sm:text-sm font-bold hover:bg-[#022c3a] transition"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#102c4c] text-white text-xs sm:text-sm font-bold hover:bg-[#09395a] transition"
               >
                 <FiArrowLeft className="w-4 h-4" />
                 <span>{t.backToCart || "Back to Cart"}</span>
@@ -142,7 +142,7 @@ export default function CheckoutPaymentPage() {
                         livePaymentDetail?.currency
                       )
                     }
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#013E51] text-white text-xs sm:text-sm font-bold hover:bg-[#022c3a] transition cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#102c4c] text-white text-xs sm:text-sm font-bold hover:bg-[#09395a] transition cursor-pointer"
                   >
                     <span>View Booking Voucher</span>
                   </button>

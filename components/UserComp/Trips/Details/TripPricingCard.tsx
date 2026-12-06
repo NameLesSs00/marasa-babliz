@@ -1,7 +1,7 @@
 "use client";
 
 import { Dictionary } from "@/features/i18n/i18nConfig";
-import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
+import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
 
 interface TripPricingCardProps {
   adultPrice: number;
@@ -23,7 +23,7 @@ export default function TripPricingCard({
   dict,
 }: TripPricingCardProps) {
   const settings = useSiteSettings();
-  const whatsappDigits = toDialDigits(settings.whatsapp_number);
+  const whatsappDigits = getWhatsAppDigits(settings.whatsapp_number);
   const isOnContact = Number(adultPrice) <= 0;
   const isPrivate = categoryName?.toLowerCase().includes("private");
 
@@ -35,31 +35,31 @@ export default function TripPricingCard({
     : "";
 
   return (
-    <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#E8B34A]/30 shadow-xs space-y-5 font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#e1f6fa]/30 shadow-xs space-y-5 font-[family-name:var(--font-lato)]">
       {/* Header with Gold Divider */}
       <div className="flex items-center gap-4">
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] whitespace-nowrap">
+        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] whitespace-nowrap">
           {dict.pricing}
         </h2>
         <span
           aria-hidden="true"
-          className="flex-1 h-[1.5px] bg-[#E8B34A]/60 rounded-full"
+          className="flex-1 h-[1.5px] bg-[#e1f6fa]/60 rounded-full"
         />
       </div>
 
       {isOnContact ? (
-        <div className="rounded-2xl border border-[#E8B34A]/40 bg-[#FAF7F2] p-5 sm:p-6 space-y-3">
+        <div className="rounded-2xl border border-[#e1f6fa]/40 bg-[#f7fcfd] p-5 sm:p-6 space-y-3">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#013E51] text-white font-bold text-xs sm:text-sm">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#102c4c] text-white font-bold text-xs sm:text-sm">
               {dict.priceOnContact || "Price available on contact"}
             </span>
             {isPrivate && (
-              <span className="text-xs font-semibold text-[#888888]">
+              <span className="text-xs font-semibold text-[#4c6577]">
                 ({dict.privateTransfer || "Private Transfer"} + {dict.selectedServices || "Services"})
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm text-[#013E51]/85 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#102c4c]/85 leading-relaxed">
             {dict.whatsappFullPriceNotice || "Please contact us on WhatsApp to know the full price."}
           </p>
           {whatsappUrl && (
@@ -81,7 +81,7 @@ export default function TripPricingCard({
             <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 tracking-wider uppercase block">
               {dict.adults}
             </span>
-            <div className="text-[#013E51]">
+            <div className="text-[#102c4c]">
               <span className="text-xl sm:text-2xl font-extrabold">
                 {Number(adultPrice).toFixed(0)}&nbsp;&euro;
               </span>
@@ -96,7 +96,7 @@ export default function TripPricingCard({
             <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 tracking-wider uppercase block">
               {dict.child}
             </span>
-            <div className="text-[#013E51]">
+            <div className="text-[#102c4c]">
               <span className="text-xl sm:text-2xl font-extrabold">
                 {Number(childPrice).toFixed(0)}&nbsp;&euro;
               </span>
@@ -111,8 +111,8 @@ export default function TripPricingCard({
             <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 tracking-wider uppercase block">
               {dict.infant}
             </span>
-            <div className="text-[#013E51]">
-              <span className="text-xl sm:text-2xl font-extrabold text-[#19B8A5]">
+            <div className="text-[#102c4c]">
+              <span className="text-xl sm:text-2xl font-extrabold text-[#1692a4]">
                 {Number(infPrice) > 0 ? `${Number(infPrice).toFixed(0)} €` : dict.free}
               </span>
             </div>

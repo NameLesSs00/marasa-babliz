@@ -66,22 +66,22 @@ export default function AdminGalleryPage() {
         <button
           type="button"
           onClick={() => setIsUploadOpen(true)}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#102c4c] hover:bg-[#087ea5] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiUploadCloud className="w-4 h-4 text-[#E8B34A]" />
+          <FiUploadCloud className="w-4 h-4 text-[#087ea5]" />
           <span>Upload Image</span>
         </button>
       }
     >
       <div className="space-y-6">
-        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#102c4c]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="relative w-full sm:w-80">
             <input
               type="search"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search images by filename or URL..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
             />
             <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           </div>
@@ -93,8 +93,8 @@ export default function AdminGalleryPage() {
                 onClick={() => setFeaturedFilter(filter.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   featuredFilter === filter.id
-                    ? "bg-[#013E51] text-white"
-                    : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                    ? "bg-[#102c4c] text-white"
+                    : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
                 }`}
               >
                 {filter.label}
@@ -109,7 +109,7 @@ export default function AdminGalleryPage() {
           <GalleryEmpty onUpload={() => setIsUploadOpen(true)} />
         )}
         {!isLoading && !isError && images.length > 0 && filteredImages.length === 0 && (
-          <div className="bg-white rounded-2xl border border-[#013E51]/10 p-10 text-center text-sm font-semibold text-[#013E51]/70">
+          <div className="bg-white rounded-2xl border border-[#102c4c]/10 p-10 text-center text-sm font-semibold text-[#102c4c]/70">
             No gallery images match the current filters.
           </div>
         )}
@@ -118,9 +118,9 @@ export default function AdminGalleryPage() {
             {filteredImages.map((image) => (
               <article
                 key={image.id}
-                className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-2xs group"
+                className="bg-white rounded-2xl border border-[#102c4c]/10 overflow-hidden shadow-2xs group"
               >
-                <div className="relative h-52 bg-[#013E51]/5 cursor-pointer" onClick={() => setViewingItem(image)}>
+                <div className="relative h-52 bg-[#102c4c]/5 cursor-pointer" onClick={() => setViewingItem(image)}>
                   <SafeImage
                     src={resolveApiImageUrl(image.imageUrl)}
                     alt="Gallery image"
@@ -129,22 +129,22 @@ export default function AdminGalleryPage() {
                     className="object-cover transition group-hover:scale-105"
                     unoptimized
                   />
-                  <div className="absolute inset-0 bg-[#013E51]/0 group-hover:bg-[#013E51]/40 transition flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[#102c4c]/0 group-hover:bg-[#102c4c]/40 transition flex items-center justify-center">
                     <div className="opacity-0 group-hover:opacity-100 transition transform scale-90 group-hover:scale-100">
-                      <div className="w-12 h-12 rounded-full bg-white text-[#013E51] flex items-center justify-center shadow-lg">
+                      <div className="w-12 h-12 rounded-full bg-white text-[#102c4c] flex items-center justify-center shadow-lg">
                         <FiEye className="w-6 h-6" />
                       </div>
                     </div>
                   </div>
                   {image.isFeatured && (
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#013E51]/90 text-white text-[11px] font-bold">
-                      <FiStar className="w-3.5 h-3.5 text-[#E8B34A]" />
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#102c4c]/90 text-white text-[11px] font-bold">
+                      <FiStar className="w-3.5 h-3.5 text-[#087ea5]" />
                       Featured
                     </span>
                   )}
                 </div>
                 <div className="p-4 flex items-center justify-between gap-3">
-                  <p className="min-w-0 text-xs text-[#013E51]/60 truncate" title={image.imageUrl}>
+                  <p className="min-w-0 text-xs text-[#102c4c]/60 truncate" title={image.imageUrl}>
                     {image.imageUrl.split("/").pop() || "Image"}
                   </p>
                   <button
@@ -185,7 +185,7 @@ function GallerySkeleton() {
       {[1, 2, 3].map((index) => (
         <div
           key={index}
-          className="h-64 rounded-2xl bg-white border border-[#013E51]/10 animate-pulse"
+          className="h-64 rounded-2xl bg-white border border-[#102c4c]/10 animate-pulse"
         />
       ))}
     </div>
@@ -201,7 +201,7 @@ function GalleryError({ onRetry }: { onRetry: () => void }) {
       <button
         type="button"
         onClick={onRetry}
-        className="px-4 py-2 rounded-xl bg-[#013E51] text-white text-sm font-semibold hover:bg-[#02526b] transition-colors cursor-pointer"
+        className="px-4 py-2 rounded-xl bg-[#102c4c] text-white text-sm font-semibold hover:bg-[#0c5675] transition-colors cursor-pointer"
       >
         Try Again
       </button>
@@ -211,20 +211,20 @@ function GalleryError({ onRetry }: { onRetry: () => void }) {
 
 function GalleryEmpty({ onUpload }: { onUpload: () => void }) {
   return (
-    <div className="bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-16 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 text-center flex flex-col items-center">
-      <div className="w-16 h-16 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mb-4">
+    <div className="bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-16 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#102c4c]/10 text-center flex flex-col items-center">
+      <div className="w-16 h-16 rounded-2xl bg-[#102c4c]/5 text-[#102c4c] flex items-center justify-center mb-4">
         <FiImage className="w-8 h-8" />
       </div>
-      <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+      <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
         Gallery is Empty
       </h2>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mt-2 mb-6">
+      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577] max-w-md mt-2 mb-6">
         Upload a photograph to begin building the gallery.
       </p>
       <button
         type="button"
         onClick={onUpload}
-        className="inline-flex items-center gap-2 bg-[#FAF7F2] hover:bg-[#013E51] text-[#013E51] hover:text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer border border-[#013E51]/10"
+        className="inline-flex items-center gap-2 bg-[#f7fcfd] hover:bg-[#102c4c] text-[#102c4c] hover:text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer border border-[#102c4c]/10"
       >
         <FiUploadCloud className="w-4 h-4" />
         <span>Upload First Image</span>

@@ -137,16 +137,16 @@ export default function BookingCreateDrawer({
             type="submit"
             form="booking-create-form"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#087ea5] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
           >
             {isSubmitting ? (
               <>
-                <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
                 <span>Creating Booking...</span>
               </>
             ) : (
               <>
-                <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+                <FiCheck className="w-4 h-4 text-[#087ea5]" />
                 <span>Submit Booking</span>
               </>
             )}
@@ -177,15 +177,15 @@ export default function BookingCreateDrawer({
         {/* Excursions Booked List */}
         <div className="space-y-3">
           <div className="flex items-center justify-between border-b border-gray-100 pb-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
               Excursions ({tripsBookings.length})
             </h4>
             <button
               type="button"
               onClick={handleAddTrip}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#013E51]/20 bg-[#FAF7F2] text-xs font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-[#f7fcfd] text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
             >
-              <FiPlus className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <FiPlus className="w-3.5 h-3.5 text-[#087ea5]" />
               <span>Add Another Excursion</span>
             </button>
           </div>

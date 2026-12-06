@@ -80,18 +80,18 @@ export default function HotelFacilityCard({
   const otherLanguages = TRIP_TYPE_LANGUAGES.filter((lang) => lang.code !== "EN");
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-[#FAF7F2]/40 p-4 space-y-4">
+    <div className="rounded-2xl border border-gray-200 bg-[#f7fcfd]/40 p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200/80 pb-3">
         <div className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-lg bg-[#013E51] text-[#E8B34A] text-xs font-bold flex items-center justify-center">
+          <span className="w-6 h-6 rounded-lg bg-[#102c4c] text-[#e1f6fa] text-xs font-bold flex items-center justify-center">
             {index + 1}
           </span>
           <div className="flex items-center gap-2">
             <HotelFacilityIcon
               iconKey={facility.icon}
-              className="w-4 h-4 text-[#013E51]"
+              className="w-4 h-4 text-[#102c4c]"
             />
-            <span className="text-xs font-bold text-[#013E51]">
+            <span className="text-xs font-bold text-[#102c4c]">
               {facility.name.en || `Facility #${index + 1}`}
             </span>
           </div>
@@ -118,7 +118,7 @@ export default function HotelFacilityCard({
       </div>
 
       <div className="space-y-3">
-        <label className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
+        <label className="text-[11px] font-bold uppercase tracking-wider text-[#102c4c] block">
           Facility Name
         </label>
         
@@ -126,7 +126,7 @@ export default function HotelFacilityCard({
           {englishLanguage.map((lang) => {
             const key = lang.code.toLowerCase() as keyof HotelTranslationInput;
             return (
-              <div key={lang.code} className="space-y-1 p-2 rounded-lg bg-[#FAF7F2]/80 border border-[#013E51]/10">
+              <div key={lang.code} className="space-y-1 p-2 rounded-lg bg-[#f7fcfd]/80 border border-[#102c4c]/10">
                 <div className="flex items-center gap-1.5">
                   <LanguageFlag code={lang.code} size="xs" />
                   <span className="text-[10px] font-bold text-gray-600">
@@ -139,7 +139,7 @@ export default function HotelFacilityCard({
                   value={facility.name[key] || ""}
                   onChange={(e) => handleNameChange(key, e.target.value)}
                   placeholder={`Facility name...`}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#102c4c] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#102c4c]"
                 />
               </div>
             );
@@ -172,7 +172,7 @@ export default function HotelFacilityCard({
                       value={facility.name[key] || ""}
                       onChange={(e) => handleNameChange(key, e.target.value)}
                       placeholder={`Facility name in ${lang.code}...`}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#102c4c] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#102c4c]"
                     />
                   </div>
                 );
@@ -183,13 +183,13 @@ export default function HotelFacilityCard({
       </div>
       <div className="space-y-2 pt-2 border-t border-gray-200/60">
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
+          <label className="text-[11px] font-bold uppercase tracking-wider text-[#102c4c] block">
             Feature Details ({facility.values.length})
           </label>
           <button
             type="button"
             onClick={handleAddValue}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#013E51]/20 bg-white text-[11px] font-bold text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#102c4c]/20 bg-white text-[11px] font-bold text-[#102c4c] hover:bg-[#f7fcfd] transition cursor-pointer"
           >
             <FiPlus className="w-3 h-3" />
             <span>Add Feature</span>
@@ -225,7 +225,7 @@ export default function HotelFacilityCard({
                   value={val.en}
                   onChange={(e) => handleValueChange(vIdx, "en", e.target.value)}
                   placeholder="Feature in English (e.g. Private sandy beach)..."
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF7F2]/40 text-xs text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#f7fcfd]/40 text-xs text-[#102c4c] font-medium placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#102c4c]"
                 />
 
                 <LanguageToggleButton
@@ -249,7 +249,7 @@ export default function HotelFacilityCard({
                             value={val[k] || ""}
                             onChange={(e) => handleValueChange(vIdx, k, e.target.value)}
                             placeholder={lang.code}
-                            className="w-full px-2 py-1 rounded-md border border-gray-200 bg-white text-[11px] text-[#013E51] placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                            className="w-full px-2 py-1 rounded-md border border-gray-200 bg-white text-[11px] text-[#102c4c] placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#102c4c]"
                           />
                         </div>
                       );

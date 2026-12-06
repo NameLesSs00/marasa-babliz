@@ -78,7 +78,7 @@ export default function AddReviewModal({
 
         {/* Modal Header */}
         <div className="pr-12 mb-6">
-          <h3 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#013E51]">
+          <h3 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#102c4c]">
             Write a Review
           </h3>
           <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-gray-500 font-normal mt-1">
@@ -91,7 +91,7 @@ export default function AddReviewModal({
           {/* Name Fields */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5">
+              <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5">
                 First Name *
               </label>
               <input
@@ -100,11 +100,11 @@ export default function AddReviewModal({
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="e.g. Hassan"
-                className="w-full h-[50px] bg-[#F3F4F6] rounded-2xl px-4 font-[family-name:var(--font-lato)] text-sm text-[#013E51] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 border border-transparent"
+                className="w-full h-[50px] bg-[#F3F4F6] rounded-2xl px-4 font-[family-name:var(--font-lato)] text-sm text-[#102c4c] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 border border-transparent"
               />
             </div>
             <div>
-              <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5">
+              <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5">
                 Last Name *
               </label>
               <input
@@ -113,14 +113,14 @@ export default function AddReviewModal({
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="e.g. El-Sayed"
-                className="w-full h-[50px] bg-[#F3F4F6] rounded-2xl px-4 font-[family-name:var(--font-lato)] text-sm text-[#013E51] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 border border-transparent"
+                className="w-full h-[50px] bg-[#F3F4F6] rounded-2xl px-4 font-[family-name:var(--font-lato)] text-sm text-[#102c4c] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 border border-transparent"
               />
             </div>
           </div>
 
           {/* Email */}
           <div>
-            <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5">
+            <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5">
               Your E-mail *
             </label>
             <input
@@ -129,13 +129,13 @@ export default function AddReviewModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="info@example.com"
-              className="w-full h-[50px] bg-[#F3F4F6] rounded-2xl px-4 font-[family-name:var(--font-lato)] text-sm text-[#013E51] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 border border-transparent"
+              className="w-full h-[50px] bg-[#F3F4F6] rounded-2xl px-4 font-[family-name:var(--font-lato)] text-sm text-[#102c4c] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 border border-transparent"
             />
           </div>
 
           {/* Rating */}
           <div>
-            <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5">
+            <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5">
               Rating ({rating} Stars)
             </label>
             <div className="flex items-center gap-1.5 pt-0.5">
@@ -153,8 +153,8 @@ export default function AddReviewModal({
                     <FiStar
                       className={`text-2xl transition-colors ${
                         isFilled
-                          ? "fill-[#E8B34A] text-[#E8B34A]"
-                          : "text-[#E8B34A]/40 stroke-[#E8B34A]"
+                          ? "fill-[#087ea5] text-[#087ea5]"
+                          : "text-[#087ea5]/40 stroke-[#087ea5]"
                       }`}
                     />
                   </button>
@@ -165,7 +165,7 @@ export default function AddReviewModal({
 
           {/* Review Details */}
           <div>
-            <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5">
+            <label className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5">
               Review Details *
             </label>
             <textarea
@@ -174,7 +174,7 @@ export default function AddReviewModal({
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Tell us about your experience..."
-              className="w-full h-28 bg-[#F3F4F6] rounded-2xl p-4 font-[family-name:var(--font-lato)] text-sm text-[#013E51] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 border border-transparent resize-none"
+              className="w-full h-28 bg-[#F3F4F6] rounded-2xl p-4 font-[family-name:var(--font-lato)] text-sm text-[#102c4c] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 border border-transparent resize-none"
             />
           </div>
 
@@ -184,17 +184,17 @@ export default function AddReviewModal({
               type="button"
               onClick={onClose}
               disabled={createMutation.isPending}
-              className="h-[50px] px-6 rounded-2xl border border-gray-300 font-[family-name:var(--font-lato)] text-sm font-bold text-[#013E51] hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
+              className="h-[50px] px-6 rounded-2xl border border-gray-300 font-[family-name:var(--font-lato)] text-sm font-bold text-[#102c4c] hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createMutation.isPending}
-              className="h-[50px] flex-1 rounded-2xl bg-[#013E51] text-white font-[family-name:var(--font-lato)] text-sm font-bold hover:bg-[#024f68] transition-colors shadow-md cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2"
+              className="h-[50px] flex-1 rounded-2xl bg-[#102c4c] text-white font-[family-name:var(--font-lato)] text-sm font-bold hover:bg-[#0c5675] transition-colors shadow-md cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2"
             >
               {createMutation.isPending && (
-                <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
               )}
               <span>Submit Review</span>
             </button>

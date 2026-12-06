@@ -71,7 +71,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#E8B34A]/30 overflow-hidden"
+          className="relative w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#e1f6fa]/30 overflow-hidden"
         >
           {/* Close button */}
           <button
@@ -84,11 +84,11 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
 
           {/* Modal Header */}
           <div className="mb-6">
-            <h3 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51]">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#102c4c]">
               {dict.reviewModalTitle}
             </h3>
             {tripTitle && (
-              <p className="text-xs text-[#E8B34A] font-semibold mt-1 truncate">
+              <p className="text-xs text-[#087ea5] font-semibold mt-1 truncate">
                 {tripTitle}
               </p>
             )}
@@ -97,7 +97,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Star Rating Selector */}
             <div>
-              <label className="block text-xs font-bold text-[#013E51] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-[#102c4c] uppercase tracking-wider mb-2">
                 {dict.rating}
               </label>
               <div className="flex items-center gap-2">
@@ -115,14 +115,14 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
                       <FiStar
                         className={`text-2xl transition-colors ${
                           active
-                            ? "text-[#E8B34A] fill-[#E8B34A]"
+                            ? "text-[#087ea5] fill-[#087ea5]"
                             : "text-slate-200"
                         }`}
                       />
                     </button>
                   );
                 })}
-                <span className="text-xs font-bold text-[#013E51] ml-2">
+                <span className="text-xs font-bold text-[#102c4c] ml-2">
                   {hoveredRate ?? rate} / 5
                 </span>
               </div>
@@ -139,7 +139,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
                   required
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E8B34A] focus:border-[#E8B34A] transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#087ea5] focus:border-[#087ea5] transition-all"
                   placeholder="e.g. John"
                 />
               </div>
@@ -152,7 +152,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
                   required
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E8B34A] focus:border-[#E8B34A] transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#087ea5] focus:border-[#087ea5] transition-all"
                   placeholder="e.g. Doe"
                 />
               </div>
@@ -168,7 +168,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E8B34A] focus:border-[#E8B34A] transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#087ea5] focus:border-[#087ea5] transition-all"
                 placeholder="name@example.com"
               />
             </div>
@@ -183,7 +183,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
                 rows={4}
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E8B34A] focus:border-[#E8B34A] transition-all resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#087ea5] focus:border-[#087ea5] transition-all resize-none"
                 placeholder={dict.reviewPlaceholder}
               />
             </div>
@@ -192,7 +192,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
             <button
               type="submit"
               disabled={createMutation.isPending}
-              className="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-[#E8B34A] to-[#D49E35] text-[#013E51] font-bold text-sm tracking-wide shadow-md hover:shadow-lg disabled:opacity-50 transition-all"
+              className="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-[#e1f6fa] to-[#c2e8ee] text-[#102c4c] font-bold text-sm tracking-wide shadow-md hover:shadow-lg disabled:opacity-50 transition-all"
             >
               {createMutation.isPending ? dict.submitting : dict.submitReview}
             </button>

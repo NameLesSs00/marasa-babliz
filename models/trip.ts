@@ -35,7 +35,6 @@ export enum TripCategoryEnum {
 
 export const TRIP_CATEGORY_OPTIONS = [
   { value: TripCategoryEnum.Normal, label: "Groups" },
-  { value: TripCategoryEnum.Private, label: "Private" },
 ] as const;
 
 export enum DurationTypeEnum {

@@ -14,7 +14,9 @@ export async function getDestinations(
   params?: DestinationsQueryParams
 ): Promise<DestinationApiItem[]> {
   const language = params?.language || "EN";
-  const queryParams: Record<string, string | number> = {};
+  const queryParams: Record<string, string | number | boolean> = {
+    isDeleted: params?.isDeleted ?? false,
+  };
 
   if (params?.PageNumber) queryParams.PageNumber = params.PageNumber;
   if (params?.PageSize) queryParams.PageSize = params.PageSize;
@@ -25,7 +27,7 @@ export async function getDestinations(
   const response = await apiClient.get<ApiResponse<DestinationApiItem[]>>(
     "/api/Destinations",
     {
-      params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+      params: queryParams,
       headers: {
         "Accept-Language": language,
       },
@@ -155,6 +157,10 @@ export async function updateDestination(
 
 export async function deleteDestination(id: number): Promise<void> {
   await apiClient.delete<ApiResponse<string>>(`/api/Destinations/${id}`);
+}
+
+export async function restoreDestination(id: number): Promise<void> {
+  await apiClient.put<ApiResponse<string>>(`/api/Destinations/${id}/restore`);
 }
 
 export async function updateDestinationImage(

@@ -37,7 +37,7 @@ export default function TrustStripSection() {
   return (
     <section
       aria-label="Key guarantees"
-      className="w-full bg-[#fff5e6] text-[#102c4c]"
+      className="w-full bg-[#f1fafb] text-[#102c4c]"
     >
       <div className="mx-auto grid w-[calc(100%-36px)] max-w-[1240px] grid-cols-1 gap-[13px] py-[19px] md:w-[calc(100%-56px)] sm:grid-cols-3 sm:gap-6 sm:py-[30px] xl:w-[calc(100%-112px)]">
         {items.map((item, idx) => {

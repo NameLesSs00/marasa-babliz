@@ -49,7 +49,7 @@ export default function FlightBookingDeleteModal({
         <div className="p-6 space-y-4">
           <p className="text-sm text-gray-600 leading-relaxed">
             Are you sure you want to permanently delete flight booking{" "}
-            <span className="font-mono font-bold text-[#013E51]">
+            <span className="font-mono font-bold text-[#102c4c]">
               #{booking.id}
             </span>{" "}
             ({booking.departureAirport} to {booking.arrivalAirport})? This action

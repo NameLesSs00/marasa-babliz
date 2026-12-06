@@ -80,18 +80,18 @@ export default function TripsFiltersPanel({
       initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
       animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.45 }}
-      className="w-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 font-[family-name:var(--font-lato)]"
+      className="w-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 shadow-[0px_12px_32px_0px_#102c4c1A] border border-gray-100 font-[family-name:var(--font-lato)]"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-12 gap-3 sm:gap-4 items-center">
         {/* Search Input */}
         <div className="sm:col-span-2 lg:col-span-3 xl:col-span-3 relative">
-          <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
+          <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
           <input
             type="text"
             placeholder={t.searchPlaceholder}
             value={filters.search}
             onChange={(e) => onChange({ ...filters, search: e.target.value })}
-            className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51] outline-hidden transition-colors"
+            className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#102c4c] placeholder:text-[#102c4c]/40 focus:border-[#102c4c] focus:ring-1 focus:ring-[#102c4c] outline-hidden transition-colors"
           />
           {filters.search && (
             <button
@@ -107,7 +107,7 @@ export default function TripsFiltersPanel({
 
         {/* Trip Type Dropdown */}
         <div className="sm:col-span-1 lg:col-span-3 xl:col-span-2 relative">
-          <FiTag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
+          <FiTag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
           <select
             value={filters.typeId !== undefined ? String(filters.typeId) : ""}
             onChange={(e) =>
@@ -117,7 +117,7 @@ export default function TripsFiltersPanel({
               })
             }
             aria-label="Filter by trip type"
-            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#013E51] focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51] outline-hidden appearance-none cursor-pointer truncate"
+            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#102c4c] focus:border-[#102c4c] focus:ring-1 focus:ring-[#102c4c] outline-hidden appearance-none cursor-pointer truncate"
           >
             <option value="">{t.allTypes}</option>
             {tripTypes.map((type) => (
@@ -126,12 +126,12 @@ export default function TripsFiltersPanel({
               </option>
             ))}
           </select>
-          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
+          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
         </div>
 
         {/* Destination Dropdown */}
         <div className="sm:col-span-1 lg:col-span-2 xl:col-span-3 relative">
-          <FiMapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
+          <FiMapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
           <select
             value={
               filters.destinationId !== undefined
@@ -147,7 +147,7 @@ export default function TripsFiltersPanel({
               })
             }
             aria-label="Filter by destination"
-            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#013E51] focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51] outline-hidden appearance-none cursor-pointer truncate"
+            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#102c4c] focus:border-[#102c4c] focus:ring-1 focus:ring-[#102c4c] outline-hidden appearance-none cursor-pointer truncate"
           >
             <option value="">{t.allDestinations}</option>
             {destinations.map((dest) => (
@@ -156,12 +156,12 @@ export default function TripsFiltersPanel({
               </option>
             ))}
           </select>
-          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
+          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
         </div>
 
         {/* Category Dropdown */}
         <div className="sm:col-span-1 lg:col-span-2 xl:col-span-2 relative">
-          <FiUsers className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
+          <FiUsers className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
           <select
             value={
               filters.category !== undefined ? String(filters.category) : ""
@@ -173,13 +173,13 @@ export default function TripsFiltersPanel({
               })
             }
             aria-label="Filter by category"
-            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#013E51] focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51] outline-hidden appearance-none cursor-pointer truncate"
+            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#102c4c] focus:border-[#102c4c] focus:ring-1 focus:ring-[#102c4c] outline-hidden appearance-none cursor-pointer truncate"
           >
             <option value="">{t.allCategories}</option>
             <option value="1">{t.categoryPrivate}</option>
             <option value="2">{t.categoryGroup}</option>
           </select>
-          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
+          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
         </div>
 
         {/* Price Inputs */}
@@ -196,13 +196,13 @@ export default function TripsFiltersPanel({
       {/* Active Filters Clear Row */}
       {hasActiveFilters && (
         <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-          <span className="text-[#888888] font-medium">
+          <span className="text-[#4c6577] font-medium">
             Active filters applied
           </span>
           <button
             type="button"
             onClick={onReset}
-            className="text-[#E8B34A] hover:text-[#d8a339] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
+            className="text-[#087ea5] hover:text-[#087ea5] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
           >
             <FiX className="w-3.5 h-3.5" />
             <span>{t.clearFilters}</span>

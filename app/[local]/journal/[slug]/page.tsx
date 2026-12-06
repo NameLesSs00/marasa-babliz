@@ -6,15 +6,15 @@ import {
   getLocalizedRouteMetadata,
 } from "@/shared/utils/seo";
 
-interface BlogDetailRouteProps {
+interface JournalDetailRouteProps {
   params: Promise<{ local: string; slug: string }>;
 }
 
 export async function generateMetadata({
   params,
-}: BlogDetailRouteProps): Promise<Metadata> {
+}: JournalDetailRouteProps): Promise<Metadata> {
   const { local, slug } = await params;
-  const pathSuffix = `/blog/${encodeURIComponent(slug)}`;
+  const pathSuffix = `/journal/${encodeURIComponent(slug)}`;
   const seo = await fetchBlogSeo(slug, local);
 
   if (!seo) {
@@ -31,9 +31,9 @@ export async function generateMetadata({
   });
 }
 
-export default async function BlogDetailRoute({
+export default async function JournalDetailRoute({
   params,
-}: BlogDetailRouteProps) {
+}: JournalDetailRouteProps) {
   const { local, slug } = await params;
   return <BlogDetailPage slug={slug} locale={local} />;
 }

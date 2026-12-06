@@ -23,15 +23,15 @@ export default function TripAvailableDaysSelector({
   return (
     <div className="space-y-2 pt-2">
       <div className="flex items-center justify-between">
-        <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+        <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
           Available Days of Week <span className="text-red-500">*</span>
         </label>
-        <label className="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-[#013E51] hover:text-[#025670] transition">
+        <label className="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-[#102c4c] hover:text-[#087ea5] transition">
           <input
             type="checkbox"
             checked={isAllDaysSelected}
             onChange={(e) => onSelectAllDaysToggle(e.target.checked)}
-            className="w-3.5 h-3.5 rounded border-gray-300 text-[#013E51] focus:ring-[#013E51] cursor-pointer"
+            className="w-3.5 h-3.5 rounded border-gray-300 text-[#102c4c] focus:ring-[#102c4c] cursor-pointer"
           />
           <span>Select All Days</span>
         </label>
@@ -50,8 +50,8 @@ export default function TripAvailableDaysSelector({
               onClick={() => onAvailabilityDayToggle(d.dayNo)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition cursor-pointer border ${
                 isSelected
-                  ? "bg-[#013E51] text-white border-[#013E51]"
-                  : "bg-[#FAF7F2] text-[#013E51]/70 border-gray-200 hover:bg-gray-100"
+                  ? "bg-[#102c4c] text-white border-[#102c4c]"
+                  : "bg-[#f7fcfd] text-[#102c4c]/70 border-gray-200 hover:bg-gray-100"
               }`}
             >
               {d.short}

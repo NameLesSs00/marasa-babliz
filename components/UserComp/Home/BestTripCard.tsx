@@ -118,17 +118,17 @@ export default function BestTripCard({
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex items-center gap-1.5 font-[family-name:var(--font-lato)] text-[13px] font-medium text-[#58717a]">
-          <FiMapPin className="h-4 w-4 shrink-0 text-[#087da5]" />
+          <FiMapPin className="h-4 w-4 shrink-0 text-[#087ea5]" />
           <span className="line-clamp-1">{trip.location}</span>
           {trip.durationValue && trip.durationTypeName && (
-            <span className="ml-2 px-2 py-0.5 rounded-full border border-[#dbe8ed] text-[11px] font-medium text-[#087da5]">
+            <span className="ml-2 px-2 py-0.5 rounded-full border border-[#dbe8ed] text-[11px] font-medium text-[#087ea5]">
               {trip.durationValue} {trip.durationTypeName}
             </span>
           )}
         </div>
 
         <Link href={detailsPath} className="block">
-          <h3 className="line-clamp-2 font-[family-name:var(--font-lato)] text-[22px] font-bold leading-[1.15] tracking-[-0.03em] text-[#102c4c] transition-colors group-hover:text-[#087da5] sm:text-[25px]">
+          <h3 className="line-clamp-2 font-[family-name:var(--font-lato)] text-[22px] font-bold leading-[1.15] tracking-[-0.03em] text-[#102c4c] transition-colors group-hover:text-[#087ea5] sm:text-[25px]">
             {trip.name}
           </h3>
         </Link>
@@ -143,7 +143,7 @@ export default function BestTripCard({
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#dbe8ed] pt-[19px]">
           <div>
             {Number(trip.adultPrice) <= 0 ? (
-              <span className="inline-flex items-center rounded-full bg-[#fff6e8] px-3 py-1 font-[family-name:var(--font-lato)] text-xs font-bold text-[#102c4c]">
+              <span className="inline-flex items-center rounded-full bg-[#f1fafb] px-3 py-1 font-[family-name:var(--font-lato)] text-xs font-bold text-[#102c4c]">
                 {t.priceOnContact || "Price available on contact"}
               </span>
             ) : (
@@ -164,14 +164,14 @@ export default function BestTripCard({
               onClick={handleAddToCart}
               aria-label={t.addToCart || "Add to Cart"}
               title={t.addToCart || "Add to Cart"}
-              className="grid h-[46px] w-[46px] shrink-0 cursor-pointer place-items-center rounded-full border border-[#b5d5e0] bg-white text-[#076b8b] transition hover:border-[#087da5] hover:bg-[#e6f9fb]"
+              className="grid h-[46px] w-[46px] shrink-0 cursor-pointer place-items-center rounded-full border border-[#b5d5e0] bg-white text-[#076b8b] transition hover:border-[#087ea5] hover:bg-[#e6f9fb]"
             >
               <FiShoppingCart className="h-4 w-4" />
             </button>
 
             <Link
               href={detailsPath}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#ffad3d] px-4 py-2.5 font-[family-name:var(--font-lato)] text-sm font-bold whitespace-nowrap text-[#102c4c] transition hover:brightness-95"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#e1f6fa] px-4 py-2.5 font-[family-name:var(--font-lato)] text-sm font-bold whitespace-nowrap text-[#102c4c] transition hover:brightness-95"
             >
               <span>{t.bookNow || "Plan trip"}</span>
               <FiArrowRight className="h-4 w-4" />

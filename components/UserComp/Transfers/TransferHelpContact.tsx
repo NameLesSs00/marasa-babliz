@@ -2,13 +2,15 @@
 
 import { FaWhatsapp, FaViber, FaTelegramPlane } from "react-icons/fa";
 import { useLocale } from "@/shared/providers/LocaleProvider";
-import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
+import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
 
 export default function TransferHelpContact() {
   const { dictionary: dict } = useLocale();
   const t = dict.transfers.helpContact;
   const settings = useSiteSettings();
-  const conciergeDigits = toDialDigits(settings.whatsapp_number);
+  const conciergeDigits =
+    getWhatsAppDigits(settings.whatsapp_concierge_number) ||
+    getWhatsAppDigits(settings.whatsapp_number);
   const telegramUrl = settings.telegram_url;
 
   if (!conciergeDigits && !telegramUrl) {
@@ -16,11 +18,11 @@ export default function TransferHelpContact() {
   }
 
   return (
-    <div className="w-full bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.06)] border border-[#013E51]/10 text-center">
-      <h3 className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] mb-2">
+    <div className="w-full bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.06)] border border-[#102c4c]/10 text-center">
+      <h3 className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#102c4c] mb-2">
         {t.title}
       </h3>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] mb-5 max-w-lg mx-auto leading-relaxed">
+      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577] mb-5 max-w-lg mx-auto leading-relaxed">
         {t.description}
       </p>
 

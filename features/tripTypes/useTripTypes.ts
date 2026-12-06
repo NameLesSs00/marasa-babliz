@@ -4,6 +4,7 @@ import {
   deleteTripType,
   getTripTypeAllLanguages,
   getTripTypes,
+  restoreTripType,
   updateTripType,
 } from "@/clientApi/tripTypesApi";
 import {
@@ -57,7 +58,6 @@ export function useCreateTripTypeMutation() {
       }
       queryClient.invalidateQueries({
         queryKey: TRIP_TYPES_QUERY_KEYS.all,
-        refetchType: "active",
       });
     },
   });
@@ -96,7 +96,6 @@ export function useUpdateTripTypeMutation() {
 
       queryClient.invalidateQueries({
         queryKey: TRIP_TYPES_QUERY_KEYS.all,
-        refetchType: "active",
       });
     },
   });
@@ -117,7 +116,19 @@ export function useDeleteTripTypeMutation() {
       });
       queryClient.invalidateQueries({
         queryKey: TRIP_TYPES_QUERY_KEYS.all,
-        refetchType: "active",
+      });
+    },
+  });
+}
+
+export function useRestoreTripTypeMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: number) => restoreTripType(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: TRIP_TYPES_QUERY_KEYS.all,
       });
     },
   });

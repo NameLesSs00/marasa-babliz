@@ -38,13 +38,13 @@ export default function FaqSection() {
       <LuWaves
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087da5]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087ea5]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
       />
 
       <div className="relative z-10 mx-auto grid w-[calc(100%-36px)] max-w-[1240px] grid-cols-1 items-start gap-8 md:w-[calc(100%-56px)] lg:grid-cols-[0.7fr_1.3fr] lg:gap-20 xl:w-[calc(100%-112px)]">
         <div className="relative">
-          <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087fa5]">
-            <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+          <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
+            <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
             <span>FAQs</span>
           </p>
           <h2 className="font-[family-name:var(--font-lato)] text-[35px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#102c4c] sm:text-[42px] lg:text-[49px]">
@@ -63,8 +63,8 @@ export default function FaqSection() {
               Tell us about the trip you have in mind.
             </p>
             <Link
-              href={`/${locale}/faq`}
-              className="inline-flex min-h-[54px] items-center gap-3 rounded-full bg-[#087da5] px-[25px] py-[14px] font-[family-name:var(--font-lato)] text-[15px] font-bold text-white transition hover:brightness-95"
+              href={`/${locale}/faqs`}
+              className="inline-flex min-h-[54px] items-center gap-3 rounded-full bg-[#087ea5] px-[25px] py-[14px] font-[family-name:var(--font-lato)] text-[15px] font-bold text-white transition hover:brightness-95"
             >
               <span>View all FAQs</span>
               <FiArrowRight className="h-4 w-4" />
@@ -110,10 +110,10 @@ function FaqItem({ question, isOpen, onToggle, index, shouldReduce }: FaqItemPro
       className="border-b border-[#DBE8ED]"
     >
       <button type="button" onClick={onToggle} aria-expanded={isOpen} className="group flex min-h-[76px] w-full cursor-pointer items-center justify-between gap-5 py-5 text-left">
-        <span className="font-[family-name:var(--font-lato)] text-[17px] font-semibold text-[#102c4c] transition group-hover:text-[#087da5] sm:text-[18px]">
+        <span className="font-[family-name:var(--font-lato)] text-[17px] font-semibold text-[#102c4c] transition group-hover:text-[#087ea5] sm:text-[18px]">
           {question.text}
         </span>
-        {isOpen ? <FiMinus className="h-6 w-6 shrink-0 text-[#087da5]" /> : <FiPlus className="h-6 w-6 shrink-0 text-[#087da5]" />}
+        {isOpen ? <FiMinus className="h-6 w-6 shrink-0 text-[#087ea5]" /> : <FiPlus className="h-6 w-6 shrink-0 text-[#087ea5]" />}
       </button>
       <AnimatePresence initial={false}>
         {isOpen && (

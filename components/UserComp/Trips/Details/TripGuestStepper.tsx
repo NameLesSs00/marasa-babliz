@@ -31,14 +31,14 @@ export const TripGuestStepper: React.FC<TripGuestStepperProps> = ({
 }) => {
   return (
     <div className="space-y-3 font-[family-name:var(--font-lato)]">
-      <div className="text-xs font-bold text-[#013E51] uppercase tracking-wider">
+      <div className="text-xs font-bold text-[#102c4c] uppercase tracking-wider">
         {dict.guests}
       </div>
 
       {/* Adults */}
-      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F7EDE1]/40 border border-[#E8B34A]/25">
+      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#f1fafb]/40 border border-[#e1f6fa]/25">
         <div>
-          <div className="text-sm font-bold text-[#013E51]">
+          <div className="text-sm font-bold text-[#102c4c]">
             {dict.adultsLabel}
           </div>
           <div className="text-xs text-slate-500">
@@ -54,7 +54,7 @@ export const TripGuestStepper: React.FC<TripGuestStepperProps> = ({
           >
             <FiMinus className="text-xs" />
           </button>
-          <span className="w-6 text-center font-bold text-sm text-[#013E51]">
+          <span className="w-6 text-center font-bold text-sm text-[#102c4c]">
             {noAdult}
           </span>
           <button
@@ -68,9 +68,9 @@ export const TripGuestStepper: React.FC<TripGuestStepperProps> = ({
       </div>
 
       {/* Children */}
-      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F7EDE1]/40 border border-[#E8B34A]/25">
+      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#f1fafb]/40 border border-[#e1f6fa]/25">
         <div>
-          <div className="text-sm font-bold text-[#013E51]">
+          <div className="text-sm font-bold text-[#102c4c]">
             {dict.childrenLabel}
           </div>
           <div className="text-xs text-slate-500">
@@ -86,7 +86,7 @@ export const TripGuestStepper: React.FC<TripGuestStepperProps> = ({
           >
             <FiMinus className="text-xs" />
           </button>
-          <span className="w-6 text-center font-bold text-sm text-[#013E51]">
+          <span className="w-6 text-center font-bold text-sm text-[#102c4c]">
             {noChild}
           </span>
           <button
@@ -100,9 +100,9 @@ export const TripGuestStepper: React.FC<TripGuestStepperProps> = ({
       </div>
 
       {/* Infants */}
-      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F7EDE1]/40 border border-[#E8B34A]/25">
+      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#f1fafb]/40 border border-[#e1f6fa]/25">
         <div>
-          <div className="text-sm font-bold text-[#013E51]">
+          <div className="text-sm font-bold text-[#102c4c]">
             {dict.infantsLabel}
           </div>
           <div className="text-xs text-slate-500">
@@ -118,7 +118,7 @@ export const TripGuestStepper: React.FC<TripGuestStepperProps> = ({
           >
             <FiMinus className="text-xs" />
           </button>
-          <span className="w-6 text-center font-bold text-sm text-[#013E51]">
+          <span className="w-6 text-center font-bold text-sm text-[#102c4c]">
             {noInf}
           </span>
           <button

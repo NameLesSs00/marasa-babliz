@@ -58,7 +58,7 @@ export default function AccommodationDetailPage({
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-[#FBF8F3]">
+      <main className="min-h-screen bg-[#f7fcfd]">
         <AccommodationDetailSkeleton />
       </main>
     );
@@ -67,15 +67,15 @@ export default function AccommodationDetailPage({
   if (isError || !hotel) {
     return (
       <main className="min-h-screen bg-white flex flex-col items-center justify-center px-4 py-20 text-center">
-        <p className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#013E51] mb-4">
+        <p className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#102c4c] mb-4">
           {t.notFoundTitle}
         </p>
-        <p className="font-[family-name:var(--font-lato)] text-[#888888] mb-8 max-w-sm">
+        <p className="font-[family-name:var(--font-lato)] text-[#4c6577] mb-8 max-w-sm">
           {t.notFoundDesc}
         </p>
         <Link
           href={backHref}
-          className="inline-flex items-center gap-2 font-[family-name:var(--font-lato)] text-sm font-semibold text-white bg-[#013E51] hover:bg-[#E8B34A] hover:text-[#013E51] transition-colors px-6 py-3 rounded-full"
+          className="inline-flex items-center gap-2 font-[family-name:var(--font-lato)] text-sm font-semibold text-white bg-[#102c4c] hover:bg-[#e1f6fa] hover:text-[#102c4c] transition-colors px-6 py-3 rounded-full"
         >
           <FiArrowLeft className="w-4 h-4" />
           <span>{t.backToAccommodations}</span>
@@ -85,7 +85,7 @@ export default function AccommodationDetailPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#FBF8F3] pb-24">
+    <main className="min-h-screen bg-[#f7fcfd] pb-24">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
         {/* Top Hero Showcase & Mosaic Gallery */}
         <motion.div
@@ -133,13 +133,13 @@ export default function AccommodationDetailPage({
             whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.45, ease: BRAND_EASE }}
-            className="pt-16 border-t border-[#013E51]/10 space-y-8"
+            className="pt-16 border-t border-[#102c4c]/10 space-y-8"
           >
             <div className="text-center space-y-1">
-              <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#013E51]">
+              <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#102c4c]">
                 {t.otherStaysTitle}
               </h2>
-              <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888]">
+              <p className="font-[family-name:var(--font-lato)] text-sm text-[#4c6577]">
                 {t.otherStaysSubtitle}
               </p>
             </div>

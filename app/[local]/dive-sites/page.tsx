@@ -8,9 +8,14 @@ export async function generateMetadata({
   params: Promise<{ local: string }>;
 }): Promise<Metadata> {
   const { local } = await params;
-  return getLocalizedRouteMetadata(local, "destinations", "/destinations");
+  return getLocalizedRouteMetadata(
+    local,
+    "destinations",
+    "/dive-sites",
+    "/home/ready-to-discover/coral-reef.png"
+  );
 }
 
-export default function DestinationsRoute() {
+export default function DiveSitesRoute() {
   return <DestinationsPage />;
 }

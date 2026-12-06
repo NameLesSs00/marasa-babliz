@@ -194,7 +194,7 @@ export default function HotelImageViewerModal({
                 onClick={() => setCurrentIndex(idx)}
                 className={`relative w-14 h-11 sm:w-20 sm:h-14 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                   currentIndex === idx
-                    ? "border-[#E8B34A] scale-105 shadow-md shadow-black/50"
+                    ? "border-[#e1f6fa] scale-105 shadow-md shadow-black/50"
                     : "border-transparent opacity-60 hover:opacity-100"
                 }`}
                 aria-label={`Jump to photo ${idx + 1}`}

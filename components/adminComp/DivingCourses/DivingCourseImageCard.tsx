@@ -38,7 +38,7 @@ export default function DivingCourseImageCard({
     <div
       className={`rounded-2xl border overflow-hidden bg-white shadow-xs transition-all flex flex-col justify-between ${
         isCover
-          ? "border-[#E8B34A] ring-2 ring-[#E8B34A]/40"
+          ? "border-[#e1f6fa] ring-2 ring-[#e1f6fa]/40"
           : "border-gray-200 hover:border-gray-300"
       }`}
     >
@@ -54,8 +54,8 @@ export default function DivingCourseImageCard({
         />
 
         {isCover && (
-          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#013E51] text-[#E8B34A] text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1">
-            <FiCheck className="w-3 h-3 text-[#E8B34A]" />
+          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#102c4c] text-[#e1f6fa] text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1">
+            <FiCheck className="w-3 h-3 text-[#087ea5]" />
             <span>Cover Photo</span>
           </span>
         )}
@@ -65,14 +65,14 @@ export default function DivingCourseImageCard({
         </span>
       </div>
 
-      <div className="p-2.5 bg-[#FAF7F2]/40 border-t border-gray-100 flex items-center justify-between gap-1">
+      <div className="p-2.5 bg-[#f7fcfd]/40 border-t border-gray-100 flex items-center justify-between gap-1">
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => onShiftOrder(index, "prev")}
             disabled={index === 0 || isReordering}
             title="Move left"
-            className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#102c4c] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             <FiArrowLeft className="w-3 h-3" />
           </button>
@@ -81,7 +81,7 @@ export default function DivingCourseImageCard({
             onClick={() => onShiftOrder(index, "next")}
             disabled={index === total - 1 || isReordering}
             title="Move right"
-            className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#102c4c] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             <FiArrowRight className="w-3 h-3" />
           </button>

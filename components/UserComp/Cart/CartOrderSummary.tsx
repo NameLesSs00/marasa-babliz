@@ -8,7 +8,7 @@ import { CartPricingSummary } from "@/models/cart";
 import { formatPriceAmount } from "@/shared/utils/cartPricing";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCartStore } from "@/features/cart/useCartStore";
-import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
+import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
 import CartPromoCodeSection from "./CartPromoCodeSection";
 
 interface CartOrderSummaryProps {
@@ -24,7 +24,7 @@ export default function CartOrderSummary({
   const t = dictionary.cartPage;
   const { items, promoCode, setPromoCode } = useCartStore();
   const settings = useSiteSettings();
-  const whatsappDigits = toDialDigits(settings.whatsapp_number);
+  const whatsappDigits = getWhatsAppDigits(settings.whatsapp_number);
 
   const whatsappInquiryUrl = useMemo(() => {
     if (!whatsappDigits) return "";
@@ -40,8 +40,8 @@ export default function CartOrderSummary({
   }, [items, whatsappDigits]);
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl p-6 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 space-y-6 font-[family-name:var(--font-lato)] sticky top-28">
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+    <div className="bg-white rounded-2xl sm:rounded-3xl p-6 shadow-[0px_12px_32px_0px_#102c4c1A] border border-gray-100 space-y-6 font-[family-name:var(--font-lato)] sticky top-28">
+      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c]">
         {t?.summaryTitle || "Order Summary"}
       </h3>
 
@@ -54,20 +54,20 @@ export default function CartOrderSummary({
       </div>
 
       {/* Metrics Breakdown */}
-      <div className="space-y-3 text-sm text-[#013E51]/80">
+      <div className="space-y-3 text-sm text-[#102c4c]/80">
         <div className="flex items-center justify-between">
           <span>{t?.selectedExcursions || "Selected Excursions"}</span>
-          <span className="font-semibold text-[#013E51]">{summary.itemCount}</span>
+          <span className="font-semibold text-[#102c4c]">{summary.itemCount}</span>
         </div>
 
         <div className="flex items-center justify-between">
           <span>{t?.totalTravelers || "Total Travelers"}</span>
-          <span className="font-semibold text-[#013E51]">{summary.totalTravelers}</span>
+          <span className="font-semibold text-[#102c4c]">{summary.totalTravelers}</span>
         </div>
 
         <div className="flex items-center justify-between">
           <span>{t?.subtotal || "Subtotal"}</span>
-          <span className="font-semibold text-[#013E51]">
+          <span className="font-semibold text-[#102c4c]">
             &euro;{summary.subtotal.toFixed(2)}
           </span>
         </div>
@@ -81,7 +81,7 @@ export default function CartOrderSummary({
 
         <div className="pt-3 border-t border-gray-100 flex items-baseline justify-between">
           <div>
-            <span className="font-bold text-base text-[#013E51] block">
+            <span className="font-bold text-base text-[#102c4c] block">
               {summary.hasOnContactTrip
                 ? "Partial Estimated Total"
                 : (t?.estimatedTotal || "Estimated Total")}
@@ -92,7 +92,7 @@ export default function CartOrderSummary({
               </span>
             )}
           </div>
-          <span className="font-bold text-2xl text-[#013E51]">
+          <span className="font-bold text-2xl text-[#102c4c]">
             {summary.hasOnContactTrip ? (
               summary.finalTotal > 0 ? (
                 <>
@@ -114,10 +114,10 @@ export default function CartOrderSummary({
 
         {/* 50% Deposit & 50% On Arrival Notice */}
         {!summary.hasOnContactTrip && summary.finalTotal > 0 && (
-          <div className="pt-3 border-t border-gray-100 space-y-2 bg-[#FAF7F2] p-3 rounded-xl border border-[#013E51]/10 text-xs">
-            <div className="flex items-center justify-between text-[#013E51]">
+          <div className="pt-3 border-t border-gray-100 space-y-2 bg-[#f7fcfd] p-3 rounded-xl border border-[#102c4c]/10 text-xs">
+            <div className="flex items-center justify-between text-[#102c4c]">
               <span className="font-semibold">Deposit Due Online (50%):</span>
-              <span className="font-bold text-[#E8B34A] text-sm">
+              <span className="font-bold text-[#087ea5] text-sm">
                 &euro;{formatPriceAmount(summary.finalTotal * 0.5)}
               </span>
             </div>
@@ -159,15 +159,15 @@ export default function CartOrderSummary({
       <div className="space-y-2.5 pt-2 border-t border-gray-100">
         <Link
           href={`/${locale}/bookings`}
-          className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#E8B34A] to-[#D49E35] text-[#013E51] font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
+          className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#e1f6fa] to-[#c2e8ee] text-[#102c4c] font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
         >
           <span>{t?.proceedToBooking || "Proceed to Booking"}</span>
-          <FiArrowRight className="w-4 h-4 text-[#013E51]" />
+          <FiArrowRight className="w-4 h-4 text-[#102c4c]" />
         </Link>
 
         <Link
           href={`/${locale}/trips`}
-          className="w-full py-3 px-4 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 text-center shadow-xs"
+          className="w-full py-3 px-4 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 text-center shadow-xs"
         >
           <FiShoppingBag className="w-3.5 h-3.5" />
           <span>{t?.addMoreTrips || "Add More Trips"}</span>
@@ -176,7 +176,7 @@ export default function CartOrderSummary({
         <button
           type="button"
           onClick={onClearCart}
-          className="w-full py-2 px-4 rounded-xl text-xs text-[#888888] hover:text-red-600 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+          className="w-full py-2 px-4 rounded-xl text-xs text-[#4c6577] hover:text-red-600 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <FiTrash2 className="w-3.5 h-3.5" />
           <span>{t?.clearCart || "Clear Cart"}</span>

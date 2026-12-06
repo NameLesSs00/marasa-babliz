@@ -21,21 +21,21 @@ export default function CertificationProgression() {
           transition={{ duration: 0.42, ease: BRAND_EASE }}
           className="text-center mb-14 sm:mb-16"
         >
-          <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.25em] text-[#888888] uppercase block mb-3">
+          <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.25em] text-[#4c6577] uppercase block mb-3">
             {p.eyebrow}
           </span>
 
           <div className="flex items-center justify-center gap-4 sm:gap-6">
             <span
               aria-hidden="true"
-              className="h-px w-12 sm:w-24 bg-[#E8B34A]"
+              className="h-px w-12 sm:w-24 bg-[#e1f6fa]"
             />
-            <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-normal text-[#013E51]">
+            <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-normal text-[#102c4c]">
               {p.heading}
             </h2>
             <span
               aria-hidden="true"
-              className="h-px w-12 sm:w-24 bg-[#E8B34A]"
+              className="h-px w-12 sm:w-24 bg-[#e1f6fa]"
             />
           </div>
         </motion.div>
@@ -45,7 +45,7 @@ export default function CertificationProgression() {
           {/* Desktop Connecting Line behind step indicators */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-6 left-[12.5%] right-[12.5%] h-[1.5px] bg-[#013E51]/20 -z-0"
+            className="hidden lg:block absolute top-6 left-[12.5%] right-[12.5%] h-[1.5px] bg-[#102c4c]/20 -z-0"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-8 lg:gap-6 relative z-10">
@@ -70,25 +70,25 @@ export default function CertificationProgression() {
                   <div
                     className={`w-12 h-12 rounded-[12px] flex items-center justify-center font-bold text-sm tracking-wide shadow-xs transition-transform duration-300 group-hover:scale-110 ${
                       isGold
-                        ? "bg-[#E8B34A] text-[#013E51]"
-                        : "bg-[#013E51] text-white"
+                        ? "bg-[#e1f6fa] text-[#102c4c]"
+                        : "bg-[#102c4c] text-white"
                     }`}
                   >
                     {step.step}
                   </div>
 
                   {/* Depth & Details Tag */}
-                  <span className="font-[family-name:var(--font-lato)] text-[11px] font-bold tracking-[0.16em] text-[#013E51] uppercase mt-5 sm:mt-6 mb-2">
+                  <span className="font-[family-name:var(--font-lato)] text-[11px] font-bold tracking-[0.16em] text-[#102c4c] uppercase mt-5 sm:mt-6 mb-2">
                     {step.depth} • {step.details}
                   </span>
 
                   {/* Step Title */}
-                  <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-normal text-[#013E51] mb-2 leading-snug">
+                  <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-normal text-[#102c4c] mb-2 leading-snug">
                     {step.title}
                   </h3>
 
                   {/* Step Description */}
-                  <p className="font-[family-name:var(--font-lato)] text-xs sm:text-[13px] text-[#013E51]/75 leading-relaxed max-w-[250px]">
+                  <p className="font-[family-name:var(--font-lato)] text-xs sm:text-[13px] text-[#102c4c]/75 leading-relaxed max-w-[250px]">
                     {step.description}
                   </p>
                 </motion.div>
@@ -100,7 +100,7 @@ export default function CertificationProgression() {
         {/* Subtle Horizontal Divider below steps */}
         <div
           aria-hidden="true"
-          className="w-full border-t border-dashed border-[#013E51]/20 mt-14 sm:mt-16"
+          className="w-full border-t border-dashed border-[#102c4c]/20 mt-14 sm:mt-16"
         />
       </div>
     </section>

@@ -15,14 +15,14 @@ export default function TripInitialPhotosPicker({
 }: TripInitialPhotosPickerProps) {
   return (
     <div className="space-y-2 pt-4 border-t border-gray-100">
-      <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+      <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
         Initial Excursion Photos <span >*</span>
       </label>
       <div
         className={`p-4 rounded-xl border border-dashed flex items-center justify-between transition-colors ${
           error
             ? "border-red-400 bg-red-50/50"
-            : "border-[#013E51]/20 bg-[#FAF7F2]/60"
+            : "border-[#102c4c]/20 bg-[#f7fcfd]/60"
         }`}
       >
         <span
@@ -51,7 +51,7 @@ export default function TripInitialPhotosPicker({
           className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
             error
               ? "border-red-300 bg-white text-red-600 hover:bg-red-50"
-              : "border-[#013E51]/20 bg-white text-[#013E51] hover:bg-gray-100"
+              : "border-[#102c4c]/20 bg-white text-[#102c4c] hover:bg-gray-100"
           }`}
         >
           <FiUploadCloud className="w-3.5 h-3.5" />

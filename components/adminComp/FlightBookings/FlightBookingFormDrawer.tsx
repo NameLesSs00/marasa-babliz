@@ -170,9 +170,9 @@ export default function FlightBookingFormDrawer({
       <div aria-hidden="true" className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity" />
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-2xl bg-white shadow-2xl flex flex-col">
-          <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
+          <div className="px-6 py-5 bg-[#102c4c] text-white flex items-center justify-between">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#087ea5] font-bold block">
                 Aviation Reservations
               </span>
               <h2 className="text-lg font-bold">
@@ -226,20 +226,20 @@ export default function FlightBookingFormDrawer({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
                     Passengers & Baggages
                   </h3>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#013E51] text-white text-[11px] font-bold">
-                    <FiUsers className="w-3 h-3 text-[#E8B34A]" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#102c4c] text-white text-[11px] font-bold">
+                    <FiUsers className="w-3 h-3 text-[#087ea5]" />
                     <span>Total People: {passengers.length}</span>
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPassengers((prev) => [...prev, { ...DEFAULT_PASSENGER }])}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#013E51]/5 hover:bg-[#013E51]/10 text-[#013E51] text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#102c4c]/5 hover:bg-[#102c4c]/10 text-[#102c4c] text-xs font-bold transition-colors cursor-pointer"
                 >
-                  <FiPlus className="w-3.5 h-3.5 text-[#E8B34A]" />
+                  <FiPlus className="w-3.5 h-3.5 text-[#087ea5]" />
                   <span>Add Passenger</span>
                 </button>
               </div>
@@ -272,9 +272,9 @@ export default function FlightBookingFormDrawer({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
               >
-                <FiSave className="w-4 h-4 text-[#E8B34A]" />
+                <FiSave className="w-4 h-4 text-[#087ea5]" />
                 <span>
                   {isSubmitting
                     ? "Saving..."

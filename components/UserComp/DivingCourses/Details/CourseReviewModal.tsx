@@ -79,10 +79,10 @@ export default function CourseReviewModal({
         </button>
 
         <div className="mb-6">
-          <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
             {labels.reviewModalTitle}
           </h3>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/75 mt-1">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#102c4c]/75 mt-1">
             {labels.reviewModalSubtitle}
           </p>
         </div>
@@ -90,7 +90,7 @@ export default function CourseReviewModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Rating Selection */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c] mb-2">
               {labels.yourRating}
             </label>
             <div className="flex items-center gap-2">
@@ -104,7 +104,7 @@ export default function CourseReviewModal({
                   <FiStar
                     className={`w-6 h-6 ${
                       star <= rating
-                        ? "fill-[#E8B34A] text-[#E8B34A]"
+                        ? "fill-[#087ea5] text-[#087ea5]"
                         : "text-slate-300"
                     }`}
                   />
@@ -118,7 +118,7 @@ export default function CourseReviewModal({
             placeholder={labels.fullName}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#FAF7F2] text-sm text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+            className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f7fcfd] text-sm text-[#102c4c] focus:outline-hidden focus:ring-2 focus:ring-[#087ea5]"
             required
           />
 
@@ -127,7 +127,7 @@ export default function CourseReviewModal({
             placeholder={labels.email}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#FAF7F2] text-sm text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+            className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f7fcfd] text-sm text-[#102c4c] focus:outline-hidden focus:ring-2 focus:ring-[#087ea5]"
             required
           />
 
@@ -136,14 +136,14 @@ export default function CourseReviewModal({
             placeholder={labels.commentPlaceholder}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#FAF7F2] text-sm text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+            className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#f7fcfd] text-sm text-[#102c4c] focus:outline-hidden focus:ring-2 focus:ring-[#087ea5]"
             required
           />
 
           <button
             type="submit"
             disabled={createReviewMutation.isPending}
-            className="w-full py-3.5 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white font-semibold text-sm shadow-md transition-all duration-300 hover:scale-[1.01] disabled:opacity-60 cursor-pointer"
+            className="w-full py-3.5 rounded-full bg-[#102c4c] hover:bg-[#09395a] text-white font-semibold text-sm shadow-md transition-all duration-300 hover:scale-[1.01] disabled:opacity-60 cursor-pointer"
           >
             {createReviewMutation.isPending
               ? labels.submitting

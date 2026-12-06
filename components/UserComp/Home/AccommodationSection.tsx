@@ -43,14 +43,14 @@ export default function AccommodationSection() {
   });
 
   return (
-    <section id="accommodation" className="w-full bg-[#013E51] py-16 sm:py-20 lg:py-24">
+    <section id="accommodation" className="w-full bg-[#102c4c] py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header: Left details & Right View All button */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
             <motion.span
               {...headerVariant(0)}
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#E8B34A] mb-2 sm:mb-3"
+              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#087ea5] mb-2 sm:mb-3"
             >
               {dict.homePage?.accommodation?.eyebrow || "Stay With Us"}
             </motion.span>
@@ -74,7 +74,7 @@ export default function AccommodationSection() {
           >
             <Link
               href={`/${locale}/accommodation`}
-              className="inline-flex self-start sm:self-auto px-7 sm:px-8 py-2.5 sm:py-3 rounded-full border border-white/90 text-white font-[family-name:var(--font-lato)] text-sm sm:text-base font-medium hover:bg-white hover:text-[#013E51] transition-all duration-300 shadow-sm"
+              className="inline-flex self-start sm:self-auto px-7 sm:px-8 py-2.5 sm:py-3 rounded-full border border-white/90 text-white font-[family-name:var(--font-lato)] text-sm sm:text-base font-medium hover:bg-white hover:text-[#102c4c] transition-all duration-300 shadow-sm"
             >
               {dict.homePage?.accommodation?.viewAll || "View All"}
             </Link>
@@ -98,7 +98,7 @@ export default function AccommodationSection() {
             </p>
             <Link
               href={`/${locale}/accommodation`}
-              className="inline-flex px-6 py-2.5 rounded-full bg-white text-[#013E51] font-[family-name:var(--font-lato)] text-sm font-semibold hover:bg-white/90 transition-colors"
+              className="inline-flex px-6 py-2.5 rounded-full bg-white text-[#102c4c] font-[family-name:var(--font-lato)] text-sm font-semibold hover:bg-white/90 transition-colors"
             >
               {dict.homePage?.accommodation?.browseAll || "Browse All Hotels"}
             </Link>

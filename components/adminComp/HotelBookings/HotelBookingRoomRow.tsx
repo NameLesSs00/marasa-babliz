@@ -54,7 +54,7 @@ export default function HotelBookingRoomRow({
           required
           value={room.ratePlanId || ""}
           onChange={(e) => onChange(index, "ratePlanId", Number(e.target.value))}
-          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c] bg-white cursor-pointer"
         >
           <option value="">
             {ratePlans.length > 0
@@ -82,7 +82,7 @@ export default function HotelBookingRoomRow({
             onChange={(e) =>
               onChange(index, "adults", Math.max(1, Number(e.target.value) || 1))
             }
-            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#102c4c] bg-white"
           />
         </div>
 
@@ -97,7 +97,7 @@ export default function HotelBookingRoomRow({
             onChange={(e) =>
               onChange(index, "children", Math.max(0, Number(e.target.value) || 0))
             }
-            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#102c4c] bg-white"
           />
         </div>
 
@@ -112,7 +112,7 @@ export default function HotelBookingRoomRow({
             onChange={(e) =>
               onChange(index, "infants", Math.max(0, Number(e.target.value) || 0))
             }
-            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#102c4c] bg-white"
           />
         </div>
       </div>

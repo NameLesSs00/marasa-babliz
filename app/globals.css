@@ -3,16 +3,20 @@
 @theme {
   --font-heading: var(--font-cormorant), serif;
   --font-sans: var(--font-lato), sans-serif;
-  --color-egypt-primary: #013E51;
-  --color-egypt-gold: #E8B34A;
-  --color-egypt-cream: #F7EDE1;
-  --color-egypt-gray: #888888;
+  --color-egypt-primary: #102c4c;
+  --color-egypt-sea: #087ea5;
+  --color-egypt-deep: #09395a;
+  --color-egypt-accent: #e1f6fa;
+  --color-egypt-cream: #f1fafb;
+  --color-egypt-gray: #4c6577;
+  --color-egypt-mint: #e1f6fa;
+  --color-egypt-line: #dbe8ed;
 }
 
 @layer base {
   body {
     font-family: var(--font-lato), sans-serif;
-    color: #013E51;
+    color: #102c4c;
   }
 
   h1, h2, h3, h4, h5, h6 {

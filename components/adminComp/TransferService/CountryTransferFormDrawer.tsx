@@ -131,19 +131,19 @@ export default function CountryTransferFormDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex justify-end bg-[#013E51]/40 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#102c4c]/40 backdrop-blur-xs transition-opacity"
     >
       <div className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/10 flex items-center justify-center text-[#013E51]">
-              <FiGlobe className="w-5 h-5 text-[#E8B34A]" />
+            <div className="w-10 h-10 rounded-xl bg-[#102c4c]/10 flex items-center justify-center text-[#102c4c]">
+              <FiGlobe className="w-5 h-5 text-[#087ea5]" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#013E51]">
+              <h2 className="text-base font-bold text-[#102c4c]">
                 {isEdit ? "Edit Country Transfer" : "New Country Transfer"}
               </h2>
-              <p className="text-xs text-[#888888]">
+              <p className="text-xs text-[#4c6577]">
                 {isEdit
                   ? "Update transfer country code and 5-language titles"
                   : "Register a country / region offering airport & hotel transfers"}
@@ -155,7 +155,7 @@ export default function CountryTransferFormDrawer({
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Close drawer"
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#102c4c] hover:bg-gray-100 transition cursor-pointer"
           >
             <FiX className="w-5 h-5" />
           </button>
@@ -163,7 +163,7 @@ export default function CountryTransferFormDrawer({
 
         {isEdit && multiLangQuery.isLoading ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-2 text-gray-400">
-            <FiLoader className="w-6 h-6 animate-spin text-[#013E51]" />
+            <FiLoader className="w-6 h-6 animate-spin text-[#102c4c]" />
             <span className="text-xs font-medium">Loading translations...</span>
           </div>
         ) : (
@@ -171,7 +171,7 @@ export default function CountryTransferFormDrawer({
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {/* Country Dial Code Input */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#102c4c] block">
                   Country Dial Code (e.g. +20, +41, +1) *
                 </label>
                 <input
@@ -181,7 +181,7 @@ export default function CountryTransferFormDrawer({
                   value={code}
                   onChange={(e) => handleCodeChange(e.target.value)}
                   placeholder="e.g. +20, +41, +1"
-                  className="w-full sm:w-48 px-3.5 py-2 text-xs font-mono font-bold rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+                  className="w-full sm:w-48 px-3.5 py-2 text-xs font-mono font-bold rounded-xl border border-gray-200 bg-white text-[#102c4c] focus:outline-hidden focus:border-[#102c4c]"
                 />
               </div>
 
@@ -189,19 +189,19 @@ export default function CountryTransferFormDrawer({
               <div className="space-y-4 pt-3 border-t border-gray-100">
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-[#102c4c] uppercase tracking-wider block">
                       Country Name (5 Languages)
                     </label>
-                    <span className="text-[11px] text-[#888888]">
+                    <span className="text-[11px] text-[#4c6577]">
                       English is required; others auto-fallback to English.
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyEnToAll}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#013E51]/20 bg-[#FAF7F2] text-xs font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-[#f7fcfd] text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
                   >
-                    <FiCopy className="w-3.5 h-3.5 text-[#E8B34A]" />
+                    <FiCopy className="w-3.5 h-3.5 text-[#087ea5]" />
                     <span>Fill Empty from EN</span>
                   </button>
                 </div>
@@ -214,16 +214,16 @@ export default function CountryTransferFormDrawer({
                         key={lang.code}
                         className={`p-3.5 rounded-2xl border space-y-2 transition ${
                           isEn
-                            ? "border-[#013E51]/30 bg-[#FAF7F2]/60 ring-1 ring-[#013E51]/10"
+                            ? "border-[#102c4c]/30 bg-[#f7fcfd]/60 ring-1 ring-[#102c4c]/10"
                             : "border-gray-200 bg-white"
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#013E51]/10 text-[#013E51]">
+                            <span className="font-mono text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#102c4c]/10 text-[#102c4c]">
                               {lang.code}
                             </span>
-                            <span className="text-xs font-bold text-[#013E51]">
+                            <span className="text-xs font-bold text-[#102c4c]">
                               {lang.label}
                             </span>
                             {isEn && <span className="text-red-500 font-bold">*</span>}
@@ -250,7 +250,7 @@ export default function CountryTransferFormDrawer({
                               ? "e.g. Egypt Airport & Hotel Transfers"
                               : `Country title in ${lang.label}...`
                           }
-                          className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] placeholder-gray-400 focus:outline-hidden focus:border-[#013E51]"
+                          className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#102c4c] placeholder-gray-400 focus:outline-hidden focus:border-[#102c4c]"
                         />
                       </div>
                     );
@@ -259,7 +259,7 @@ export default function CountryTransferFormDrawer({
               </div>
             </div>
 
-            <div className="p-4 border-t border-gray-100 bg-[#FAF7F2] flex items-center justify-end gap-2 shrink-0">
+            <div className="p-4 border-t border-gray-100 bg-[#f7fcfd] flex items-center justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={onClose}
@@ -271,12 +271,12 @@ export default function CountryTransferFormDrawer({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#013E51]/90 transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#102c4c] text-white text-xs font-bold hover:bg-[#102c4c]/90 transition cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <FiLoader className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+                  <FiCheck className="w-3.5 h-3.5 text-[#087ea5]" />
                 )}
                 <span>{isEdit ? "Update Country" : "Add Country"}</span>
               </button>

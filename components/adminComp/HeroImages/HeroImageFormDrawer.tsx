@@ -155,7 +155,7 @@ export default function HeroImageFormDrawer({
             type="button"
             onClick={onClose}
             disabled={isPending}
-            className="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-[#013E51]/80 hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
+            className="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-[#102c4c]/80 hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -163,7 +163,7 @@ export default function HeroImageFormDrawer({
             type="submit"
             form="hero-image-form"
             disabled={isPending}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#02526b] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
           >
             <FiSave className="w-4 h-4" />
             <span>{isPending ? "Saving..." : isEditing ? "Save Changes" : "Upload Slide"}</span>
@@ -174,10 +174,10 @@ export default function HeroImageFormDrawer({
       <form id="hero-image-form" onSubmit={handleSubmit} className="space-y-6">
         {/* Image Upload + Preview */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]/70 mb-2">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]/70 mb-2">
             Hero Image {!isEditing && <span className="text-red-500">*</span>}
           </label>
-          <label className="block relative rounded-2xl border-2 border-dashed border-[#013E51]/20 hover:border-[#E8B34A] bg-[#FAF7F2]/60 transition-colors cursor-pointer overflow-hidden">
+          <label className="block relative rounded-2xl border-2 border-dashed border-[#102c4c]/20 hover:border-[#e1f6fa] bg-[#f7fcfd]/60 transition-colors cursor-pointer overflow-hidden">
             <input
               type="file"
               accept="image/*"
@@ -201,11 +201,11 @@ export default function HeroImageFormDrawer({
               </div>
             ) : (
               <div className="py-10 px-4 text-center space-y-2">
-                <FiUploadCloud className="w-8 h-8 text-[#013E51]/40 mx-auto" />
-                <p className="text-xs font-semibold text-[#013E51]">
+                <FiUploadCloud className="w-8 h-8 text-[#102c4c]/40 mx-auto" />
+                <p className="text-xs font-semibold text-[#102c4c]">
                   No Image — Click to choose an image
                 </p>
-                <p className="text-[11px] text-[#013E51]/50">
+                <p className="text-[11px] text-[#102c4c]/50">
                   Recommended: landscape 1920x1080 or wider
                 </p>
               </div>
@@ -217,7 +217,7 @@ export default function HeroImageFormDrawer({
         <div>
           <label
             htmlFor="hero-display-order"
-            className="block text-xs font-bold uppercase tracking-wider text-[#013E51]/70 mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1.5"
           >
             Display Order
           </label>
@@ -227,18 +227,18 @@ export default function HeroImageFormDrawer({
             min={0}
             value={displayOrder}
             onChange={(e) => setDisplayOrder(Number(e.target.value) || 0)}
-            className="w-32 px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-[#013E51] focus:outline-none focus:border-[#013E51]"
+            className="w-32 px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-[#102c4c] focus:outline-none focus:border-[#102c4c]"
           />
         </div>
 
         {/* Slide Text — All Languages */}
         <div className="space-y-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#013E51]/70">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#102c4c]/70">
               Slide Text (Optional)
             </span>
             {isFetchingMulti && (
-              <span className="text-[11px] text-[#013E51]/50">
+              <span className="text-[11px] text-[#102c4c]/50">
                 Loading translations...
               </span>
             )}
@@ -247,16 +247,16 @@ export default function HeroImageFormDrawer({
           {TRIP_TYPE_LANGUAGES.map((lang) => (
             <div
               key={lang.formKey}
-              className="space-y-3 p-4 rounded-xl border border-[#013E51]/10 bg-[#FAF7F2]/50"
+              className="space-y-3 p-4 rounded-xl border border-[#102c4c]/10 bg-[#f7fcfd]/50"
             >
               <div className="flex items-center gap-2">
                 <LanguageFlag code={lang.code} />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
                   {lang.code}
                 </span>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#013E51]/70 mb-1">
+                <label className="block text-xs font-semibold text-[#102c4c]/70 mb-1">
                   Title
                 </label>
                 <input
@@ -269,11 +269,11 @@ export default function HeroImageFormDrawer({
                     }))
                   }
                   placeholder="Optional slide headline..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-[#013E51] focus:outline-none focus:border-[#013E51]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-[#102c4c] focus:outline-none focus:border-[#102c4c]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#013E51]/70 mb-1">
+                <label className="block text-xs font-semibold text-[#102c4c]/70 mb-1">
                   Description
                 </label>
                 <textarea
@@ -288,7 +288,7 @@ export default function HeroImageFormDrawer({
                     }))
                   }
                   placeholder="Optional slide description..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-[#013E51] focus:outline-none focus:border-[#013E51] resize-y"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-[#102c4c] focus:outline-none focus:border-[#102c4c] resize-y"
                 />
               </div>
             </div>

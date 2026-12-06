@@ -40,16 +40,16 @@ export default function FlightsTrustAndTransfer() {
           return (
             <div
               key={card.title}
-              className="bg-white rounded-[20px] p-5 border border-[#E5DDD0] shadow-xs flex items-center gap-4"
+              className="bg-white rounded-[20px] p-5 border border-[#dbe8ed] shadow-xs flex items-center gap-4"
             >
-              <div className="w-10 h-10 rounded-full bg-[#E8B34A]/20 text-[#013E51] flex items-center justify-center shrink-0">
-                <Icon className="w-5 h-5 text-[#d49622]" />
+              <div className="w-10 h-10 rounded-full bg-[#e1f6fa]/20 text-[#102c4c] flex items-center justify-center shrink-0">
+                <Icon className="w-5 h-5 text-[#087ea5]" />
               </div>
               <div>
-                <h3 className="font-[family-name:var(--font-cormorant)] text-lg font-bold text-[#013E51] leading-snug">
+                <h3 className="font-[family-name:var(--font-cormorant)] text-lg font-bold text-[#102c4c] leading-snug">
                   {card.title}
                 </h3>
-                <p className="font-[family-name:var(--font-lato)] text-xs text-[#013E51]/65 mt-0.5">
+                <p className="font-[family-name:var(--font-lato)] text-xs text-[#102c4c]/65 mt-0.5">
                   {card.desc}
                 </p>
               </div>
@@ -59,14 +59,14 @@ export default function FlightsTrustAndTransfer() {
       </div>
 
       {/* Airport & Ground Banner (Static, no link to transfer page) */}
-      <div className="relative overflow-hidden rounded-[28px] bg-[#013E51] text-white px-7 py-8 sm:px-11 sm:py-10 shadow-md">
+      <div className="relative overflow-hidden rounded-[28px] bg-[#102c4c] text-white px-7 py-8 sm:px-11 sm:py-10 shadow-md">
         <FlightsBannerWatermark className="-right-20 sm:-right-8 lg:-right-6" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-lg">
             <div className="flex items-center gap-2.5 mb-2.5">
-              <span className="w-6 h-[1.5px] bg-[#E8B34A]" />
-              <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#E8B34A]">
+              <span className="w-6 h-[1.5px] bg-[#e1f6fa]" />
+              <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#087ea5]">
                 {t.transferEyebrow}
               </span>
             </div>

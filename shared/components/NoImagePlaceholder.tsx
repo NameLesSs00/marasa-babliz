@@ -9,8 +9,8 @@ export interface NoImagePlaceholderProps {
 }
 
 const VARIANT_CLASSES: Record<NoImageVariant, string> = {
-  light: "bg-[#013E51]/8 text-[#013E51]/55",
-  dark: "bg-[#012533] text-white/65",
+  light: "bg-[#102c4c]/8 text-[#102c4c]/55",
+  dark: "bg-[#09395a] text-white/65",
 };
 
 const SIZE_CLASSES: Record<NoImageSize, string> = {

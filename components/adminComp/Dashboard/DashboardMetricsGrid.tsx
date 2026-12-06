@@ -33,7 +33,7 @@ export default function DashboardMetricsGrid({
       value: numberFormat.format(totalBookings),
       subtext: "Confirmed reservations in period",
       icon: FiFileText,
-      iconColor: "text-[#013E51]",
+      iconColor: "text-[#102c4c]",
       iconBg: "bg-[#e8f5f9]",
     },
     {
@@ -74,16 +74,16 @@ export default function DashboardMetricsGrid({
         return (
           <div
             key={metric.label}
-            className="bg-white rounded-[20px] p-5 sm:p-6 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col justify-between"
+            className="bg-white rounded-[20px] p-5 sm:p-6 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#102c4c]/10 flex flex-col justify-between"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#888888]">
+                <p className="font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#4c6577]">
                   {metric.label}
                 </p>
                 <p
                   title={metric.value}
-                  className={`font-[family-name:var(--font-lato)] font-bold text-[#013E51] mt-2 ${
+                  className={`font-[family-name:var(--font-lato)] font-bold text-[#102c4c] mt-2 ${
                     metric.isTextValue
                       ? "text-base sm:text-lg leading-snug line-clamp-2"
                       : "text-2xl sm:text-[28px] leading-tight tracking-tight tabular-nums"
@@ -91,7 +91,7 @@ export default function DashboardMetricsGrid({
                 >
                   {isLoading ? "..." : metric.value}
                 </p>
-                <p className="font-[family-name:var(--font-lato)] text-[11px] text-[#888888] mt-1.5 truncate">
+                <p className="font-[family-name:var(--font-lato)] text-[11px] text-[#4c6577] mt-1.5 truncate">
                   {metric.subtext}
                 </p>
               </div>

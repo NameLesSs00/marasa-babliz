@@ -49,7 +49,22 @@ export function buildDivingCourseDetailsPath(
 }
 
 /**
- * Builds SEO-friendly path for a single blog article: /${locale}/blog/${id}-${slug}
+ * Builds SEO-friendly path for a single ship: /${locale}/ships/${slug}-${uuid}
+ */
+export function buildShipDetailsPath(
+  locale: string,
+  shipId: string,
+  shipName: string
+): string {
+  const cleanLocale = locale?.trim() || "en";
+  const slug = slugify(shipName);
+  return slug
+    ? `/${cleanLocale}/ships/${slug}-${shipId}`
+    : `/${cleanLocale}/ships/${shipId}`;
+}
+
+/**
+ * Builds SEO-friendly path for a single journal article: /${locale}/journal/${id}-${slug}
  */
 export function buildBlogDetailsPath(
   locale: string,
@@ -59,8 +74,8 @@ export function buildBlogDetailsPath(
   const cleanLocale = locale?.trim() || "en";
   const slug = slugify(blogTitle);
   return slug
-    ? `/${cleanLocale}/blog/${blogId}-${slug}`
-    : `/${cleanLocale}/blog/${blogId}`;
+    ? `/${cleanLocale}/journal/${blogId}-${slug}`
+    : `/${cleanLocale}/journal/${blogId}`;
 }
 
 /**

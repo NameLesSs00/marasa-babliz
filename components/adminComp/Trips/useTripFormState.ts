@@ -129,15 +129,6 @@ export function useTripFormState({
     }
   }, [isOpen, isEdit, detailsData, item, destinations, tripTypes]);
 
-  const handleCategoryChange = (newCategory: TripCategoryEnum) => {
-    setCategory(newCategory);
-    if (newCategory === TripCategoryEnum.Private) {
-      setAdultPrice(0);
-      setChildPrice(0);
-      setInfPrice(0);
-    }
-  };
-
   const handleDayToggle = (dayNo: number) => {
     setAvailabilityDayNo((prev) =>
       prev.includes(dayNo) ? prev.filter((d) => d !== dayNo) : [...prev, dayNo]
@@ -181,7 +172,6 @@ export function useTripFormState({
     tripTypeId,
     setTripTypeId,
     category,
-    setCategory: handleCategoryChange,
     timeFrom,
     setTimeFrom,
     durationValue,

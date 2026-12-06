@@ -69,10 +69,10 @@ export default function HotelFacilitiesGrid({
     <section className="space-y-6">
       {/* Section Header with decorative horizontal line */}
       <div className="flex items-center gap-4">
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] whitespace-nowrap">
+        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] whitespace-nowrap">
           {t.facilitiesHeading}
         </h2>
-        <div className="h-px bg-[#E8B34A]/40 w-full" />
+        <div className="h-px bg-[#e1f6fa]/40 w-full" />
       </div>
 
       {/* 2x2 Grid of Luxury Amenity Cards */}
@@ -91,24 +91,24 @@ export default function HotelFacilitiesGrid({
                 delay: idx * 0.08,
                 ease: BRAND_EASE,
               }}
-              className="bg-white rounded-3xl p-6 shadow-sm border border-[#013E51]/10 space-y-4 hover:shadow-md transition-shadow"
+              className="bg-white rounded-3xl p-6 shadow-sm border border-[#102c4c]/10 space-y-4 hover:shadow-md transition-shadow"
             >
               {/* Category Header */}
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#013E51] text-[#E8B34A] flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-10 h-10 rounded-full bg-[#102c4c] text-[#e1f6fa] flex items-center justify-center shrink-0 shadow-xs">
                   <IconComp className="w-4 h-4" />
                 </div>
-                <h3 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#013E51]">
+                <h3 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#102c4c]">
                   {fac.name}
                 </h3>
               </div>
 
               {/* Verified Checklist */}
               {fac.values && fac.values.length > 0 && (
-                <ul className="space-y-2 pt-1 font-[family-name:var(--font-lato)] text-sm text-[#4b5563]">
+                <ul className="space-y-2 pt-1 font-[family-name:var(--font-lato)] text-sm text-[#4c6577]">
                   {fac.values.map((val, vIdx) => (
                     <li key={vIdx} className="flex items-start gap-2.5">
-                      <FiCheck className="w-4 h-4 text-[#E8B34A] shrink-0 mt-0.5" />
+                      <FiCheck className="w-4 h-4 text-[#087ea5] shrink-0 mt-0.5" />
                       <span className="leading-snug">{val}</span>
                     </li>
                   ))}

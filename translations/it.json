@@ -14,39 +14,43 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "PROFILO EDITORIALE",
-      "heading": "Pensato per il Mar Rosso e l'Egitto senza tempo",
-      "description": "Una casa di viaggio costiera che unisce esplorazione delle barriere coralline, orizzonti desertici e coordinamento locale attento in tutto l'Egitto.",
-      "pills": [
-        "Chi siamo",
-        "Cosa offriamo",
-        "Visione e Missione",
-        "Concetti di viaggio"
-      ]
+      "eyebrow": "LA NOSTRA STORIA",
+      "heading": "Una storia del Mar Rosso, modellata dal mare",
+      "description": "Le nostre navi, le esperienze di immersione e le avventure sulla costa si incontrano in un unico luogo: il Mar Rosso.",
+      "ctaPrimary": "Scopri le esperienze"
     },
     "whoWeAre": {
-      "heading": "Chi siamo",
-      "para1": "Siamo un team di coordinatori costieri, istruttori di immersioni e pianificatori di destinazioni che chiamano il Mar Rosso casa. Ogni viaggio che organizziamo e basato sulla conoscenza diretta delle acque locali, dei venti stagionali, dei sentieri nel deserto e dei partner di ospitalita di fiducia in tutto l'Egitto.",
-      "para2": "Invece di trattare il viaggio come un rigido elenco di controllo, ci concentriamo su un ritmo calmo, una guida onesta, la sicurezza nel deserto e la preparazione culturale—in modo che gli ospiti possano salire su una barca, in un canyon o in una suite costiera con piena fiducia.",
+      "eyebrow": "IL MAR ROSSO, A MODO NOSTRO",
+      "heading": "Più vicini al Mar Rosso",
+      "para1": "Marsa Babliz mette il Mar Rosso al centro: dal tempo trascorso a bordo delle nostre navi alle barriere coralline e alle esperienze costiere che rendono questa regione indimenticabile.",
+      "para2": "Riuniamo uscite in mare, immersioni, soggiorni e modi per esplorare la costa, così ogni ospite può creare un viaggio secondo i propri desideri.",
       "tags": [
-        "Operazioni locali nel Mar Rosso",
-        "Pianificazione orientata alla sicurezza",
-        "Supporto personale agli ospiti"
+        "Giornate in mare",
+        "Immersioni e barriere coralline",
+        "Esperienze tra terra e mare"
       ]
+    },
+    "fleet": {
+      "eyebrow": "VITA SULL'ACQUA",
+      "heading": "Le nostre navi fanno parte del viaggio",
+      "description": "Una giornata in mare è molto più della destinazione. Le nostre navi offrono un nuovo punto di vista sul Mar Rosso, dalla navigazione verso la barriera corallina fino al ritorno a riva.",
+      "cta": "Scopri le esperienze in mare",
+      "imageCaption": "Un altro punto di vista sul Mar Rosso"
     },
     "mission": {
       "heading": "La nostra Missione",
-      "statement": "Offrire viaggi sicuri, ben strutturati e trasparenti, dalla prima richiesta alla partenza finale.",
+      "statement": "Rendere più semplice, chiara e attenta la scoperta del Mar Rosso.",
       "points": [
-        "Dare priorita alla sicurezza con istruttori certificati, attrezzatura manutenuta e briefing chiari.",
-        "Mantenere gli orari organizzati con trasferimenti affidabili e coordinamento locale diretto.",
-        "Comunicare inclusioni, opzioni e prezzi apertamente, senza alcuna ambiguita."
+        "Unire giornate in nave, immersioni e momenti a terra in un unico viaggio.",
+        "Rendere ogni esperienza facile da comprendere prima della prenotazione.",
+        "Mettere al centro il mare e i momenti che rendono memorabile un viaggio."
       ],
-      "footer": "Standard concreti su ogni rotta terrestre e marittima"
+      "footer": "Dalla prima idea a una giornata sull'acqua"
     },
     "whatWeOffer": {
-      "heading": "Cosa offriamo",
-      "description": "Sei pilastri fondamentali pensati per coprire ogni parte di un viaggio in Egitto—dalle uscite alle barriere coralline e ai corsi di immersione ai soggiorni e ai trasferimenti.",
+      "eyebrow": "ESPLORA A MODO TUO",
+      "heading": "Tanti modi per scoprire il Mar Rosso",
+      "description": "Dalle giornate in nave e le immersioni ai soggiorni sulla costa e ai trasferimenti, combina le esperienze del tuo viaggio in Egitto.",
       "pillars": [
         {
           "title": "Esperienze & Escursioni",
@@ -75,44 +79,95 @@
       ]
     },
     "vision": {
+      "eyebrow": "GUARDANDO AVANTI",
       "heading": "La nostra Visione",
-      "statement": "Un Mar Rosso e un Egitto dove barriere coralline prospere, patrimonio vivente e ospitalita premurosa perdurano insieme.",
-      "description": "Guardiamo verso un futuro in cui il viaggio approfondisce il rispetto per i fragili habitat corallini, i paesaggi desertici e le comunita locali—lasciando ogni luogo visitato piu sano e ogni ospite piu connesso all'Egitto.",
-      "footer": "Gestione a lungo termine e scoperta responsabile"
+      "statement": "Un'esperienza del Mar Rosso che resta con te anche dopo la fine del viaggio.",
+      "description": "Vogliamo che ogni viaggio avvicini gli ospiti all'acqua, alla costa e ai tanti modi per esplorare questa parte dell'Egitto.",
+      "footer": "Scopri la tua esperienza nel Mar Rosso"
+    },
+    "siteInfo": {
+      "eyebrow": "INFORMAZIONI PRATICHE",
+      "heading": "Contatti e posizione",
+      "description": "Qui trovi i nostri contatti e i dettagli della posizione.",
+      "phone": "Telefono",
+      "whatsapp": "WhatsApp",
+      "concierge": "WhatsApp concierge",
+      "email": "Email",
+      "address": "Indirizzo",
+      "coordinates": "Coordinate",
+      "notSet": "Non impostato",
+      "mapHeading": "Mappa della posizione",
+      "openMap": "Apri in Google Maps",
+      "socialHeading": "Social",
+      "followOn": "Seguici su"
     }
+  },
+  "shipsPage": {
+    "heroEyebrow": "LA NOSTRA FLOTTA",
+    "title": "Scopri le nostre imbarcazioni",
+    "intro": "Sali a bordo e scopri le imbarcazioni che danno vita alle nostre avventure nel Mar Rosso.",
+    "sectionEyebrow": "VITA SUL MARE",
+    "sectionHeading": "Trova il tuo posto in mare",
+    "sectionDescription": "Scopri le imbarcazioni, i servizi a bordo e le foto della nostra flotta.",
+    "featuresHeading": "Servizi a bordo",
+    "viewPhoto": "Visualizza foto",
+    "photoOf": "di",
+    "noPhoto": "Foto dell’imbarcazione non disponibile",
+    "loading": "Caricamento delle imbarcazioni...",
+    "errorTitle": "Impossibile caricare le imbarcazioni",
+    "errorDescription": "Riprova tra qualche istante.",
+    "retry": "Riprova",
+    "retrying": "Nuovo tentativo...",
+    "emptyTitle": "Nessuna imbarcazione da mostrare al momento",
+    "emptyDescription": "Le informazioni sulla flotta sono in fase di aggiornamento. Torna presto.",
+    "ctaEyebrow": "PIANIFICA LA TUA GIORNATA IN MARE",
+    "ctaHeading": "Pronto a esplorare il Mar Rosso?",
+    "ctaDescription": "Raccontaci come immagini la tua giornata in mare: il nostro team ti aiuterà a organizzarla.",
+    "cta": "Contattaci"
   },
   "contact": {
     "hero": {
+      "eyebrow": "MARSA BABLIZ | MAR ROSSO",
       "heading": "Contattaci lungo il Mar Rosso",
-      "description": "Pianifica escursioni nel Mar Rosso, soggiorni in hotel e trasferimenti privati con il nostro team di Hurghada. Supporto locale diretto in cinque lingue ogni giorno.",
-      "location": "Hurghada El Kawther, Egitto"
+      "description": "Organizza escursioni nel Mar Rosso, immersioni e avventure sulla costa con il nostro team di Marsa Alam.",
+      "location": "Marsa Alam, Mar Rosso, Egitto",
+      "cta": "Invia una richiesta"
     },
     "cards": {
+      "sectionHeading": "Come contattarci",
+      "sectionIntro": "Scegli il canale di contatto che preferisci.",
+      "socialHeading": "Seguici",
+      "followOn": "Seguici su",
       "whatsapp": "WhatsApp",
+      "whatsappNumberInvalid": "Il numero WhatsApp non è configurato correttamente.",
       "phone": "Telefono",
       "email": "Email",
-      "hours": "Orari ufficio Mar Rosso",
-      "hoursValue": "Giornaliero, 08:00 – 22:00",
-      "airportLine": "Linea trasferimento aeroporto 24/7",
       "chat": "Chatta",
       "call": "Chiama",
       "copy": "Copia",
       "copied": "Copiato",
-      "copiedToClipboard": "copiato negli appunti"
+      "copiedToClipboard": "copiato negli appunti",
+      "copyFailed": "Impossibile copiare. Copia manualmente i dati di contatto."
     },
     "form": {
-      "heading": "Invia un messaggio",
+      "heading": "Parlaci dei tuoi piani",
+      "intro": "Condividi le date del viaggio, il resort o le tue domande. Ti aiuteremo a trovare l'esperienza giusta sul Mar Rosso.",
       "fullName": "Nome completo",
       "email": "Email",
       "phoneWhatsApp": "Telefono / WhatsApp",
       "subject": "Oggetto",
       "message": "Messaggio",
       "messagePlaceholder": "Raccontaci delle tue date di viaggio, del resort o delle tue domande...",
-      "send": "Invia messaggio",
-      "sending": "Invio in corso...",
-      "sent": "Messaggio inviato",
+      "sendWhatsapp": "Continua su WhatsApp",
+      "sendEmail": "Prepara un'email",
+      "whatsappNote": "WhatsApp si aprira con il messaggio pronto per l'invio.",
+      "emailNote": "Si aprira la tua app di posta. Ricordati di inviare la bozza.",
+      "unavailableMessage": "L'invio dei messaggi non e ancora configurato. I contatti appariranno qui quando saranno aggiunti.",
+      "popupBlocked": "Il browser ha bloccato la finestra WhatsApp. Consenti i popup e riprova.",
+      "whatsappOpened": "WhatsApp si e aperto con il messaggio. Invialo per completare la richiesta.",
+      "inquiryTitle": "Nuova richiesta per Marsa Babliz",
+      "notProvided": "Non indicato",
       "errorRequired": "Si prega di compilare i campi obbligatori",
-      "successMessage": "Grazie! Il tuo messaggio e stato inviato con successo.",
       "subjects": [
         "Escursioni & Viaggi",
         "Prenotazione hotel",
@@ -122,28 +177,31 @@
       ]
     },
     "map": {
-      "heading": "Hurghada Marina",
-      "address": "Viale Hurghada Marina, Mar Rosso, Egitto",
-      "openInMaps": "Apri in Google Maps"
+      "heading": "La nostra posizione",
+      "regionLabel": "Marsa Alam, Mar Rosso, Egitto",
+      "coordinatesLabel": "Coordinate",
+      "openInMaps": "Apri in Google Maps",
+      "mapFallback": "La mappa interattiva non e disponibile qui. Apri Google Maps per visualizzare la posizione.",
+      "mapPending": "La posizione esatta apparira qui quando saranno aggiunte latitudine e longitudine.",
+      "coordinatesInvalid": "Le coordinate salvate non sono valide. Controlla latitudine e longitudine nelle impostazioni."
     }
   },
   "destinations": {
     "header": {
-      "title": "Esplora le Nostre Destinazioni",
-      "subtitle": "Dalle meraviglie antiche ai paradisi naturali"
-    },
-    "banner": {
-      "eyebrow": "PIANIFICA IL TUO VIAGGIO",
-      "heading": "La Tua Prossima Avventura Ti Aspetta",
-      "cta": "Esplora Di Piu"
+      "eyebrow": "SITI D'IMMERSIONE",
+      "title": "Il Mar Rosso ti chiama.",
+      "subtitle": "Esplora i luoghi che rendono speciale Marsa Alam. Ogni sito offre un incontro diverso con il Mar Rosso."
     },
     "card": {
+      "featured": "In evidenza",
       "trip": "Viaggio",
       "trips": "Viaggi"
     },
     "states": {
-      "loading": "Caricamento destinazioni...",
-      "empty": "Nessuna destinazione disponibile al momento."
+      "loading": "Caricamento dei siti d'immersione...",
+      "empty": "Al momento non sono disponibili siti d'immersione.",
+      "error": "Impossibile caricare i siti d'immersione in questo momento.",
+      "retry": "Riprova"
     }
   },
   "accommodation": {
@@ -472,6 +530,7 @@
   "nav": {
     "home": "Home",
     "trips": "Viaggi",
+    "ships": "Navi",
     "destinations": "Destinazioni",
     "divingCourses": "Corsi di Immersione",
     "accommodation": "Alloggio",
@@ -838,6 +897,7 @@
     "retry": "Riprova"
   },
   "tripTypesPage": {
+    "heroEyebrow": "ESPERIENZE NEL MAR ROSSO",
     "title": "Trova la Tua Strada Verso la Meraviglia",
     "subtitle": "Cinque modi per vivere lo straordinario.",
     "emptyTitle": "Nessun tipo di viaggio disponibile al momento.",

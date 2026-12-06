@@ -14,7 +14,7 @@ export async function generateMetadata({
 
 export default function FlightsRoutePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F2]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#f7fcfd]" />}>
       <FlightsPage />
     </Suspense>
   );

@@ -74,6 +74,24 @@ export function toDialDigits(phone?: string): string {
   return phone.replace(/\D/g, "");
 }
 
+export function getWhatsAppDigits(phone?: string): string {
+  const trimmed = phone?.trim() ?? "";
+  if (!trimmed || trimmed === "#") return "";
+
+  const compact = trimmed.replace(/[\s().-]/g, "");
+  const international = compact.startsWith("00")
+    ? `+${compact.slice(2)}`
+    : compact;
+  if (!/^\+[1-9]\d{6,14}$/.test(international)) return "";
+
+  return international.slice(1);
+}
+
+export function isValidWhatsAppNumber(phone: string): boolean {
+  const trimmed = phone.trim();
+  return !trimmed || trimmed === "#" || Boolean(getWhatsAppDigits(trimmed));
+}
+
 /**
  * Returns the site settings map that was fetched on the server and injected
  * via SiteSettingsProvider. No client-side API call is made.

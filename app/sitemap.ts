@@ -12,13 +12,13 @@ export const revalidate = 3600;
 const STATIC_PATHS = [
   { path: "", changeFrequency: "daily" as const, priority: 1.0 },
   { path: "/trips", changeFrequency: "daily" as const, priority: 0.9 },
-  { path: "/destinations", changeFrequency: "weekly" as const, priority: 0.85 },
+  { path: "/dive-sites", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/categories", changeFrequency: "weekly" as const, priority: 0.75 },
-  { path: "/trip-types", changeFrequency: "weekly" as const, priority: 0.75 },
-  { path: "/blog", changeFrequency: "weekly" as const, priority: 0.8 },
-  { path: "/about", changeFrequency: "monthly" as const, priority: 0.7 },
-  { path: "/faq", changeFrequency: "monthly" as const, priority: 0.65 },
-  { path: "/contact", changeFrequency: "monthly" as const, priority: 0.7 },
+  { path: "/experiences", changeFrequency: "weekly" as const, priority: 0.75 },
+  { path: "/journal", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/our-story", changeFrequency: "monthly" as const, priority: 0.7 },
+  { path: "/faqs", changeFrequency: "monthly" as const, priority: 0.65 },
+  { path: "/get-in-touch", changeFrequency: "monthly" as const, priority: 0.7 },
 ];
 
 function buildAlternates(pathSuffix: string) {

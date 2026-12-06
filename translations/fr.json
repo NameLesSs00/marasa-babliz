@@ -14,39 +14,43 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "PROFIL EDITORIAL",
-      "heading": "Au coeur de la mer Rouge et de l'Egypte eternelle",
-      "description": "Une maison de voyage cotiere qui unit exploration des recifs, horizons desertiques et coordination locale attentive a travers l'Egypte.",
-      "pills": [
-        "Qui sommes-nous",
-        "Ce que nous offrons",
-        "Vision & Mission",
-        "Concepts de voyage"
-      ]
+      "eyebrow": "NOTRE HISTOIRE",
+      "heading": "La mer Rouge au coeur de notre histoire",
+      "description": "Nos bateaux, nos experiences de plongee et nos aventures cotieres se rejoignent autour d'un meme lieu : la mer Rouge.",
+      "ctaPrimary": "Decouvrir les experiences"
     },
     "whoWeAre": {
-      "heading": "Qui sommes-nous",
-      "para1": "Nous sommes une equipe de coordinateurs cotiers, d'educateurs en plongee et de planificateurs de destinations qui appellent la mer Rouge leur maison. Chaque voyage que nous organisons est ancre dans une connaissance de premiere main des eaux locales, des vents saisonniers, des sentiers desertiques et des partenaires d'hospitalite de confiance a travers l'Egypte.",
-      "para2": "Plutot que de traiter le voyage comme une liste de controle rigide, nous nous concentrons sur un rythme calme, des conseils honnetes, la securite dans le desert et la preparation culturelle—afin que les clients puissent monter sur un bateau, dans un canyon ou dans une suite cotiere avec une confiance totale.",
+      "eyebrow": "LA MER ROUGE, A NOTRE FACON",
+      "heading": "Au plus pres de la mer Rouge",
+      "para1": "Marsa Babliz met la mer Rouge au premier plan : du temps passe a bord de nos bateaux aux recifs et experiences cotieres qui rendent cette region inoubliable.",
+      "para2": "Nous reunissons sorties en mer, plongee, hebergements et decouvertes du littoral pour permettre a chacun de composer un voyage selon ses envies.",
       "tags": [
-        "Operations locales en mer Rouge",
-        "Planification axee sur la securite",
-        "Support personnel aux invites"
+        "Journees en mer",
+        "Plongee et recifs",
+        "Experiences terrestres et maritimes"
       ]
+    },
+    "fleet": {
+      "eyebrow": "LA VIE SUR L'EAU",
+      "heading": "Nos bateaux font partie du voyage",
+      "description": "Une journee en mer ne se resume pas a sa destination. Nos bateaux offrent un nouveau point de vue sur la mer Rouge, de la sortie jusqu'au recif et au retour sur la cote.",
+      "cta": "Decouvrir les experiences en mer",
+      "imageCaption": "Un autre regard sur la mer Rouge"
     },
     "mission": {
       "heading": "Notre Mission",
-      "statement": "Offrir des voyages surs, bien structures et transparents, de la premiere demande jusqu'au depart final.",
+      "statement": "Rendre la decouverte de la mer Rouge plus simple, claire et attentive.",
       "points": [
-        "Privilegier la securite avec des instructeurs certifies, du materiel entretenu et des briefings clairs.",
-        "Maintenir les horaires organises avec des transferts fiables et une coordination locale directe.",
-        "Communiquer les inclusions, les options et les tarifs ouvertement, sans aucune ambiguite."
+        "Reunir journees en bateau, plongee et moments a terre dans un meme voyage.",
+        "Rendre chaque experience facile a comprendre avant la reservation.",
+        "Garder le regard sur la mer et les moments qui rendent un voyage memorable."
       ],
-      "footer": "Standards concrets sur chaque route terrestre et maritime"
+      "footer": "De la premiere idee aux journees en mer"
     },
     "whatWeOffer": {
-      "heading": "Ce que nous offrons",
-      "description": "Six piliers fondamentaux couvrant chaque aspect d'un voyage en Egypte — des sorties en recif et des cours de plongee aux sejours et aux transferts.",
+      "eyebrow": "EXPLOREZ A VOTRE FACON",
+      "heading": "Plus d'une facon de decouvrir la mer Rouge",
+      "description": "Des journees en bateau et de la plongee aux sejours cotiers et aux transferts, reunissez les elements de votre voyage en Egypte.",
       "pillars": [
         {
           "title": "Excursions & Voyages",
@@ -75,44 +79,95 @@
       ]
     },
     "vision": {
+      "eyebrow": "ET POUR LA SUITE",
       "heading": "Notre Vision",
-      "statement": "Une mer Rouge et une Egypte ou les recifs florissants, le patrimoine vivant et l'hospitalite reflechie perdurent ensemble.",
-      "description": "Nous regardons vers un avenir ou le voyage approfondit le respect des habitats coralliens fragiles, des paysages desertiques et des communautes locales—laissant chaque lieu visite en meilleur etat et chaque client plus connecte a l'Egypte.",
-      "footer": "Gestion a long terme & Decouverte responsable"
+      "statement": "Une experience de la mer Rouge qui reste avec vous longtemps apres le voyage.",
+      "description": "Nous souhaitons que chaque voyage rapproche les visiteurs de l'eau, du littoral et des nombreuses facons de decouvrir cette region d'Egypte.",
+      "footer": "Decouvrez votre experience en mer Rouge"
+    },
+    "siteInfo": {
+      "eyebrow": "INFORMATIONS PRATIQUES",
+      "heading": "Contact et emplacement",
+      "description": "Retrouvez ici nos moyens de contact et les informations sur notre emplacement.",
+      "phone": "Telephone",
+      "whatsapp": "WhatsApp",
+      "concierge": "WhatsApp concierge",
+      "email": "Email",
+      "address": "Adresse",
+      "coordinates": "Coordonnees",
+      "notSet": "Non renseigne",
+      "mapHeading": "Carte de localisation",
+      "openMap": "Ouvrir dans Google Maps",
+      "socialHeading": "Reseaux sociaux",
+      "followOn": "Suivez-nous sur"
     }
+  },
+  "shipsPage": {
+    "heroEyebrow": "NOTRE FLOTTE",
+    "title": "Découvrez nos bateaux",
+    "intro": "Montez à bord et découvrez les bateaux qui donnent vie à nos aventures en mer Rouge.",
+    "sectionEyebrow": "LA VIE EN MER",
+    "sectionHeading": "Trouvez votre place en mer",
+    "sectionDescription": "Découvrez nos bateaux, leurs équipements et les photos de notre flotte.",
+    "featuresHeading": "Équipements à bord",
+    "viewPhoto": "Voir la photo",
+    "photoOf": "sur",
+    "noPhoto": "Aucune photo du bateau disponible",
+    "loading": "Chargement des bateaux...",
+    "errorTitle": "Impossible de charger les bateaux",
+    "errorDescription": "Veuillez réessayer dans un instant.",
+    "retry": "Réessayer",
+    "retrying": "Nouvelle tentative...",
+    "emptyTitle": "Aucun bateau à afficher pour le moment",
+    "emptyDescription": "Les informations de notre flotte sont en cours de mise à jour. Revenez bientôt.",
+    "ctaEyebrow": "PRÉPAREZ VOTRE JOURNÉE EN MER",
+    "ctaHeading": "Prêt à explorer la mer Rouge ?",
+    "ctaDescription": "Parlez-nous de votre journée idéale en mer et notre équipe vous aidera à l’organiser.",
+    "cta": "Nous contacter"
   },
   "contact": {
     "hero": {
+      "eyebrow": "MARSA BABLIZ | MER ROUGE",
       "heading": "Contactez-nous au bord de la mer Rouge",
-      "description": "Planifiez vos excursions en mer Rouge, sejours a l'hotel et transferts prives avec notre equipe a Hurghada. Support local direct en cinq langues, chaque jour.",
-      "location": "Hurghada El Kawther, Egypte"
+      "description": "Organisez vos excursions en mer Rouge, vos plongees et vos aventures sur la cote avec notre equipe de Marsa Alam.",
+      "location": "Marsa Alam, mer Rouge, Egypte",
+      "cta": "Envoyer une demande"
     },
     "cards": {
+      "sectionHeading": "Comment nous joindre",
+      "sectionIntro": "Choisissez le moyen de contact qui vous convient.",
+      "socialHeading": "Suivez-nous",
+      "followOn": "Suivez-nous sur",
       "whatsapp": "WhatsApp",
+      "whatsappNumberInvalid": "Le numero WhatsApp n'est pas configure correctement.",
       "phone": "Telephone",
       "email": "Email",
-      "hours": "Heures du bureau mer Rouge",
-      "hoursValue": "Quotidien, 08h00 – 22h00",
-      "airportLine": "Ligne transfert aeroport 24h/24",
       "chat": "Chatter",
       "call": "Appeler",
       "copy": "Copier",
       "copied": "Copie",
-      "copiedToClipboard": "copie dans le presse-papiers"
+      "copiedToClipboard": "copie dans le presse-papiers",
+      "copyFailed": "Copie impossible. Veuillez copier les coordonnees manuellement."
     },
     "form": {
-      "heading": "Envoyer un message",
+      "heading": "Parlez-nous de votre projet",
+      "intro": "Indiquez vos dates de voyage, votre hotel ou vos questions. Nous vous aiderons a trouver l'experience ideale en mer Rouge.",
       "fullName": "Nom complet",
       "email": "Email",
       "phoneWhatsApp": "Telephone / WhatsApp",
       "subject": "Sujet",
       "message": "Message",
       "messagePlaceholder": "Parlez-nous de vos dates de voyage, de votre hotel ou de vos questions...",
-      "send": "Envoyer le message",
-      "sending": "Envoi en cours...",
-      "sent": "Message envoye",
+      "sendWhatsapp": "Continuer sur WhatsApp",
+      "sendEmail": "Preparer un email",
+      "whatsappNote": "WhatsApp s'ouvrira avec votre message pret a etre envoye.",
+      "emailNote": "Votre application de messagerie s'ouvrira. Pensez a envoyer le brouillon.",
+      "unavailableMessage": "L'envoi de messages n'est pas encore configure. Les coordonnees apparaitront ici une fois ajoutees.",
+      "popupBlocked": "Votre navigateur a bloque la fenetre WhatsApp. Autorisez les fenetres contextuelles puis reessayez.",
+      "whatsappOpened": "WhatsApp s'est ouvert avec votre message. Envoyez-le pour terminer votre demande.",
+      "inquiryTitle": "Nouvelle demande pour Marsa Babliz",
+      "notProvided": "Non renseigne",
       "errorRequired": "Veuillez remplir les champs obligatoires",
-      "successMessage": "Merci ! Votre message a ete envoye avec succes.",
       "subjects": [
         "Excursions & Voyages",
         "Reservation d'hotel",
@@ -122,28 +177,31 @@
       ]
     },
     "map": {
-      "heading": "Hurghada Marina",
-      "address": "Boulevard de la Marina de Hurghada, mer Rouge, Egypte",
-      "openInMaps": "Ouvrir dans Google Maps"
+      "heading": "Notre emplacement",
+      "regionLabel": "Marsa Alam, mer Rouge, Egypte",
+      "coordinatesLabel": "Coordonnees",
+      "openInMaps": "Ouvrir dans Google Maps",
+      "mapFallback": "La carte interactive n'est pas disponible ici. Utilisez Google Maps pour voir notre emplacement.",
+      "mapPending": "Notre position exacte apparaitra ici lorsque la latitude et la longitude auront ete ajoutees.",
+      "coordinatesInvalid": "Les coordonnees enregistrees sont invalides. Verifiez la latitude et la longitude dans les parametres."
     }
   },
   "destinations": {
     "header": {
-      "title": "Explorez Nos Destinations",
-      "subtitle": "Des merveilles antiques aux paradis naturels"
-    },
-    "banner": {
-      "eyebrow": "PLANIFIEZ VOTRE VOYAGE",
-      "heading": "Votre Prochaine Aventure Vous Attend",
-      "cta": "Explorer Plus"
+      "eyebrow": "SITES DE PLONGÉE",
+      "title": "La mer Rouge vous appelle.",
+      "subtitle": "Explorez les lieux qui font la renommée de Marsa Alam. Chaque site offre une rencontre différente avec la mer Rouge."
     },
     "card": {
+      "featured": "À la une",
       "trip": "Voyage",
       "trips": "Voyages"
     },
     "states": {
-      "loading": "Chargement des destinations...",
-      "empty": "Aucune destination disponible pour le moment."
+      "loading": "Chargement des sites de plongée...",
+      "empty": "Aucun site de plongée n'est disponible pour le moment.",
+      "error": "Impossible de charger les sites de plongée pour le moment.",
+      "retry": "Réessayer"
     }
   },
   "accommodation": {
@@ -472,6 +530,7 @@
   "nav": {
     "home": "Accueil",
     "trips": "Voyages",
+    "ships": "Bateaux",
     "destinations": "Destinations",
     "divingCourses": "Cours de Plongee",
     "accommodation": "Hebergement",
@@ -838,6 +897,7 @@
     "retry": "Réessayer"
   },
   "tripTypesPage": {
+    "heroEyebrow": "EXPÉRIENCES EN MER ROUGE",
     "title": "Trouvez Votre Chemin vers l'Émerveillement",
     "subtitle": "Cinq façons de vivre l'extraordinaire.",
     "emptyTitle": "Aucun type de voyage disponible pour le moment.",

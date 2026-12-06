@@ -86,13 +86,13 @@ export default function BlogCard({
             onClick={(e) => e.stopPropagation()}
             className="block"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-[1.25] mb-3 group-hover:text-[#E8B34A] transition-colors line-clamp-2">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#102c4c] leading-[1.25] mb-3 group-hover:text-[#087ea5] transition-colors line-clamp-2">
               {post.title}
             </h3>
           </Link>
 
           {/* Excerpt */}
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] leading-relaxed line-clamp-2">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577] leading-relaxed line-clamp-2">
             {post.content}
           </p>
         </div>
@@ -106,7 +106,7 @@ export default function BlogCard({
             e.stopPropagation();
             if (onRead) onRead(post);
           }}
-          className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] inline-flex items-center gap-1.5 group-hover:text-[#E8B34A] transition-colors cursor-pointer"
+          className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] inline-flex items-center gap-1.5 group-hover:text-[#087ea5] transition-colors cursor-pointer"
         >
           <span>{dict.blog.card.readMore}</span>
           <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

@@ -45,17 +45,17 @@ export default function HotelFacilitiesEditor({
     <div className="space-y-4 pt-4 border-t border-gray-100">
       <div className="flex items-center justify-between">
         <div>
-          <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+          <label className="text-xs font-bold uppercase tracking-wider text-[#102c4c] block">
             Resort Facilities & Amenities ({facilities.length})
           </label>
-          <span className="text-[11px] text-[#888888]">
+          <span className="text-[11px] text-[#4c6577]">
             Configure swimming pools, dining, private beach, spa, Wi-Fi, etc.
           </span>
         </div>
         <button
           type="button"
           onClick={handleAddFacility}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#013E51]/20 bg-[#FAF7F2] text-xs font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-[#f7fcfd] text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
         >
           <FiPlus className="w-3.5 h-3.5" />
           <span>Add Facility</span>

@@ -1,0 +1,5 @@
+Image: A coral reef with fish
+Author: Pascal van de Vendel
+Source: https://unsplash.com/photos/a-coral-reef-with-fish-wPdbmBwyuEI
+License: Unsplash License; attribution is not required.
+Changes: Resized and re-encoded for web delivery.

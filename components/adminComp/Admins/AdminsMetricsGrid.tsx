@@ -21,60 +21,60 @@ export default function AdminsMetricsGrid({
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {/* 1. Total Staff */}
-      <div className="group bg-white rounded-2xl p-5 border border-[#013E51]/10 shadow-[0px_4px_20px_rgba(1,62,81,0.03)] hover:shadow-md transition-all duration-200 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-xl bg-[#013E51]/5 text-[#013E51] group-hover:bg-[#013E51] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+      <div className="group bg-white rounded-2xl p-5 border border-[#102c4c]/10 shadow-[0px_4px_20px_rgba(1,62,81,0.03)] hover:shadow-md transition-all duration-200 flex items-center gap-4">
+        <div className="w-12 h-12 rounded-xl bg-[#102c4c]/5 text-[#102c4c] group-hover:bg-[#102c4c] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
           <FiUsers className="w-5 h-5 transition-transform group-hover:scale-110" />
         </div>
         <div className="min-w-0">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#888888] block truncate">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#4c6577] block truncate">
             Total Staff
           </span>
-          <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
             {total}
           </span>
         </div>
       </div>
 
       {/* 2. Super Administrators */}
-      <div className="group bg-white rounded-2xl p-5 border border-[#013E51]/10 shadow-[0px_4px_20px_rgba(1,62,81,0.03)] hover:shadow-md transition-all duration-200 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-xl bg-[#E8B34A]/15 text-[#013E51] group-hover:bg-[#E8B34A] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-          <FiShield className="w-5 h-5 text-[#E8B34A] group-hover:text-white transition-transform group-hover:scale-110" />
+      <div className="group bg-white rounded-2xl p-5 border border-[#102c4c]/10 shadow-[0px_4px_20px_rgba(1,62,81,0.03)] hover:shadow-md transition-all duration-200 flex items-center gap-4">
+        <div className="w-12 h-12 rounded-xl bg-[#e1f6fa]/15 text-[#102c4c] group-hover:bg-[#e1f6fa] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+          <FiShield className="w-5 h-5 text-[#087ea5] group-hover:text-white transition-transform group-hover:scale-110" />
         </div>
         <div className="min-w-0">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#888888] block truncate">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#4c6577] block truncate">
             Super Admins
           </span>
-          <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
             {superAdmins}
           </span>
         </div>
       </div>
 
       {/* 3. Operational Staff Admins */}
-      <div className="group bg-white rounded-2xl p-5 border border-[#013E51]/10 shadow-[0px_4px_20px_rgba(1,62,81,0.03)] hover:shadow-md transition-all duration-200 flex items-center gap-4">
+      <div className="group bg-white rounded-2xl p-5 border border-[#102c4c]/10 shadow-[0px_4px_20px_rgba(1,62,81,0.03)] hover:shadow-md transition-all duration-200 flex items-center gap-4">
         <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
           <FiUserCheck className="w-5 h-5 transition-transform group-hover:scale-110" />
         </div>
         <div className="min-w-0">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#888888] block truncate">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#4c6577] block truncate">
             Staff Admins
           </span>
-          <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
             {staffAdmins}
           </span>
         </div>
       </div>
 
       {/* 4. Filtered Matching Count */}
-      <div className="group bg-white rounded-2xl p-5 border border-[#013E51]/10 shadow-[0px_4px_20px_rgba(1,62,81,0.03)] hover:shadow-md transition-all duration-200 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-xl bg-teal-50 text-[#013E51] group-hover:bg-[#013E51] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+      <div className="group bg-white rounded-2xl p-5 border border-[#102c4c]/10 shadow-[0px_4px_20px_rgba(1,62,81,0.03)] hover:shadow-md transition-all duration-200 flex items-center gap-4">
+        <div className="w-12 h-12 rounded-xl bg-teal-50 text-[#102c4c] group-hover:bg-[#102c4c] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
           <FiFilter className="w-5 h-5 transition-transform group-hover:scale-110" />
         </div>
         <div className="min-w-0">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#888888] block truncate">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#4c6577] block truncate">
             Matching
           </span>
-          <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
             {filteredCount}
           </span>
         </div>

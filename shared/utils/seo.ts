@@ -18,7 +18,7 @@ const RAW_SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://egypttravelswiss.com";
 
 export const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
-export const SITE_NAME = "Egypt Travel Swiss";
+export const SITE_NAME = "Marsa Babliz";
 export const DEFAULT_OG_IMAGE = "/home/hero/Hero.png";
 
 const LOCALE_TO_OG: Record<SupportedLocale, string> = {
@@ -119,7 +119,8 @@ export function buildPageMetadata({
 export function getLocalizedRouteMetadata(
   locale: string | undefined,
   routeKey: SeoRouteKey,
-  pathSuffix: string
+  pathSuffix: string,
+  image?: string
 ): Metadata {
   const safeLocale = resolveSupportedLocale(locale);
   const copy = ROUTE_SEO_COPY[routeKey][safeLocale] ?? ROUTE_SEO_COPY[routeKey].en;
@@ -129,6 +130,7 @@ export function getLocalizedRouteMetadata(
     pathSuffix,
     title: copy.title,
     description: copy.description,
+    image,
     absoluteTitle: routeKey === "home",
   });
 }

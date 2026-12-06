@@ -26,7 +26,7 @@ export default function AccommodationCardSkeleton({
   return (
     <motion.div
       {...skeletonVariant}
-      className="bg-white rounded-[24px] sm:rounded-[28px] p-4 sm:p-5 shadow-sm border border-[#013E51]/10 animate-pulse flex flex-col justify-between"
+      className="bg-white rounded-[24px] sm:rounded-[28px] p-4 sm:p-5 shadow-sm border border-[#102c4c]/10 animate-pulse flex flex-col justify-between"
     >
       <div>
         {/* Inset Cover Skeleton */}
@@ -42,7 +42,7 @@ export default function AccommodationCardSkeleton({
 
       {/* Button Skeleton */}
       <div className="pt-4 sm:pt-5">
-        <div className="h-11 bg-[#F7EDE1] rounded-xl w-full" />
+        <div className="h-11 bg-[#f1fafb] rounded-xl w-full" />
       </div>
     </motion.div>
   );

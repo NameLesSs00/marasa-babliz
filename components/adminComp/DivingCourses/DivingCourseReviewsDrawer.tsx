@@ -75,19 +75,19 @@ export default function DivingCourseReviewsDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex justify-end bg-[#013E51]/40 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#102c4c]/40 backdrop-blur-xs transition-opacity"
     >
       <div className="relative w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/10 flex items-center justify-center text-[#013E51]">
+            <div className="w-10 h-10 rounded-xl bg-[#102c4c]/10 flex items-center justify-center text-[#102c4c]">
               <FiMessageSquare className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#013E51]">
+              <h2 className="text-base font-bold text-[#102c4c]">
                 Course Reviews
               </h2>
-              <p className="text-xs text-[#888888] line-clamp-1">
+              <p className="text-xs text-[#4c6577] line-clamp-1">
                 {course.name} ({totalReviews} total)
               </p>
             </div>
@@ -96,16 +96,16 @@ export default function DivingCourseReviewsDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#102c4c] hover:bg-gray-100 transition cursor-pointer"
           >
             <FiX className="w-5 h-5" />
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
-          <div className="rounded-2xl border border-gray-200 bg-[#FAF7F2]/60 p-4 flex flex-col sm:flex-row items-center gap-5">
+          <div className="rounded-2xl border border-gray-200 bg-[#f7fcfd]/60 p-4 flex flex-col sm:flex-row items-center gap-5">
             <div className="text-center sm:text-left sm:border-r sm:border-gray-200 sm:pr-5 shrink-0">
-              <div className="text-3xl font-extrabold text-[#013E51]">
+              <div className="text-3xl font-extrabold text-[#102c4c]">
                 {Number(averageRating).toFixed(1)}
               </div>
               <div className="flex items-center justify-center sm:justify-start gap-1 my-1">
@@ -114,7 +114,7 @@ export default function DivingCourseReviewsDrawer({
                     key={star}
                     className={`w-3.5 h-3.5 ${
                       star <= Math.round(averageRating)
-                        ? "text-[#E8B34A]"
+                        ? "text-[#087ea5]"
                         : "text-gray-200"
                     }`}
                   />
@@ -134,10 +134,10 @@ export default function DivingCourseReviewsDrawer({
                     <span className="w-3 text-[11px] font-bold text-gray-600">
                       {star}
                     </span>
-                    <FaStar className="w-3 h-3 text-[#E8B34A] shrink-0" />
+                    <FaStar className="w-3 h-3 text-[#087ea5] shrink-0" />
                     <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#013E51] rounded-full transition-all duration-300"
+                        className="h-full bg-[#102c4c] rounded-full transition-all duration-300"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -158,7 +158,7 @@ export default function DivingCourseReviewsDrawer({
                 onClick={() => setStatusFilter(tab.value)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0 ${
                   statusFilter === tab.value
-                    ? "bg-[#013E51] text-white shadow-xs"
+                    ? "bg-[#102c4c] text-white shadow-xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -169,7 +169,7 @@ export default function DivingCourseReviewsDrawer({
 
           {isLoadingReviews ? (
             <div className="py-12 flex flex-col items-center justify-center gap-2 text-gray-400">
-              <FiLoader className="w-6 h-6 animate-spin text-[#013E51]" />
+              <FiLoader className="w-6 h-6 animate-spin text-[#102c4c]" />
               <span className="text-xs font-medium">Loading reviews...</span>
             </div>
           ) : reviews.length === 0 ? (

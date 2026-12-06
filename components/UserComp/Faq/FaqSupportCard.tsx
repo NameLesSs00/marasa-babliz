@@ -30,12 +30,12 @@ export default function FaqSupportCard({ dict, locale }: FaqSupportCardProps) {
       {...supportCardVariant}
       className="rounded-[22px] border border-[#d6e7ed] bg-[#eaf4f0] p-7 shadow-[0_12px_30px_rgba(16,44,76,0.05)] sm:p-8"
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#087da5] shadow-xs">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#087ea5] shadow-xs">
         <FiMail className="h-5 w-5" />
       </div>
 
-      <p className="mb-2 flex items-center gap-2 font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087fa5]">
-        <span className="inline-block h-[3px] w-[22px] rounded-[3px] bg-[#ff9c20]" />
+      <p className="mb-2 flex items-center gap-2 font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
+        <span className="inline-block h-[3px] w-[22px] rounded-[3px] bg-[#e1f6fa]" />
         <span>{dict.eyebrow}</span>
       </p>
 
@@ -48,8 +48,8 @@ export default function FaqSupportCard({ dict, locale }: FaqSupportCardProps) {
       </p>
 
       <Link
-        href={`/${locale}/contact`}
-        className="mt-6 inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-[#ffad3d] px-6 py-3 font-[family-name:var(--font-lato)] text-[15px] font-bold text-[#122e43] transition hover:brightness-95"
+        href={`/${locale}/get-in-touch`}
+        className="mt-6 inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-[#e1f6fa] px-6 py-3 font-[family-name:var(--font-lato)] text-[15px] font-bold text-[#122e43] transition hover:brightness-95"
       >
         <span>{dict.contactButton}</span>
         <FiArrowRight className="h-4 w-4" />

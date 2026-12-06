@@ -1,11 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { FiPhone, FiMail, FiClock, FiMessageCircle } from "react-icons/fi";
+import { FiPhone, FiMail, FiMessageCircle } from "react-icons/fi";
+import { FaFacebookF, FaInstagram, FaTelegramPlane, FaTiktok } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
-import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
+import {
+  getWhatsAppDigits,
+  toDialDigits,
+  useSiteSettings,
+} from "@/features/settings/useSettings";
 
 export default function ContactInfoCards() {
   const { dictionary: dict } = useLocale();
@@ -13,20 +19,87 @@ export default function ContactInfoCards() {
   const reduced = useReducedMotion();
   const settings = useSiteSettings();
 
-  const whatsappNumber = settings.whatsapp_number;
-  const whatsappDigits = toDialDigits(whatsappNumber);
-  const phoneNumber = settings.phone_number;
+  const whatsappNumber = settings.whatsapp_number?.trim() ?? "";
+  const whatsappDigits = getWhatsAppDigits(whatsappNumber);
+  const whatsappNumberInvalid =
+    Boolean(whatsappNumber && whatsappNumber !== "#") && !whatsappDigits;
+  const phoneNumber = settings.phone_number?.trim() === "#"
+    ? ""
+    : settings.phone_number?.trim() ?? "";
   const phoneDigits = toDialDigits(phoneNumber);
-  const email = settings.email;
+  const configuredEmail = settings.email?.trim() ?? "";
+  const email = configuredEmail === "#" ? "" : configuredEmail;
+
+  const socialOptions = [
+    { key: "facebook_url", label: "Facebook", icon: FaFacebookF },
+    { key: "instagram_url", label: "Instagram", icon: FaInstagram },
+    { key: "x_url", label: "X", icon: FaXTwitter },
+    { key: "tiktok_url", label: "TikTok", icon: FaTiktok },
+    { key: "telegram_url", label: "Telegram", icon: FaTelegramPlane },
+  ].map((social) => {
+    const value = settings[social.key]?.trim() ?? "";
+    return {
+      ...social,
+      href: /^https?:\/\//i.test(value) ? value : "",
+    };
+  }).filter((social) => social.href);
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const handleCopy = (text: string, label: string, key: string) => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(text);
+  const allContacts = [
+    {
+      key: "phone",
+      label: c.phone,
+      value: phoneNumber,
+      href: `tel:+${phoneDigits}`,
+      action: c.call,
+      icon: <FiPhone aria-hidden="true" className="h-4 w-4" />,
+      external: false,
+      available: Boolean(phoneDigits),
+      invalid: false,
+      displayValue: phoneNumber,
+    },
+    {
+      key: "whatsapp",
+      label: c.whatsapp,
+      value: whatsappNumber,
+      href: `https://wa.me/${whatsappDigits}`,
+      action: c.chat,
+      icon: <FiMessageCircle aria-hidden="true" className="h-4 w-4" />,
+      external: true,
+      available: Boolean(whatsappDigits) || whatsappNumberInvalid,
+      invalid: whatsappNumberInvalid,
+      displayValue: whatsappNumberInvalid
+        ? c.whatsappNumberInvalid
+        : whatsappNumber,
+    },
+    {
+      key: "email",
+      label: c.email,
+      value: email,
+      href: `mailto:${email}`,
+      action: c.email,
+      icon: <FiMail aria-hidden="true" className="h-4 w-4" />,
+      external: false,
+      available: Boolean(email),
+      invalid: false,
+      displayValue: email,
+    },
+  ];
+  const contacts = allContacts.filter((contact) => contact.available);
+
+  const handleCopy = async (text: string, label: string, key: string) => {
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard) {
+        throw new Error("Clipboard access is unavailable");
+      }
+
+      await navigator.clipboard.writeText(text);
       setCopiedKey(key);
       toast.success(`${label} ${c.copiedToClipboard}`);
       setTimeout(() => setCopiedKey(null), 2000);
+    } catch {
+      toast.error(c.copyFailed);
     }
   };
 
@@ -41,127 +114,118 @@ export default function ContactInfoCards() {
     },
   });
 
+  if (contacts.length === 0 && socialOptions.length === 0) {
+    return null;
+  }
+
   return (
-    <section className="w-full">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 items-stretch">
-        {/* Card 1: WhatsApp */}
-        {whatsappDigits && (
-          <motion.div {...cardVariant(0)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
-            <div className="flex items-center gap-2">
-              <FiMessageCircle className="w-4 h-4 text-[#E8B34A]" />
-              <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#013E51]">
-                {c.whatsapp}
-              </span>
-            </div>
-
-            <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug">
-              {whatsappNumber}
-            </p>
-
-            <div className="flex items-center gap-2 min-h-[30px]">
-              <a
-                href={`https://wa.me/${whatsappDigits}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#013E51] text-white rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#024f68] transition-colors inline-flex items-center justify-center"
-              >
-                {c.chat}
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(whatsappNumber, c.whatsapp, "wa")}
-                className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
-              >
-                {copiedKey === "wa" ? c.copied : c.copy}
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Card 2: Phone */}
-        {phoneDigits && (
-          <motion.div {...cardVariant(1)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
-            <div className="flex items-center gap-2">
-              <FiPhone className="w-4 h-4 text-[#E8B34A]" />
-              <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#013E51]">
-                {c.phone}
-              </span>
-            </div>
-
-            <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug">
-              {phoneNumber}
-            </p>
-
-            <div className="flex items-center gap-2 min-h-[30px]">
-              <a
-                href={`tel:+${phoneDigits}`}
-                className="bg-[#013E51] text-white rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#024f68] transition-colors inline-flex items-center justify-center"
-              >
-                {c.call}
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(phoneNumber, c.phone, "phone")}
-                className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
-              >
-                {copiedKey === "phone" ? c.copied : c.copy}
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Card 3: Email */}
-        <motion.div {...cardVariant(2)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
-          <div className="flex items-center gap-2">
-            <FiMail className="w-4 h-4 text-[#E8B34A]" />
-            <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#013E51]">
-              {c.email}
-            </span>
-          </div>
-
-          <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug truncate">
-            {email || "-"}
-          </p>
-
-          <div className="flex items-center gap-2 min-h-[30px]">
-            <a
-              href={email ? `mailto:${email}` : "#"}
-              className="bg-[#013E51] text-white rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#024f68] transition-colors inline-flex items-center justify-center"
+    <section className="space-y-4" aria-label={c.sectionHeading}>
+      {contacts.length > 0 && (
+        <>
+          <div>
+            <h2
+              id="contact-options-heading"
+              className="font-[family-name:var(--font-cormorant)] text-3xl font-bold leading-tight text-[#102c4c] sm:text-4xl"
             >
-              {c.email}
-            </a>
-            {email && (
-              <button
-                type="button"
-                onClick={() => handleCopy(email, c.email, "email")}
-                className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
+              {c.sectionHeading}
+            </h2>
+            <p className="mt-1 font-[family-name:var(--font-lato)] text-sm text-[#102c4c]/70">
+              {c.sectionIntro}
+            </p>
+          </div>
+
+          <div
+            className="grid items-stretch gap-4 sm:gap-5"
+            style={{
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+            }}
+          >
+            {contacts.map((contact, index) => (
+              <motion.div
+                key={contact.key}
+                {...cardVariant(index)}
+                className="flex min-h-[154px] flex-col justify-between rounded-[22px] border border-[#e1f6fa] bg-white p-6 sm:p-7"
               >
-                {copiedKey === "email" ? c.copied : c.copy}
-              </button>
-            )}
+                <div className="flex items-center gap-2">
+                  {contact.icon}
+                  <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#102c4c]">
+                    {contact.label}
+                  </span>
+                </div>
+
+                <p className="break-all font-[family-name:var(--font-lato)] text-base font-bold leading-snug text-[#102c4c]">
+                  {contact.displayValue}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {contact.invalid ? (
+                    <button
+                      type="button"
+                      onClick={() => toast.error(c.whatsappNumberInvalid)}
+                      className="inline-flex items-center justify-center rounded-full bg-[#102c4c] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0c5675] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087ea5]"
+                    >
+                      {contact.action}
+                    </button>
+                  ) : (
+                    <>
+                      <a
+                        href={contact.href}
+                        target={contact.external ? "_blank" : undefined}
+                        rel={contact.external ? "noopener noreferrer" : undefined}
+                        className="inline-flex items-center justify-center rounded-full bg-[#102c4c] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0c5675] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087ea5]"
+                      >
+                        {contact.action}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopy(contact.value, contact.label, contact.key)
+                        }
+                        aria-label={`${
+                          copiedKey === contact.key ? c.copied : c.copy
+                        } ${contact.label}`}
+                        className="inline-flex items-center justify-center rounded-full bg-[#f1fafb] px-4 py-2 text-xs font-semibold text-[#102c4c] transition-colors hover:bg-[#c2e8ee] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087ea5]"
+                      >
+                        {copiedKey === contact.key ? c.copied : c.copy}
+                      </button>
+                    </>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {socialOptions.length > 0 && (
+        <motion.div
+          {...cardVariant(allContacts.length)}
+          className="flex min-h-[150px] flex-col gap-4 rounded-[22px] border border-[#e1f6fa] bg-white p-6 sm:p-7"
+        >
+          <h3 className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#102c4c]">
+            {c.socialHeading}
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {socialOptions.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.key}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${c.followOn} ${social.label}`}
+                  className="inline-flex min-w-0 items-center gap-2 rounded-full bg-[#f1fafb] px-3 py-2 text-xs font-semibold text-[#102c4c] transition-colors hover:bg-[#dff6f8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087ea5]"
+                >
+                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{social.label}</span>
+                </a>
+              );
+            })}
           </div>
         </motion.div>
-
-        {/* Card 4: Red Sea Desk Hours */}
-        <motion.div {...cardVariant(3)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
-          <div className="flex items-center gap-2">
-            <FiClock className="w-4 h-4 text-[#E8B34A]" />
-            <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#013E51]">
-              {c.hours}
-            </span>
-          </div>
-
-          <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug">
-            {c.hoursValue}
-          </p>
-
-          <div className="flex items-center min-h-[30px]">
-            <span className="font-[family-name:var(--font-lato)] text-xs text-[#013E51] font-normal leading-normal">
-              {c.airportLine}
-            </span>
-          </div>
-        </motion.div>
-      </div>
+      )}
     </section>
   );
 }

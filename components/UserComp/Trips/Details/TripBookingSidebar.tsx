@@ -8,7 +8,7 @@ import { TripApiItem } from "@/models/trip";
 import { ServiceApiItem } from "@/models/service";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { useCartStore } from "@/features/cart/useCartStore";
-import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
+import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
 import SafeImage from "@/shared/components/SafeImage";
 import { useMatchPrivateVehicleTransfersQuery } from "@/features/privateVehicles/usePrivateVehicleTransfers";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
@@ -90,7 +90,7 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
   const imageSrc = primaryImage ? resolveApiImageUrl(primaryImage) : "";
 
   const settings = useSiteSettings();
-  const whatsappDigits = toDialDigits(settings.whatsapp_number);
+  const whatsappDigits = getWhatsAppDigits(settings.whatsapp_number);
 
   const whatsappUrl = useMemo(() => {
     if (!whatsappDigits) return "";
@@ -149,10 +149,10 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
   };
 
   return (
-    <div className="sticky top-24 bg-white rounded-[24px] p-6 sm:p-7 border border-[#E8B34A]/35 shadow-xl space-y-5 font-[family-name:var(--font-lato)]">
+    <div className="sticky top-24 bg-white rounded-[24px] p-6 sm:p-7 border border-[#e1f6fa]/35 shadow-xl space-y-5 font-[family-name:var(--font-lato)]">
       {/* Header */}
       <div className="flex items-center gap-3.5 pb-4 border-b border-gray-100">
-        <div className="relative w-16 h-16 rounded-2xl overflow-hidden shrink-0 border border-[#E8B34A]/30">
+        <div className="relative w-16 h-16 rounded-2xl overflow-hidden shrink-0 border border-[#e1f6fa]/30">
           <SafeImage
             src={imageSrc}
             alt={trip.name || "Trip"}
@@ -163,12 +163,12 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
           />
         </div>
         <div className="min-w-0 flex-1">
-          <h2 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#013E51] truncate">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#102c4c] truncate">
             {trip.name}
           </h2>
           {(trip.destinationInfo?.name || trip.destination) && (
             <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5 truncate">
-              <FiMapPin className="text-[#E8B34A] shrink-0" />
+              <FiMapPin className="text-[#087ea5] shrink-0" />
               <span>{trip.destinationInfo?.name || trip.destination}</span>
             </div>
           )}
@@ -177,9 +177,9 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
 
       {/* Date Picker */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs font-bold text-[#013E51]">
-          <span className="flex items-center gap-1.5"><FiCalendar className="text-[#E8B34A]" />{dict.selectDate}</span>
-          <span className="text-[11px] text-[#013E51] font-semibold bg-[#E8B34A]/20 px-2.5 py-0.5 rounded-full">
+        <div className="flex items-center justify-between text-xs font-bold text-[#102c4c]">
+          <span className="flex items-center gap-1.5"><FiCalendar className="text-[#087ea5]" />{dict.selectDate}</span>
+          <span className="text-[11px] text-[#102c4c] font-semibold bg-[#e1f6fa]/20 px-2.5 py-0.5 rounded-full">
             {availableDaysText === "Daily" ? dict.availableDaily : availableDaysText}
           </span>
         </div>
@@ -216,13 +216,13 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
       {/* Selected Services Itemized */}
       {selectedServices.length > 0 && (
         <div className="space-y-2 pt-2 border-t border-gray-100">
-          <div className="text-xs font-bold text-[#013E51]">{dict.selectedServices} ({selectedServices.length})</div>
+          <div className="text-xs font-bold text-[#102c4c]">{dict.selectedServices} ({selectedServices.length})</div>
           <div className="space-y-1.5 max-h-32 overflow-y-auto pr-1">
             {selectedServices.map((srv) => (
-              <div key={srv.id} className="flex items-center justify-between text-xs py-1.5 px-2.5 rounded-xl bg-[#E8B34A]/10 text-slate-800">
+              <div key={srv.id} className="flex items-center justify-between text-xs py-1.5 px-2.5 rounded-xl bg-[#e1f6fa]/10 text-slate-800">
                 <span className="truncate pr-2 font-medium">{srv.name}</span>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-bold text-[#013E51]">+{srv.adultPrice}&nbsp;&euro;</span>
+                  <span className="font-bold text-[#102c4c]">+{srv.adultPrice}&nbsp;&euro;</span>
                   <button type="button" onClick={() => onRemoveService(srv.id)} className="text-slate-400 hover:text-red-500 transition-colors" title={dict.remove}>
                     <FiX className="text-xs" />
                   </button>
@@ -257,7 +257,7 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
       <div className="pt-3 border-t border-gray-100 flex items-baseline justify-between">
         <div>
           <span className="text-xs text-slate-500 block">{dict.totalPrice}</span>
-          <span className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51]">
+          <span className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#102c4c]">
             {grandTotal.toFixed(0)}&nbsp;&euro;
           </span>
         </div>
@@ -270,7 +270,7 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         onClick={handleBookNow}
-        className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#E8B34A] to-[#D49E35] text-[#013E51] font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#e1f6fa] to-[#c2e8ee] text-[#102c4c] font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
       >
         <span>{dict.proceedToBook}</span>
         <FiArrowRight className="text-base" />
@@ -278,7 +278,7 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
 
       {/* Cancellation Guarantee Badge */}
       <div className="flex items-start gap-2.5 pt-1 text-xs text-slate-500 leading-relaxed">
-        <FiShield className="text-[#E8B34A] text-base shrink-0 mt-0.5" />
+        <FiShield className="text-[#087ea5] text-base shrink-0 mt-0.5" />
         <span>{dict.freeCancellationNotice}</span>
       </div>
     </div>

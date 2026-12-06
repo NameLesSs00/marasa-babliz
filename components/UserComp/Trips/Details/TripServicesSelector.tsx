@@ -26,16 +26,16 @@ export default function TripServicesSelector({  services = [],
   if (!services || services.length === 0) return null;
 
   return (
-    <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#E8B34A]/30 shadow-xs space-y-5 font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#e1f6fa]/30 shadow-xs space-y-5 font-[family-name:var(--font-lato)]">
       {/* Section Header with Gold Accent Line */}
       <div>
         <div className="flex items-center gap-4">
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] whitespace-nowrap">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] whitespace-nowrap">
             {dict.selectYourServices}
           </h2>
           <span
             aria-hidden="true"
-            className="flex-1 h-[1.5px] bg-[#E8B34A]/60 rounded-full"
+            className="flex-1 h-[1.5px] bg-[#e1f6fa]/60 rounded-full"
           />
         </div>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -57,8 +57,8 @@ export default function TripServicesSelector({  services = [],
               key={service.id}
               className={`rounded-2xl border-2 transition-all overflow-hidden ${
                 isSelected
-                  ? "border-[#013E51] bg-[#F8FAFB] shadow-xs"
-                  : "border-[#E8B34A]/40 bg-white hover:border-[#E8B34A]"
+                  ? "border-[#102c4c] bg-[#F8FAFB] shadow-xs"
+                  : "border-[#e1f6fa]/40 bg-white hover:border-[#e1f6fa]"
               }`}
             >
               {/* Main Service Card Row */}
@@ -85,7 +85,7 @@ export default function TripServicesSelector({  services = [],
                         e.stopPropagation();
                         setExpandedServiceId((prev) => (prev === service.id ? null : service.id));
                       }}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#013E51] font-bold hover:underline mt-1.5 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#102c4c] font-bold hover:underline mt-1.5 cursor-pointer"
                     >
                       <span>{isExpanded ? (dict.hideGallery || "Hide Gallery") : (dict.viewGallery || "View Gallery")}</span>
                       {isExpanded ? <FiChevronUp className="w-3 h-3" /> : <FiChevronDown className="w-3 h-3" />}
@@ -94,7 +94,7 @@ export default function TripServicesSelector({  services = [],
 
                   {/* Service Info */}
                   <div className="space-y-1 min-w-0 flex-1">
-                    <h3 className="font-[family-name:var(--font-cormorant)] text-lg sm:text-xl font-bold text-[#013E51] leading-snug">
+                    <h3 className="font-[family-name:var(--font-cormorant)] text-lg sm:text-xl font-bold text-[#102c4c] leading-snug">
                       {service.name}
                     </h3>
                     <p className={`text-xs text-gray-500 leading-relaxed ${isExpanded ? "" : "line-clamp-2"}`}>
@@ -105,14 +105,14 @@ export default function TripServicesSelector({  services = [],
 
                 {/* Price & Custom Checkbox */}
                 <div className="flex items-center justify-end sm:justify-start gap-3.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
-                  <span className="font-extrabold text-lg sm:text-xl text-[#013E51]">
+                  <span className="font-extrabold text-lg sm:text-xl text-[#102c4c]">
                     {Number(service.adultPrice || 0).toFixed(0)}&nbsp;&euro;
                   </span>
 
                   <div
                     className={`w-6 h-6 rounded-md border flex items-center justify-center transition-colors ${
                       isSelected
-                        ? "bg-[#013E51] border-[#013E51] text-[#E8B34A]"
+                        ? "bg-[#102c4c] border-[#102c4c] text-[#e1f6fa]"
                         : "border-gray-300 bg-white"
                     }`}
                   >
@@ -129,10 +129,10 @@ export default function TripServicesSelector({  services = [],
                     animate={shouldReduce ? undefined : { opacity: 1, height: "auto" }}
                     exit={shouldReduce ? undefined : { opacity: 0, height: 0 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="border-t border-gray-100 bg-[#FAF7F2]/60 px-4 py-3.5 sm:px-6 sm:py-4 overflow-hidden"
+                    className="border-t border-gray-100 bg-[#f7fcfd]/60 px-4 py-3.5 sm:px-6 sm:py-4 overflow-hidden"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs font-bold text-[#013E51]">
+                      <div className="flex items-center justify-between text-xs font-bold text-[#102c4c]">
                         <span>{service.name} — Gallery</span>
                         <span className="text-[11px] text-gray-500 font-normal">
                           {validImages.length} {validImages.length === 1 ? "photo" : "photos"}
@@ -146,7 +146,7 @@ export default function TripServicesSelector({  services = [],
                             return (
                               <div
                                 key={img.id || idx}
-                                className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E8B34A]/30 shadow-2xs group"
+                                className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#e1f6fa]/30 shadow-2xs group"
                               >
                                 <SafeImage
                                   src={gallerySrc}

@@ -12,27 +12,44 @@ const PUBLIC_FILE = /\.(.*)$/;
 const VALID_PUBLIC_SUBPATHS = new Set([
   "",
   "trips",
-  "destinations",
+  "experiences",
+  "dive-sites",
   "categories",
-  "trip-types",
-  "blog",
-  "faq",
+  "journal",
+  "faqs",
   "cart",
   "bookings",
   "checkout",
   "checkout/payment",
-  "contact",
-  "about",
+  "get-in-touch",
+  "our-story",
   "booking-success",
+  "accommodation",
+  "diving-courses",
+  "ships",
+  "flights",
+  "transfers",
 ]);
 
 // Sections that allow exactly one additional dynamic slug segment: /<section>/<slug>
 const PUBLIC_DETAIL_SUBPATHS = new Set([
-  "blog",
   "trips",
-  "destinations",
+  "dive-sites",
   "categories",
+  "journal",
+  "diving-courses",
+  "accommodation",
+  "ships",
 ]);
+
+const LEGACY_PUBLIC_SUBPATH_REDIRECTS: Record<string, string> = {
+  "trip-types": "experiences",
+  destinations: "dive-sites",
+  about: "our-story",
+  contact: "get-in-touch",
+  blog: "journal",
+  faq: "faqs",
+};
 
 const VALID_ADMIN_SUBPATHS = new Set([
   "",
@@ -51,6 +68,7 @@ const VALID_ADMIN_SUBPATHS = new Set([
   "admins",
   "team-members",
   "services",
+  "ships",
   "settings",
   "hero-images",
 ]);
@@ -61,6 +79,17 @@ function getPreferredLocale(request: NextRequest): SupportedLocale {
     return cookieLocale as SupportedLocale;
   }
   return DEFAULT_LOCALE;
+}
+
+function getLegacyPublicDestination(subpath: string): string | null {
+  const [section, detailSlug, ...extraSegments] = subpath.split("/");
+  const destination = LEGACY_PUBLIC_SUBPATH_REDIRECTS[section];
+
+  if (!destination || extraSegments.length > 0) return null;
+  if (detailSlug && section !== "blog" && section !== "destinations") {
+    return null;
+  }
+  return detailSlug ? `${destination}/${detailSlug}` : destination;
 }
 
 export function proxy(request: NextRequest) {
@@ -107,6 +136,14 @@ export function proxy(request: NextRequest) {
     const afterLocale = segments.slice(1); // e.g. ["blog", "2-cairo-itinerary"]
     const topSection = afterLocale[0] ?? "";
     const detailSlug = afterLocale[1];
+    const legacyDestination = getLegacyPublicDestination(afterLocale.join("/"));
+
+    if (legacyDestination) {
+      return NextResponse.redirect(
+        new URL(`/${firstSegment}/${legacyDestination}${search}`, request.url),
+        308
+      );
+    }
 
     // Exact match: /en, /en/blog, /en/trips, etc.
     if (VALID_PUBLIC_SUBPATHS.has(afterLocale.join("/"))) {
@@ -128,6 +165,14 @@ export function proxy(request: NextRequest) {
   }
 
   // 5. Handle valid public routes without locale prefix
+  const legacyDestination = getLegacyPublicDestination(cleanPath);
+  if (legacyDestination) {
+    return NextResponse.redirect(
+      new URL(`/${preferredLocale}/${legacyDestination}${search}`, request.url),
+      308
+    );
+  }
+
   const isDirectSubpath = VALID_PUBLIC_SUBPATHS.has(cleanPath);
   const isDirectDetail =
     segments.length === 2 && PUBLIC_DETAIL_SUBPATHS.has(segments[0]);

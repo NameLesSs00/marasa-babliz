@@ -7,6 +7,7 @@ import { DestinationApiItem } from "@/models/destination";
 import {
   useDeleteDestinationMutation,
   useDestinationsQuery,
+  useRestoreDestinationMutation,
 } from "@/features/destinations/useDestinations";
 import AdminShell from "@/components/adminComp/Common/AdminShell";
 import DestinationsTable from "./DestinationsTable";
@@ -14,11 +15,12 @@ import DestinationFormDrawer from "./DestinationFormDrawer";
 import DestinationDeleteModal from "./DestinationDeleteModal";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
 
-type FilterTab = "all" | "featured" | "standard";
+type FilterTab = "all" | "featured" | "standard" | "deleted";
 
 export default function AdminDestinationsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
+  const [restoringId, setRestoringId] = useState<number | null>(null);
 
   const [formDrawer, setFormDrawer] = useState<{
     isOpen: boolean;
@@ -38,8 +40,13 @@ export default function AdminDestinationsPage() {
     item: null,
   });
 
-  const destinationsQuery = useDestinationsQuery({ language: "EN" });
+  const isDeletedView = activeTab === "deleted";
+  const destinationsQuery = useDestinationsQuery({
+    language: "EN",
+    isDeleted: isDeletedView,
+  });
   const deleteMutation = useDeleteDestinationMutation();
+  const restoreMutation = useRestoreDestinationMutation();
 
   const destinations = destinationsQuery.data || [];
 
@@ -114,6 +121,18 @@ export default function AdminDestinationsPage() {
     }
   };
 
+  const handleRestore = async (item: DestinationApiItem) => {
+    setRestoringId(item.id);
+    try {
+      await restoreMutation.mutateAsync(item.id);
+      toast.success(`"${item.name}" restored successfully.`);
+    } catch (err) {
+      toast.error(extractErrorMessage(err, "Failed to restore destination."));
+    } finally {
+      setRestoringId(null);
+    }
+  };
+
   return (
     <AdminShell
       eyebrow="Tours & Content"
@@ -123,23 +142,23 @@ export default function AdminDestinationsPage() {
         <button
           type="button"
           onClick={handleCreate}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#102c4c] hover:bg-[#087ea5] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#087ea5]" />
           <span>New Destination</span>
         </button>
       }
     >
       <div className="space-y-6">
         {/* Search & Filter Tabs Bar */}
-        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#102c4c]/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="relative w-full md:max-w-md">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by city name or ID..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
             />
             <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           </div>
@@ -151,8 +170,8 @@ export default function AdminDestinationsPage() {
               onClick={() => setActiveTab("all")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2 ${
                 activeTab === "all"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "bg-[#FAF7F2] text-[#013E51] hover:bg-gray-200/60"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "bg-[#f7fcfd] text-[#102c4c] hover:bg-gray-200/60"
               }`}
             >
               <span>All</span>
@@ -164,8 +183,8 @@ export default function AdminDestinationsPage() {
               onClick={() => setActiveTab("featured")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2 ${
                 activeTab === "featured"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "bg-[#FAF7F2] text-[#013E51] hover:bg-gray-200/60"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "bg-[#f7fcfd] text-[#102c4c] hover:bg-gray-200/60"
               }`}
             >
               <span>Featured</span>
@@ -177,12 +196,24 @@ export default function AdminDestinationsPage() {
               onClick={() => setActiveTab("standard")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2 ${
                 activeTab === "standard"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "bg-[#FAF7F2] text-[#013E51] hover:bg-gray-200/60"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "bg-[#f7fcfd] text-[#102c4c] hover:bg-gray-200/60"
               }`}
             >
               <span>Standard</span>
               <span className="text-[11px] opacity-80">({counts.standard})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab("deleted")}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2 ${
+                activeTab === "deleted"
+                  ? "bg-red-600 text-white shadow-xs"
+                  : "bg-[#f7fcfd] text-[#102c4c] hover:bg-gray-200/60"
+              }`}
+            >
+              <span>Deleted</span>
             </button>
           </div>
         </div>
@@ -201,9 +232,12 @@ export default function AdminDestinationsPage() {
         <DestinationsTable
           items={filteredItems}
           isLoading={destinationsQuery.isLoading}
+          isDeletedView={isDeletedView}
+          restoringId={restoringId}
           onEdit={handleEdit}
           onEditImage={handleEditImage}
           onDelete={handleDeletePrompt}
+          onRestore={handleRestore}
         />
 
         {/* Create / Edit Form Drawer */}

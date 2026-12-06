@@ -80,7 +80,7 @@ function BlogDetailSkeleton() {
 export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
   const { dictionary: dict } = useLocale();
   const blogId = parseNumericIdFromSlug(slug);
-  const backHref = `/${locale}/blog`;
+  const backHref = `/${locale}/journal`;
 
   const {
     data: blog,
@@ -121,15 +121,15 @@ export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
   if (isError || !blog) {
     return (
       <main className="min-h-screen bg-white flex flex-col items-center justify-center px-4 py-20 text-center">
-        <p className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#013E51] mb-4">
+        <p className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#102c4c] mb-4">
           {dict.blog.detail.notFoundTitle}
         </p>
-        <p className="font-[family-name:var(--font-lato)] text-[#888888] mb-8 max-w-sm">
+        <p className="font-[family-name:var(--font-lato)] text-[#4c6577] mb-8 max-w-sm">
           {dict.blog.detail.notFoundDesc}
         </p>
         <Link
           href={backHref}
-          className="inline-flex items-center gap-2 font-[family-name:var(--font-lato)] text-sm font-semibold text-white bg-[#013E51] hover:bg-[#E8B34A] hover:text-[#013E51] transition-colors px-6 py-3 rounded-full"
+          className="inline-flex items-center gap-2 font-[family-name:var(--font-lato)] text-sm font-semibold text-white bg-[#102c4c] hover:bg-[#e1f6fa] hover:text-[#102c4c] transition-colors px-6 py-3 rounded-full"
         >
           <FiArrowLeft className="w-4 h-4" />
           {dict.blog.detail.backToBlog}
@@ -152,8 +152,8 @@ export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
       {/* Intro Lead Content */}
       <div className="max-w-[860px] mx-auto px-4 sm:px-6 pt-8 pb-6">
         {blog.content && (
-          <div className="border-l-4 border-[#E8B34A] pl-5 sm:pl-6 py-1">
-            <p className="font-[family-name:var(--font-lato)] text-base sm:text-lg text-[#374151] leading-[1.8] italic">
+          <div className="border-l-4 border-[#e1f6fa] pl-5 sm:pl-6 py-1">
+            <p className="font-[family-name:var(--font-lato)] text-base sm:text-lg text-[#102c4c] leading-[1.8] italic">
               {blog.content}
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
       {/* Sections Divider */}
       {sortedSections.length > 0 && (
         <div className="max-w-[860px] mx-auto px-4 sm:px-6">
-          <hr className="border-[#E8B34A]/20 my-6" />
+          <hr className="border-[#e1f6fa]/20 my-6" />
         </div>
       )}
 
@@ -178,12 +178,12 @@ export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
 
       {/* Related Articles Strip */}
       {relatedBlogs.length > 0 && (
-        <section className="bg-[#F7EDE1] py-14 sm:py-20 mt-8">
+        <section className="bg-[#f1fafb] py-14 sm:py-20 mt-8">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#013E51] mb-2 text-center">
+            <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#102c4c] mb-2 text-center">
               {dict.blog.detail.moreArticles}
             </h2>
-            <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888] text-center mb-10">
+            <p className="font-[family-name:var(--font-lato)] text-sm text-[#4c6577] text-center mb-10">
               {dict.blog.detail.continueExploring}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">

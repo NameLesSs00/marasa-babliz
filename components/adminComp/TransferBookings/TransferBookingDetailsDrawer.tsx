@@ -64,9 +64,9 @@ export default function TransferBookingDetailsDrawer({
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-xl bg-white shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
+          <div className="px-6 py-5 bg-[#102c4c] text-white flex items-center justify-between">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#087ea5] font-bold block">
                 Transfer Booking Details
               </span>
               <h2 className="text-lg font-bold font-mono">#{activeBooking.id}</h2>
@@ -99,7 +99,7 @@ export default function TransferBookingDetailsDrawer({
                   <select
                     value={parseTransferStatus(activeBooking.status)}
                     onChange={(e) => handleStatusSelect(e.target.value)}
-                    className="py-1.5 px-2.5 rounded-xl border border-gray-200 text-xs font-bold text-[#013E51] bg-white cursor-pointer"
+                    className="py-1.5 px-2.5 rounded-xl border border-gray-200 text-xs font-bold text-[#102c4c] bg-white cursor-pointer"
                   >
                     <option value={TransferBookingStatusEnum.Pending}>Pending</option>
                     <option value={TransferBookingStatusEnum.Confirmed}>Confirmed</option>
@@ -121,33 +121,33 @@ export default function TransferBookingDetailsDrawer({
 
             {/* Customer Information */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-2">
-                <FiUser className="w-4 h-4 text-[#E8B34A]" />
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#102c4c] flex items-center gap-2">
+                <FiUser className="w-4 h-4 text-[#087ea5]" />
                 <span>Customer Information</span>
               </h3>
               <div className="grid grid-cols-2 gap-3 bg-gray-50/70 p-4 rounded-xl border border-gray-100 text-xs">
                 <div>
                   <span className="text-gray-400 block">Name</span>
-                  <span className="font-bold text-[#013E51]">{activeBooking.customerName}</span>
+                  <span className="font-bold text-[#102c4c]">{activeBooking.customerName}</span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Email</span>
-                  <span className="font-bold text-[#013E51] break-all">{activeBooking.email}</span>
+                  <span className="font-bold text-[#102c4c] break-all">{activeBooking.email}</span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Phone</span>
-                  <span className="font-bold text-[#013E51]">{activeBooking.phoneNumber}</span>
+                  <span className="font-bold text-[#102c4c]">{activeBooking.phoneNumber}</span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Preferred Contact</span>
-                  <span className="font-bold text-[#013E51]">
+                  <span className="font-bold text-[#102c4c]">
                     {getCommunicationLabel(activeBooking.communicationMethod)}
                   </span>
                 </div>
                 {activeBooking.countryTransferName && (
                   <div className="col-span-2">
                     <span className="text-gray-400 block">Customer Country / Dial Code</span>
-                    <span className="font-bold text-[#013E51]">{activeBooking.countryTransferName}</span>
+                    <span className="font-bold text-[#102c4c]">{activeBooking.countryTransferName}</span>
                   </div>
                 )}
               </div>
@@ -155,34 +155,34 @@ export default function TransferBookingDetailsDrawer({
 
             {/* Route & Schedule */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-2">
-                <FiMapPin className="w-4 h-4 text-[#E8B34A]" />
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#102c4c] flex items-center gap-2">
+                <FiMapPin className="w-4 h-4 text-[#087ea5]" />
                 <span>Route & Schedule</span>
               </h3>
               <div className="grid grid-cols-2 gap-3 bg-gray-50/70 p-4 rounded-xl border border-gray-100 text-xs">
                 <div>
                   <span className="text-gray-400 block">From Location</span>
-                  <span className="font-bold text-[#013E51]">
+                  <span className="font-bold text-[#102c4c]">
                     {activeBooking.fromLocationName || activeBooking.fromLocationId}
                   </span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">To Location</span>
-                  <span className="font-bold text-[#013E51]">
+                  <span className="font-bold text-[#102c4c]">
                     {activeBooking.toLocationName || activeBooking.toLocationId}
                   </span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Trip Type</span>
-                  <span className="font-bold text-[#013E51]">{activeBooking.tripType}</span>
+                  <span className="font-bold text-[#102c4c]">{activeBooking.tripType}</span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Luggage Count</span>
-                  <span className="font-bold text-[#013E51]">{activeBooking.luggageCount}</span>
+                  <span className="font-bold text-[#102c4c]">{activeBooking.luggageCount}</span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Trip Date</span>
-                  <span className="font-bold text-[#013E51] flex items-center gap-1 mt-0.5">
+                  <span className="font-bold text-[#102c4c] flex items-center gap-1 mt-0.5">
                     <FiCalendar className="w-3.5 h-3.5 text-gray-400" />
                     {activeBooking.tripDate
                       ? new Date(activeBooking.tripDate).toLocaleDateString()
@@ -191,7 +191,7 @@ export default function TransferBookingDetailsDrawer({
                 </div>
                 <div>
                   <span className="text-gray-400 block">Trip Time</span>
-                  <span className="font-bold text-[#013E51] flex items-center gap-1 mt-0.5">
+                  <span className="font-bold text-[#102c4c] flex items-center gap-1 mt-0.5">
                     <FiClock className="w-3.5 h-3.5 text-gray-400" />
                     {activeBooking.tripTime || "Anytime"}
                   </span>
@@ -201,23 +201,23 @@ export default function TransferBookingDetailsDrawer({
 
             {/* Vehicle & Passengers */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51]">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#102c4c]">
                 Vehicle & Capacity
               </h3>
               <div className="bg-gray-50/70 p-4 rounded-xl border border-gray-100 text-xs space-y-2">
                 <div className="flex justify-between">
                   <span className="text-gray-500">Vehicle Name:</span>
-                  <span className="font-bold text-[#013E51]">{activeBooking.vehicleName || "-"}</span>
+                  <span className="font-bold text-[#102c4c]">{activeBooking.vehicleName || "-"}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-500">Vehicle Range:</span>
-                  <span className="font-bold text-[#013E51]">
+                  <span className="font-bold text-[#102c4c]">
                     {activeBooking.vehicleFromPerson ?? 1} - {activeBooking.vehicleToPerson ?? 4} persons
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-500">Passengers:</span>
-                  <span className="font-bold text-[#013E51]">
+                  <span className="font-bold text-[#102c4c]">
                     {activeBooking.totalPersons} total ({activeBooking.adults} adults, {activeBooking.children} children)
                   </span>
                 </div>
@@ -235,7 +235,7 @@ export default function TransferBookingDetailsDrawer({
             {/* Customer Notes */}
             {activeBooking.notes && (
               <div className="space-y-2">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51]">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#102c4c]">
                   Customer Notes
                 </h3>
                 <div className="bg-amber-50/60 p-4 rounded-xl border border-amber-200/60 text-xs text-amber-900 leading-relaxed">

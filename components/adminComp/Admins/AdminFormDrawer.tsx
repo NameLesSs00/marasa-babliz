@@ -157,7 +157,7 @@ export default function AdminFormDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-gray-50 cursor-pointer"
+            className="px-5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#102c4c] hover:bg-gray-50 cursor-pointer"
           >
             Cancel
           </button>
@@ -165,9 +165,9 @@ export default function AdminFormDrawer({
             type="submit"
             form="admin-form"
             disabled={isSaving || (isEdit ? !isEditValid : !isCreateValid)}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#087ea5] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+            <FiCheck className="w-4 h-4 text-[#087ea5]" />
             <span>{isSaving ? "Saving..." : isEdit ? "Save Changes" : "Create Account"}</span>
           </button>
         </div>
@@ -176,7 +176,7 @@ export default function AdminFormDrawer({
       <form id="admin-form" onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
               First Name *
             </label>
             <input
@@ -185,12 +185,12 @@ export default function AdminFormDrawer({
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               placeholder="e.g. Sarah"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
               Last Name *
             </label>
             <input
@@ -199,13 +199,13 @@ export default function AdminFormDrawer({
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               placeholder="e.g. Hassan"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
             />
           </div>
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
             Email Address {isEdit ? "(Read-only)" : "*"}
           </label>
           <input
@@ -215,13 +215,13 @@ export default function AdminFormDrawer({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="admin@example.com"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
               Phone Number *
             </label>
             <input
@@ -230,12 +230,12 @@ export default function AdminFormDrawer({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="01012345678"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
               Nationality {isEdit && "(Fixed)"}
             </label>
             <input
@@ -244,7 +244,7 @@ export default function AdminFormDrawer({
               value={nationality}
               onChange={(e) => setNationality(e.target.value)}
               placeholder="Egyptian"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
             />
           </div>
         </div>
@@ -257,7 +257,7 @@ export default function AdminFormDrawer({
         )}
 
         <div className="space-y-1">
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
             Notes
           </label>
           <textarea
@@ -266,7 +266,7 @@ export default function AdminFormDrawer({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Operational notes, duties or credentials..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
           />
         </div>
       </form>

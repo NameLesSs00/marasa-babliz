@@ -75,23 +75,23 @@ export default function TripBookingSuccessCard({
       initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
       animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.15, ease: BRAND_EASE }}
-      className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#013E51]/10 space-y-6 font-[family-name:var(--font-lato)]"
+      className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#102c4c]/10 space-y-6 font-[family-name:var(--font-lato)]"
     >
       {/* Card Header */}
       <div className="flex items-center gap-3 pb-4 border-b border-gray-100">
-        <div className="w-12 h-12 rounded-2xl bg-[#013E51] text-[#E8B34A] flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-12 h-12 rounded-2xl bg-[#102c4c] text-[#e1f6fa] flex items-center justify-center shrink-0 shadow-xs">
           <FaCompass className="w-5 h-5" />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-[#888888] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#4c6577] uppercase tracking-wider">
               {t.eyebrow}
             </span>
-            <span className="px-2 py-0.5 rounded-md bg-[#013E51] text-[#E8B34A] text-[10px] font-bold uppercase truncate">
+            <span className="px-2 py-0.5 rounded-md bg-[#102c4c] text-[#e1f6fa] text-[10px] font-bold uppercase truncate">
               {badgeLabel}
             </span>
           </div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] truncate">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] truncate">
             {displayTitle}
           </h2>
         </div>
@@ -100,41 +100,41 @@ export default function TripBookingSuccessCard({
       {/* Grid of Key Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaCalendarAlt className="w-4 h-4 text-[#E8B34A] mx-auto" />
+          <FaCalendarAlt className="w-4 h-4 text-[#087ea5] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
             {t.departureDate}
           </span>
-          <span className="font-bold text-xs sm:text-sm text-[#013E51] block truncate">
+          <span className="font-bold text-xs sm:text-sm text-[#102c4c] block truncate">
             {travelDate || t.eyebrow}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaUsers className="w-4 h-4 text-[#E8B34A] mx-auto" />
+          <FaUsers className="w-4 h-4 text-[#087ea5] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
             {t.groupSize}
           </span>
-          <span className="font-bold text-xs sm:text-sm text-[#013E51] block">
+          <span className="font-bold text-xs sm:text-sm text-[#102c4c] block">
             {travelersText}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaMapPin className="w-4 h-4 text-[#E8B34A] mx-auto" />
+          <FaMapPin className="w-4 h-4 text-[#087ea5] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
             {t.pickupLocation}
           </span>
-          <span className="font-bold text-xs sm:text-sm text-[#013E51] block truncate">
+          <span className="font-bold text-xs sm:text-sm text-[#102c4c] block truncate">
             {pickupLocation || "Hotel Lobby"}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FiDollarSign className="w-4 h-4 text-[#E8B34A] mx-auto" />
+          <FiDollarSign className="w-4 h-4 text-[#087ea5] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
             Booking Total
           </span>
-          <span className="font-bold text-xs sm:text-sm text-[#013E51] block truncate">
+          <span className="font-bold text-xs sm:text-sm text-[#102c4c] block truncate">
             {numFullTotal > 0 ? (
               onContact ? (
                 `€${numFullTotal.toFixed(0)} + Contact`
@@ -152,10 +152,10 @@ export default function TripBookingSuccessCard({
 
       {/* Online Payment Receipt Strip */}
       {paymentStatus && (
-        <div className="p-4 rounded-2xl bg-[#013E51] text-white space-y-2.5 text-xs">
+        <div className="p-4 rounded-2xl bg-[#102c4c] text-white space-y-2.5 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-white/15">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full bg-[#E8B34A] text-[#013E51] font-bold uppercase tracking-wider text-[10px]">
+              <span className="px-2.5 py-1 rounded-full bg-[#e1f6fa] text-[#102c4c] font-bold uppercase tracking-wider text-[10px]">
                 {paymentStatus} (50% Deposit)
               </span>
               {bookingRef && (
@@ -172,7 +172,7 @@ export default function TripBookingSuccessCard({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
             <div className="flex justify-between sm:flex-col">
               <span className="text-white/60">50% Deposit Paid:</span>
-              <span className="font-bold text-[#E8B34A]">
+              <span className="font-bold text-[#087ea5]">
                 {numDeposit.toFixed(2)} {currency}
               </span>
             </div>
@@ -193,9 +193,9 @@ export default function TripBookingSuccessCard({
       )}
 
       {/* Day of Trip Instructions */}
-      <div className="p-4 rounded-2xl bg-[#F7EDE1]/40 border border-[#E8B34A]/30 space-y-2">
-        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#013E51]">
-          <FaShieldAlt className="w-3.5 h-3.5 text-[#E8B34A]" />
+      <div className="p-4 rounded-2xl bg-[#f1fafb]/40 border border-[#e1f6fa]/30 space-y-2">
+        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#102c4c]">
+          <FaShieldAlt className="w-3.5 h-3.5 text-[#087ea5]" />
           <span>{t.hotelPickup}</span>
         </div>
         <p className="text-xs text-gray-600 leading-relaxed">

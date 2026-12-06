@@ -37,14 +37,14 @@ export default function ServiceTranslationsSection({
         key={lang.code}
         className={`p-4 rounded-2xl border space-y-3 ${
           isEn
-            ? "border-[#013E51]/20 bg-[#FAF7F2]/50 ring-1 ring-[#013E51]/10"
+            ? "border-[#102c4c]/20 bg-[#f7fcfd]/50 ring-1 ring-[#102c4c]/10"
             : "border-gray-200 bg-white"
         }`}
       >
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
+          <span className="text-xs font-bold text-[#102c4c] uppercase tracking-wider flex items-center gap-2">
             <LanguageFlag code={lang.code} size="sm" />
-            <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
+            <span className="px-2 py-0.5 rounded-md bg-[#102c4c]/10 text-[#102c4c] font-mono text-[11px]">
               {lang.code}
             </span>
             <span>{lang.label}</span>
@@ -68,7 +68,7 @@ export default function ServiceTranslationsSection({
             value={name[key] || ""}
             onChange={(e) => onNameChange(key, e.target.value)}
             placeholder={`Service title in ${lang.label.split(" ")[0]}...`}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
           />
         </div>
 
@@ -82,7 +82,7 @@ export default function ServiceTranslationsSection({
             value={description[key] || ""}
             onChange={(e) => onDescriptionChange(key, e.target.value)}
             placeholder={`Description of service in ${lang.label.split(" ")[0]}...`}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
           />
         </div>
       </div>
@@ -92,10 +92,10 @@ export default function ServiceTranslationsSection({
   return (
     <div className="space-y-4 pt-4 border-t border-gray-100">
       <div>
-        <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+        <label className="text-xs font-bold uppercase tracking-wider text-[#102c4c] block">
           Service Name & Description
         </label>
-        <p className="text-[11px] text-[#888888] mt-0.5">
+        <p className="text-[11px] text-[#4c6577] mt-0.5">
           English is required. Other languages are optional and will fallback to English if left blank.
         </p>
       </div>

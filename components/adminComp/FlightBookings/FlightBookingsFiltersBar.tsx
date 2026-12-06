@@ -51,7 +51,7 @@ export default function FlightBookingsFiltersBar({
     searchQuery.trim() !== "";
 
   return (
-    <div className="bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] space-y-3.5 font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-2xl p-4 border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] space-y-3.5 font-[family-name:var(--font-lato)]">
       {/* Top Row: Booking Type Tabs & Trip Type Filter */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -64,7 +64,7 @@ export default function FlightBookingsFiltersBar({
                 onClick={() => onBookingTypeChange(tab.value)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#013E51] text-white shadow-xs"
+                    ? "bg-[#102c4c] text-white shadow-xs"
                     : "bg-[#F8F9FA] text-gray-600 hover:bg-gray-100"
                 }`}
               >
@@ -83,7 +83,7 @@ export default function FlightBookingsFiltersBar({
                 v === "all" ? "all" : (Number(v) as FlightTripTypeEnum)
               );
             }}
-            className="px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#013E51] bg-white focus:outline-hidden cursor-pointer"
+            className="px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#102c4c] bg-white focus:outline-hidden cursor-pointer"
           >
             <option value="all">All Trip Types</option>
             <option value={FlightTripTypeEnum.OneWay}>One Way</option>
@@ -96,7 +96,7 @@ export default function FlightBookingsFiltersBar({
               const v = e.target.value;
               onCountryFilterChange(v === "all" ? "all" : Number(v));
             }}
-            className="px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#013E51] bg-white focus:outline-hidden cursor-pointer"
+            className="px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#102c4c] bg-white focus:outline-hidden cursor-pointer"
           >
             <option value="all">All Countries</option>
             {countries.map((c) => (
@@ -117,7 +117,7 @@ export default function FlightBookingsFiltersBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search by passenger name, passport, airport, or city..."
-            className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] placeholder:text-gray-400 focus:outline-hidden focus:border-[#013E51]"
+            className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c] placeholder:text-gray-400 focus:outline-hidden focus:border-[#102c4c]"
           />
         </div>
 
@@ -136,7 +136,7 @@ export default function FlightBookingsFiltersBar({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#013E51] bg-white focus:outline-hidden cursor-pointer"
+            className="px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#102c4c] bg-white focus:outline-hidden cursor-pointer"
           >
             <option value={10}>10 / page</option>
             <option value={20}>20 / page</option>

@@ -66,7 +66,7 @@ export default function FaqAccordionItem({
         aria-expanded={isOpen}
         className="group flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left sm:p-6"
       >
-        <span className="font-[family-name:var(--font-lato)] text-[17px] font-bold leading-snug text-[#102c4c] transition-colors group-hover:text-[#087da5] sm:text-[19px]">
+        <span className="font-[family-name:var(--font-lato)] text-[17px] font-bold leading-snug text-[#102c4c] transition-colors group-hover:text-[#087ea5] sm:text-[19px]">
           {item.text}
         </span>
 
@@ -75,8 +75,8 @@ export default function FaqAccordionItem({
           transition={{ duration: reduced ? 0.1 : 0.4, ease: EASE }}
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
             isOpen
-              ? "border-[#087da5] bg-[#087da5] text-white"
-              : "border-[#c9e4ed] bg-[#f2fafd] text-[#087da5] group-hover:border-[#087da5]"
+              ? "border-[#087ea5] bg-[#087ea5] text-white"
+              : "border-[#c9e4ed] bg-[#f2fafd] text-[#087ea5] group-hover:border-[#087ea5]"
           }`}
         >
           {isOpen ? (

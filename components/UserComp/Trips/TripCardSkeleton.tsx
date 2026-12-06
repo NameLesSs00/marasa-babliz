@@ -1,6 +1,6 @@
 export default function TripCardSkeleton() {
   return (
-    <div className="bg-white rounded-[28px] overflow-hidden shadow-[0px_12px_32px_0px_#013E511A] flex flex-col justify-between animate-pulse">
+    <div className="bg-white rounded-[28px] overflow-hidden shadow-[0px_12px_32px_0px_#102c4c1A] flex flex-col justify-between animate-pulse">
       <div>
         {/* Image Placeholder */}
         <div className="w-full h-64 sm:h-72 bg-gray-200" />

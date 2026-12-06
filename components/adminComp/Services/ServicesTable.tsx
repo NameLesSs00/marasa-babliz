@@ -22,7 +22,7 @@ export default function ServicesTable({
 }: ServicesTableProps) {
   if (isLoading) {
     return (
-      <div className="w-full bg-white rounded-[24px] p-8 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
+      <div className="w-full bg-white rounded-[24px] p-8 border border-[#102c4c]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-16 bg-gray-50 rounded-xl w-full" />
@@ -35,14 +35,14 @@ export default function ServicesTable({
 
   if (items.length === 0) {
     return (
-      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mb-3">
-          <FiLayers className="w-7 h-7 text-[#013E51]" />
+      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#102c4c]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#102c4c]/5 text-[#102c4c] flex items-center justify-center mb-3">
+          <FiLayers className="w-7 h-7 text-[#102c4c]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c]">
           No Private Services Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mt-1">
+        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577] max-w-md mt-1">
           No services match your search or filter. Create custom add-ons to enhance private excursion packages.
         </p>
       </div>
@@ -50,11 +50,11 @@ export default function ServicesTable({
   }
 
   return (
-    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
+    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#102c4c]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
       <div className="w-full overflow-x-auto">
         <table className="w-full min-w-[760px] text-left border-collapse table-auto">
           <thead>
-            <tr className="border-b border-gray-100 bg-[#FAF7F2]/70 text-[11px] font-bold uppercase tracking-[0.14em] text-[#888888]">
+            <tr className="border-b border-gray-100 bg-[#f7fcfd]/70 text-[11px] font-bold uppercase tracking-[0.14em] text-[#4c6577]">
               <th className="py-4 px-5 w-20">ID</th>
               <th className="py-4 px-5 w-24">Photo</th>
               <th className="py-4 px-5">Service Title & Details</th>
@@ -72,13 +72,13 @@ export default function ServicesTable({
               return (
                 <tr
                   key={item.id}
-                  className="hover:bg-[#FAF7F2]/40 transition-colors group"
+                  className="hover:bg-[#f7fcfd]/40 transition-colors group"
                 >
-                  <td className="py-4 px-5 font-bold text-[#013E51]">
+                  <td className="py-4 px-5 font-bold text-[#102c4c]">
                     #{item.id}
                   </td>
                   <td className="py-4 px-5">
-                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
+                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#102c4c]/10 shrink-0">
                       <SafeImage
                         src={fullImageUrl}
                         alt={item.name}
@@ -96,7 +96,7 @@ export default function ServicesTable({
                     </div>
                   </td>
                   <td className="py-4 px-5">
-                    <div className="font-semibold text-[#013E51] text-sm sm:text-base line-clamp-1">
+                    <div className="font-semibold text-[#102c4c] text-sm sm:text-base line-clamp-1">
                       {item.name || "(Unnamed Service)"}
                     </div>
                     {item.description && (
@@ -107,7 +107,7 @@ export default function ServicesTable({
                   </td>
                   <td className="py-4 px-5">
                     <div className="text-xs space-y-0.5">
-                      <div className="font-bold text-[#013E51]">
+                      <div className="font-bold text-[#102c4c]">
                         Adult: €{item.adultPrice}
                       </div>
                       <div className="text-gray-500 text-[11px]">
@@ -126,7 +126,7 @@ export default function ServicesTable({
                         type="button"
                         onClick={() => onEdit(item)}
                         title="Edit Service"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#E8B34A] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#102c4c] hover:bg-[#f7fcfd] hover:text-[#087ea5] transition cursor-pointer"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>
@@ -135,7 +135,7 @@ export default function ServicesTable({
                         type="button"
                         onClick={() => onManageImages(item)}
                         title="Manage Gallery Photos"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#013E51] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#102c4c] hover:bg-[#f7fcfd] hover:text-[#102c4c] transition cursor-pointer"
                       >
                         <FiImage className="w-4 h-4" />
                       </button>

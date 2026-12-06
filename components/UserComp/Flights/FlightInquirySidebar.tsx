@@ -96,44 +96,44 @@ export default function FlightInquirySidebar({
   });
 
   return (
-    <aside className="bg-white rounded-[24px] p-6 shadow-sm border border-[#E5DDD0] lg:sticky lg:top-24 space-y-5">
+    <aside className="bg-white rounded-[24px] p-6 shadow-sm border border-[#dbe8ed] lg:sticky lg:top-24 space-y-5">
       {/* Top Badge & Journey Type */}
       <div className="flex items-center justify-between">
-        <span className="px-3 py-1 rounded-full bg-[#E8B34A] text-[#013E51] text-[11px] font-bold">
+        <span className="px-3 py-1 rounded-full bg-[#e1f6fa] text-[#102c4c] text-[11px] font-bold">
           {serviceBadge}
         </span>
-        <span className="text-xs font-semibold text-[#013E51]/70">
+        <span className="text-xs font-semibold text-[#102c4c]/70">
           {isRoundTrip ? t.roundTrip : t.oneWay}
         </span>
       </div>
 
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c]">
         {t.sidebarTitle}
       </h3>
 
       {/* Route Preview */}
       <div className="flex items-center justify-between gap-2 py-2">
         <div className="min-w-0">
-          <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51] leading-none">
+          <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#102c4c] leading-none">
             {origCode}
           </p>
-          <p className="text-[11px] text-[#013E51]/60 mt-1 truncate max-w-[100px]">
+          <p className="text-[11px] text-[#102c4c]/60 mt-1 truncate max-w-[100px]">
             {departureAirport || "--"}
           </p>
         </div>
 
         <div className="flex flex-col items-center shrink-0">
-          <FiArrowRight className="w-4 h-4 text-[#E8B34A]" />
-          <span className="text-[9px] font-bold tracking-widest uppercase text-[#013E51]/50 mt-0.5">
+          <FiArrowRight className="w-4 h-4 text-[#087ea5]" />
+          <span className="text-[9px] font-bold tracking-widest uppercase text-[#102c4c]/50 mt-0.5">
             {isRoundTrip ? `2 ${t.legPlural}` : `1 ${t.legSingular}`}
           </span>
         </div>
 
         <div className="min-w-0 text-right">
-          <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51] leading-none">
+          <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#102c4c] leading-none">
             {destCode}
           </p>
-          <p className="text-[11px] text-[#013E51]/60 mt-1 truncate max-w-[100px]">
+          <p className="text-[11px] text-[#102c4c]/60 mt-1 truncate max-w-[100px]">
             {arrivalAirport || "--"}
           </p>
         </div>
@@ -141,33 +141,33 @@ export default function FlightInquirySidebar({
 
       {/* Outbound & Return Date Cards */}
       <div className="space-y-2.5">
-        <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] flex items-center justify-between gap-2">
+        <div className="p-3 rounded-xl bg-[#f7fcfd] border border-[#dbe8ed] flex items-center justify-between gap-2">
           <div>
-            <span className="block text-[9px] font-bold uppercase tracking-wider text-[#013E51]/55">
+            <span className="block text-[9px] font-bold uppercase tracking-wider text-[#102c4c]/55">
               {t.outboundSummary}
             </span>
-            <span className="text-xs font-bold text-[#013E51]">
+            <span className="text-xs font-bold text-[#102c4c]">
               {formatShortDate(departureDate)}
               {departureTime ? ` • ${departureTime}` : ""}
             </span>
           </div>
-          <span className="px-2 py-0.5 rounded-md bg-white border border-[#E5DDD0] text-[10px] font-bold text-[#013E51]">
+          <span className="px-2 py-0.5 rounded-md bg-white border border-[#dbe8ed] text-[10px] font-bold text-[#102c4c]">
             {origCode} → {destCode}
           </span>
         </div>
 
         {isRoundTrip && (
-          <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] flex items-center justify-between gap-2">
+          <div className="p-3 rounded-xl bg-[#f7fcfd] border border-[#dbe8ed] flex items-center justify-between gap-2">
             <div>
-              <span className="block text-[9px] font-bold uppercase tracking-wider text-[#013E51]/55">
+              <span className="block text-[9px] font-bold uppercase tracking-wider text-[#102c4c]/55">
                 {t.returnSummary}
               </span>
-              <span className="text-xs font-bold text-[#013E51]">
+              <span className="text-xs font-bold text-[#102c4c]">
                 {formatShortDate(returnDate)}
                 {returnTime ? ` • ${returnTime}` : ""}
               </span>
             </div>
-            <span className="px-2 py-0.5 rounded-md bg-white border border-[#E5DDD0] text-[10px] font-bold text-[#013E51]">
+            <span className="px-2 py-0.5 rounded-md bg-white border border-[#dbe8ed] text-[10px] font-bold text-[#102c4c]">
               {retOrigCode} → {retDestCode}
             </span>
           </div>
@@ -177,36 +177,36 @@ export default function FlightInquirySidebar({
       {/* Passenger Manifest Breakdown */}
       <div className="space-y-2 pt-1">
         <div className="flex items-center justify-between text-[11px]">
-          <span className="font-bold uppercase tracking-wider text-[#013E51]/60">
+          <span className="font-bold uppercase tracking-wider text-[#102c4c]/60">
             {t.manifestSummary}
           </span>
-          <span className="font-bold text-[#013E51]">
+          <span className="font-bold text-[#102c4c]">
             {passengers.length} {t.totalLabel}
           </span>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <span className="px-2.5 py-1 rounded-full bg-[#013E51] text-white text-[11px] font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-[#102c4c] text-white text-[11px] font-bold">
             {adults} {t.adult}
           </span>
-          <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#E5DDD0] text-[#013E51] text-[11px] font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-[#f7fcfd] border border-[#dbe8ed] text-[#102c4c] text-[11px] font-bold">
             {children} {t.child}
           </span>
-          <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#E5DDD0] text-[#013E51] text-[11px] font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-[#f7fcfd] border border-[#dbe8ed] text-[#102c4c] text-[11px] font-bold">
             {infants} {t.infant}
           </span>
         </div>
       </div>
 
       {/* Total Baggage Allowance */}
-      <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0]">
-        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+      <div className="p-4 rounded-2xl bg-[#f7fcfd] border border-[#dbe8ed]">
+        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/60 mb-1">
           {t.totalBaggage}
         </span>
-        <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51] leading-none">
+        <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#102c4c] leading-none">
           {totalWeightKg} kg
         </p>
-        <p className="text-[11px] text-[#013E51]/65 mt-1">
+        <p className="text-[11px] text-[#102c4c]/65 mt-1">
           {totalPieces} {t.piecesAcrossManifest}
         </p>
       </div>
@@ -215,11 +215,11 @@ export default function FlightInquirySidebar({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3.5 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white font-semibold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+        className="w-full py-3.5 rounded-full bg-[#102c4c] hover:bg-[#09395a] text-white font-semibold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
       >
         {isSubmitting ? (
           <>
-            <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+            <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
             <span>{t.submitting}</span>
           </>
         ) : (
@@ -230,7 +230,7 @@ export default function FlightInquirySidebar({
         )}
       </button>
 
-      <p className="text-[11px] text-center text-[#013E51]/60 leading-relaxed">
+      <p className="text-[11px] text-center text-[#102c4c]/60 leading-relaxed">
         {t.sidebarNotice}
       </p>
     </aside>

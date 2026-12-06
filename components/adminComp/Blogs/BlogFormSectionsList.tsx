@@ -23,20 +23,20 @@ export default function BlogFormSectionsList({
     <div className="space-y-3 pt-2 border-t border-gray-100 font-[family-name:var(--font-lato)]">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
             Article Sections
           </h3>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#013E51] text-white text-[11px] font-bold">
-            <FiLayers className="w-3 h-3 text-[#E8B34A]" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#102c4c] text-white text-[11px] font-bold">
+            <FiLayers className="w-3 h-3 text-[#087ea5]" />
             <span>{sections.length}</span>
           </span>
         </div>
         <button
           type="button"
           onClick={onAddSection}
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#013E51]/5 hover:bg-[#013E51]/10 text-[#013E51] text-xs font-bold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#102c4c]/5 hover:bg-[#102c4c]/10 text-[#102c4c] text-xs font-bold transition-colors cursor-pointer"
         >
-          <FiPlus className="w-3.5 h-3.5 text-[#E8B34A]" />
+          <FiPlus className="w-3.5 h-3.5 text-[#087ea5]" />
           <span>Add Section</span>
         </button>
       </div>

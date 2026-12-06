@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Egypt Travel Swiss",
+    "appName": "Marsa Babliz",
     "home": "Home",
     "destinations": "Destinations",
     "trips": "Trips",
@@ -14,39 +14,43 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "EDITORIAL PROFILE",
-      "heading": "Crafted for the Red Sea & Timeless Egypt",
-      "description": "A coastal travel house uniting reef exploration, desert horizons, and attentive local coordination across Egypt.",
-      "pills": [
-        "Who We Are",
-        "What We Offer",
-        "Vision & Mission",
-        "Journey Concepts"
-      ]
+      "eyebrow": "OUR STORY",
+      "heading": "A Red Sea story shaped by the sea",
+      "description": "Our ships, diving experiences, and coastal adventures come together around one place: the Red Sea.",
+      "ctaPrimary": "Explore experiences"
     },
     "whoWeAre": {
-      "heading": "Who We Are",
-      "para1": "We are a team of coastal coordinators, diving educators, and destination planners who call the Red Sea home. Every trip we arrange is grounded in first-hand knowledge of local waters, seasonal winds, desert trails, and trusted hospitality partners across Egypt.",
-      "para2": "Rather than treating travel as a rigid checklist, we focus on calm pacing, honest guidance, desert safety, and cultural preparation—so guests can step onto a boat, into a canyon, or into a coastal suite with complete confidence.",
+      "eyebrow": "THE RED SEA, OUR WAY",
+      "heading": "Closer to the Red Sea",
+      "para1": "Marsa Babliz brings the Red Sea into focus—from time aboard our ships to the reefs and coastal experiences that make this region unforgettable.",
+      "para2": "We bring together sea trips, diving, stays, and ways to explore the coast, so guests can build a journey around what matters most to them.",
       "tags": [
-        "Local Red Sea Operations",
-        "Safety-Minded Planning",
-        "Personal Guest Support"
+        "Days at sea",
+        "Diving & reefs",
+        "Land and sea experiences"
       ]
+    },
+    "fleet": {
+      "eyebrow": "LIFE ON THE WATER",
+      "heading": "Our ships are part of the journey",
+      "description": "A day at sea is more than the destination. Our ships give guests a new perspective on the Red Sea, from the ride out to the reef and back to shore.",
+      "cta": "Explore sea experiences",
+      "imageCaption": "A different view of the Red Sea"
     },
     "mission": {
       "heading": "Our Mission",
-      "statement": "Deliver safe, well-structured, and transparent journeys from first inquiry to final departure.",
+      "statement": "Make it easier to experience the Red Sea with clarity and care.",
       "points": [
-        "Prioritize safety with certified instructors, maintained gear, and clear briefings.",
-        "Keep schedules organized with dependable pickups and direct local coordination.",
-        "Communicate inclusions, options, and pricing openly with zero ambiguity."
+        "Bring ship days, diving, and time ashore into one connected journey.",
+        "Make each experience easy to understand before you book.",
+        "Keep the focus on the sea and the moments that make a trip memorable."
       ],
-      "footer": "Actionable Standards on Every Land & Sea Route"
+      "footer": "From first idea to time on the water"
     },
     "whatWeOffer": {
-      "heading": "What We Offer",
-      "description": "Six core pillars designed to cover every part of an Egyptian journey—from reef outings and diving courses to stays and transfers.",
+      "eyebrow": "EXPLORE YOUR WAY",
+      "heading": "More than one way to meet the Red Sea",
+      "description": "From ship days and diving to coastal stays and transfers, bring the pieces of your Egypt journey together.",
       "pillars": [
         {
           "title": "Experiences & Trips",
@@ -75,44 +79,95 @@
       ]
     },
     "vision": {
+      "eyebrow": "LOOKING AHEAD",
       "heading": "Our Vision",
-      "statement": "A Red Sea and Egypt where thriving reefs, living heritage, and thoughtful hospitality endure together.",
-      "description": "We look toward a future where travel deepens respect for fragile coral habitats, desert landscapes, and local communities—leaving every place we visit healthier and every guest more connected to Egypt.",
-      "footer": "Long-Term Stewardship & Responsible Discovery"
+      "statement": "A Red Sea experience that stays with you long after the journey ends.",
+      "description": "We want every journey to bring guests closer to the water, the coast, and the many ways to explore this part of Egypt.",
+      "footer": "Discover your Red Sea experience"
+    },
+    "siteInfo": {
+      "eyebrow": "PRACTICAL DETAILS",
+      "heading": "Contact & location",
+      "description": "Find our contact channels and location details here.",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "concierge": "Concierge WhatsApp",
+      "email": "Email",
+      "address": "Address",
+      "coordinates": "Coordinates",
+      "notSet": "Not set",
+      "mapHeading": "Location map",
+      "openMap": "Open in Google Maps",
+      "socialHeading": "Social links",
+      "followOn": "Follow us on"
     }
+  },
+  "shipsPage": {
+    "heroEyebrow": "OUR FLEET",
+    "title": "Meet our ships",
+    "intro": "Step aboard and discover the vessels that bring our Red Sea adventures to life.",
+    "sectionEyebrow": "LIFE ON THE WATER",
+    "sectionHeading": "Find your place at sea",
+    "sectionDescription": "Explore the ships, onboard facilities, and photos from our fleet.",
+    "featuresHeading": "Onboard facilities",
+    "viewPhoto": "View photo",
+    "photoOf": "of",
+    "noPhoto": "No ship photo available",
+    "loading": "Loading ships...",
+    "errorTitle": "We couldn't load the ships",
+    "errorDescription": "Please try again in a moment.",
+    "retry": "Try again",
+    "retrying": "Retrying...",
+    "emptyTitle": "No ships to show yet",
+    "emptyDescription": "Our fleet details are being updated. Please check back soon.",
+    "ctaEyebrow": "PLAN YOUR DAY AT SEA",
+    "ctaHeading": "Ready to explore the Red Sea?",
+    "ctaDescription": "Tell us what kind of day at sea you have in mind and our team will help you plan.",
+    "cta": "Get in touch"
   },
   "contact": {
     "hero": {
+      "eyebrow": "MARSA BABLIZ | RED SEA",
       "heading": "Get in Touch Along the Red Sea",
       "description": "Plan Red Sea excursions, diving trips, and coastal adventures with our Marsa Alam team.",
-      "location": "Marsa Alam, Egypt"
+      "location": "Marsa Alam, Red Sea, Egypt",
+      "cta": "Send an inquiry"
     },
     "cards": {
+      "sectionHeading": "Ways to reach us",
+      "sectionIntro": "Choose the channel that works best for you.",
+      "socialHeading": "Follow us",
+      "followOn": "Follow us on",
       "whatsapp": "WhatsApp",
+      "whatsappNumberInvalid": "The WhatsApp number is not configured correctly.",
       "phone": "Phone",
       "email": "Email",
-      "hours": "Red Sea Desk Hours",
-      "hoursValue": "Daily, 08:00 AM – 22:00 PM",
-      "airportLine": "24/7 airport transfer line",
       "chat": "Chat",
       "call": "Call",
       "copy": "Copy",
       "copied": "Copied",
-      "copiedToClipboard": "copied to clipboard"
+      "copiedToClipboard": "copied to clipboard",
+      "copyFailed": "Could not copy. Please copy the contact detail manually."
     },
     "form": {
-      "heading": "Send a Message",
+      "heading": "Tell us about your plans",
+      "intro": "Share your travel dates, resort, or questions. We’ll help you find the right Red Sea experience.",
       "fullName": "Full Name",
       "email": "Email",
       "phoneWhatsApp": "Phone / WhatsApp",
       "subject": "Subject",
       "message": "Message",
       "messagePlaceholder": "Tell us about your travel dates, resort, or questions...",
-      "send": "Send Message",
-      "sending": "Sending...",
-      "sent": "Message Sent",
+      "sendWhatsapp": "Continue with WhatsApp",
+      "sendEmail": "Prepare an email",
+      "whatsappNote": "WhatsApp will open with your message ready to send.",
+      "emailNote": "Your default email app will open; remember to send the draft.",
+      "unavailableMessage": "Message sending is not configured yet. Contact details will appear here once they are added.",
+      "popupBlocked": "Your browser blocked the WhatsApp window. Allow pop-ups and try again.",
+      "whatsappOpened": "WhatsApp opened with your message. Send it there to complete your inquiry.",
+      "inquiryTitle": "New inquiry for Marsa Babliz",
+      "notProvided": "Not provided",
       "errorRequired": "Please fill in the required fields",
-      "successMessage": "Thank you! Your message has been sent successfully.",
       "subjects": [
         "Excursions & Trips",
         "Hotel Booking",
@@ -122,28 +177,31 @@
       ]
     },
     "map": {
-      "heading": "Hurghada Marina",
-      "address": "Hurghada Marina Boulevard, Red Sea, Egypt",
-      "openInMaps": "Open in Google Maps"
+      "heading": "Our location",
+      "regionLabel": "Marsa Alam, Red Sea, Egypt",
+      "coordinatesLabel": "Coordinates",
+      "openInMaps": "Open in Google Maps",
+      "mapFallback": "A live map is not available here. Use Open in Google Maps to view our location.",
+      "mapPending": "Our exact map pin will appear here once its latitude and longitude have been added.",
+      "coordinatesInvalid": "The saved map coordinates are invalid. Please check the latitude and longitude settings."
     }
   },
   "destinations": {
     "header": {
-      "title": "Explore Our Destinations",
-      "subtitle": "From ancient wonders to natural paradises"
-    },
-    "banner": {
-      "eyebrow": "PLAN YOUR JOURNEY",
-      "heading": "Your Next Adventure Awaits",
-      "cta": "Explore More"
+      "eyebrow": "DIVE SITES",
+      "title": "The Red Sea is calling.",
+      "subtitle": "Explore the places that make Marsa Alam special. Each site offers a different encounter with the Red Sea."
     },
     "card": {
+      "featured": "Featured",
       "trip": "Trip",
       "trips": "Trips"
     },
     "states": {
-      "loading": "Loading destinations...",
-      "empty": "No destinations available at the moment."
+      "loading": "Loading dive sites...",
+      "empty": "No dive sites are available at the moment.",
+      "error": "We couldn't load the dive sites right now.",
+      "retry": "Try again"
     }
   },
   "accommodation": {
@@ -514,6 +572,7 @@
     "home": "Home",
     "trips": "Trips",
     "tripTypes": "Experiences",
+    "ships": "Ships",
     "destinations": "Dive Sites",
     "divingCourses": "Diving Courses",
     "accommodation": "Accommodation",
@@ -880,6 +939,7 @@
     "retry": "Try Again"
   },
   "tripTypesPage": {
+    "heroEyebrow": "RED SEA EXPERIENCES",
     "title": "Find Your Way to Wonder",
     "subtitle": "Five ways to experience the extraordinary.",
     "emptyTitle": "No trip types available at the moment.",

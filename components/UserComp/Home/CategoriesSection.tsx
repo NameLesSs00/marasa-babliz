@@ -124,7 +124,7 @@ export default function CategoriesSection() {
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="pointer-events-none absolute top-4 right-4 z-0 h-24 w-24 -rotate-6 select-none text-[#087da5]/20 sm:top-8 sm:right-12 sm:h-32 sm:w-32"
+        className="pointer-events-none absolute top-4 right-4 z-0 h-24 w-24 -rotate-6 select-none text-[#087ea5]/20 sm:top-8 sm:right-12 sm:h-32 sm:w-32"
       >
         <circle cx="42" cy="24" r="4" />
         <circle cx="58" cy="14" r="2.5" />
@@ -135,7 +135,7 @@ export default function CategoriesSection() {
       </svg>
       <TbScubaMask
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-44 w-44 -rotate-12 select-none text-[#087da5]/15 sm:bottom-2 sm:left-6 sm:h-56 sm:w-56"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-44 w-44 -rotate-12 select-none text-[#087ea5]/15 sm:bottom-2 sm:left-6 sm:h-56 sm:w-56"
       />
 
       <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">
@@ -148,8 +148,8 @@ export default function CategoriesSection() {
           className="mb-8 flex flex-col justify-between gap-6 sm:mb-11 sm:flex-row sm:items-end"
         >
           <div className="max-w-[760px]">
-            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087fa5]">
-              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
+              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
               <span>{t.eyebrow}</span>
             </p>
             <h2 className="font-[family-name:var(--font-lato)] text-[35px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#102c4c] sm:text-[42px] lg:text-[49px]">
@@ -161,7 +161,7 @@ export default function CategoriesSection() {
           </div>
 
           <Link
-            href={`/${locale}/trip-types`}
+            href={`/${locale}/experiences`}
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-3 self-start rounded-full border border-[#b5d5e0] px-6 py-3 font-[family-name:var(--font-lato)] text-[15px] font-bold text-[#076b8b] transition hover:bg-[#e6f9fb]/60 sm:self-auto"
           >
             <span>{t.viewAll}</span>
@@ -204,7 +204,7 @@ export default function CategoriesSection() {
                   aria-label="Previous trip types"
                   disabled={!canPrev}
                   onClick={() => handleSlide("prev")}
-                  className="absolute top-1/2 -left-3 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white/95 text-[#087da5] shadow-md transition hover:border-[#087da5] hover:bg-[#087da5] hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:grid lg:-left-5"
+                  className="absolute top-1/2 -left-3 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white/95 text-[#087ea5] shadow-md transition hover:border-[#087ea5] hover:bg-[#087ea5] hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:grid lg:-left-5"
                 >
                   <FiChevronLeft className="h-5 w-5" />
                 </button>
@@ -213,7 +213,7 @@ export default function CategoriesSection() {
                   aria-label="Next trip types"
                   disabled={!canNext}
                   onClick={() => handleSlide("next")}
-                  className="absolute top-1/2 -right-3 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white/95 text-[#087da5] shadow-md transition hover:border-[#087da5] hover:bg-[#087da5] hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:grid lg:-right-5"
+                  className="absolute top-1/2 -right-3 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white/95 text-[#087ea5] shadow-md transition hover:border-[#087ea5] hover:bg-[#087ea5] hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:grid lg:-right-5"
                 >
                   <FiChevronRight className="h-5 w-5" />
                 </button>

@@ -71,7 +71,7 @@ export default function TransfersSection() {
   return (
     <section
       id="transfers"
-      className="relative w-full py-10 sm:py-14 lg:py-16 bg-[#FAF7F2] overflow-hidden font-[family-name:var(--font-lato)]"
+      className="relative w-full py-10 sm:py-14 lg:py-16 bg-[#f7fcfd] overflow-hidden font-[family-name:var(--font-lato)]"
     >
       {/* Sized to match the Flight Booking Inquiry banner */}
       <div className="relative z-10 max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
@@ -81,7 +81,7 @@ export default function TransfersSection() {
           whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, ease: BRAND_EASE }}
-          className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden bg-[#013E51] shadow-2xl flex flex-col lg:flex-row lg:items-center min-h-[460px] lg:min-h-[480px]"
+          className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden bg-[#102c4c] shadow-2xl flex flex-col lg:flex-row lg:items-center min-h-[460px] lg:min-h-[480px]"
         >
           {/* Mobile/Tablet Top Photo Banner */}
           <div className="lg:hidden relative w-full h-56 sm:h-64 overflow-hidden pointer-events-none">
@@ -106,14 +106,14 @@ export default function TransfersSection() {
             {/* Soft dissolve gradient into deep teal background */}
             <div
               aria-hidden="true"
-              className="absolute inset-y-0 right-0 w-32 sm:w-44 lg:w-56 bg-gradient-to-r from-transparent via-[#013E51]/70 to-[#013E51]"
+              className="absolute inset-y-0 right-0 w-32 sm:w-44 lg:w-56 bg-gradient-to-r from-transparent via-[#102c4c]/70 to-[#102c4c]"
             />
           </div>
 
           {/* Banner Inner Content */}
           <div className="relative z-10 w-full p-6 sm:p-10 md:p-12 lg:p-14 lg:pl-[44%] flex flex-col justify-center">
             {/* Eyebrow Subtitle */}
-            <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#E8B34A] mb-2 sm:mb-2.5">
+            <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#087ea5] mb-2 sm:mb-2.5">
               {t.eyebrow}
             </span>
 
@@ -140,14 +140,14 @@ export default function TransfersSection() {
                     href={`/${locale}${vehicle.href}`}
                     className="group bg-white rounded-[20px] sm:rounded-[22px] p-4 sm:p-5 flex flex-row sm:flex-col items-center sm:items-start sm:justify-between gap-3 sm:gap-0 sm:min-h-[135px] shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
                   >
-                    <div className="w-8 h-8 sm:mb-3 flex items-center justify-center text-[#013E51] group-hover:text-[#E8B34A] transition-colors shrink-0">
+                    <div className="w-8 h-8 sm:mb-3 flex items-center justify-center text-[#102c4c] group-hover:text-[#087ea5] transition-colors shrink-0">
                       <IconComponent className="w-6 h-6 text-current" />
                     </div>
                     <div className="flex sm:block items-baseline sm:items-start gap-2 sm:gap-0">
-                      <h3 className="font-[family-name:var(--font-lato)] text-base sm:text-lg font-bold text-[#013E51] leading-tight group-hover:text-[#E8B34A] transition-colors">
+                      <h3 className="font-[family-name:var(--font-lato)] text-base sm:text-lg font-bold text-[#102c4c] leading-tight group-hover:text-[#087ea5] transition-colors">
                         {vehicleName}
                       </h3>
-                      <p className="font-[family-name:var(--font-lato)] text-[11px] sm:text-xs text-[#013E51]/60 font-medium sm:mt-1">
+                      <p className="font-[family-name:var(--font-lato)] text-[11px] sm:text-xs text-[#102c4c]/60 font-medium sm:mt-1">
                         {vehicleCapacity}
                       </p>
                     </div>
@@ -164,7 +164,7 @@ export default function TransfersSection() {
               >
                 <Link
                   href={`/${locale}/transfers`}
-                  className="inline-flex items-center justify-center h-[48px] sm:h-[50px] px-10 rounded-full bg-[#E8B34A] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#d8a33a] transition-all shadow-md hover:shadow-lg text-center cursor-pointer"
+                  className="inline-flex items-center justify-center h-[48px] sm:h-[50px] px-10 rounded-full bg-[#e1f6fa] text-[#102c4c] font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#c2e8ee] transition-all shadow-md hover:shadow-lg text-center cursor-pointer"
                 >
                   {t.bookTransfer}
                 </Link>

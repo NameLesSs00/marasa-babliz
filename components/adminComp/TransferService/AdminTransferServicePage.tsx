@@ -62,16 +62,16 @@ export default function AdminTransferServicePage() {
         <button
           type="button"
           onClick={actionConfig.onClick}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#102c4c] hover:bg-[#087ea5] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#087ea5]" />
           <span>{actionConfig.label}</span>
         </button>
       }
     >
       <div className="space-y-6">
         {/* Navigation Tabs */}
-        <div className="bg-white rounded-[20px] p-2.5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10">
+        <div className="bg-white rounded-[20px] p-2.5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#102c4c]/10">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5">
             <button
               type="button"
@@ -81,13 +81,13 @@ export default function AdminTransferServicePage() {
               }}
               className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "countries"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
               }`}
             >
               <FiGlobe
                 className={`w-4 h-4 ${
-                  activeTab === "countries" ? "text-[#E8B34A]" : "text-[#013E51]/60"
+                  activeTab === "countries" ? "text-[#087ea5]" : "text-[#102c4c]/60"
                 }`}
               />
               <span className="truncate">Countries ({countriesCount})</span>
@@ -101,13 +101,13 @@ export default function AdminTransferServicePage() {
               }}
               className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "from"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
               }`}
             >
               <FiNavigation
                 className={`w-4 h-4 ${
-                  activeTab === "from" ? "text-[#E8B34A]" : "text-[#013E51]/60"
+                  activeTab === "from" ? "text-[#087ea5]" : "text-[#102c4c]/60"
                 }`}
               />
               <span className="truncate">Pick-up ({fromCount})</span>
@@ -121,13 +121,13 @@ export default function AdminTransferServicePage() {
               }}
               className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "to"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
               }`}
             >
               <FiMapPin
                 className={`w-4 h-4 ${
-                  activeTab === "to" ? "text-[#E8B34A]" : "text-[#013E51]/60"
+                  activeTab === "to" ? "text-[#087ea5]" : "text-[#102c4c]/60"
                 }`}
               />
               <span className="truncate">Drop-off ({toCount})</span>
@@ -141,15 +141,15 @@ export default function AdminTransferServicePage() {
               }}
               className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "vehicles"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
               }`}
             >
               <FaCar
                 className={`w-4 h-4 ${
                   activeTab === "vehicles"
-                    ? "text-[#E8B34A]"
-                    : "text-[#013E51]/60"
+                    ? "text-[#087ea5]"
+                    : "text-[#102c4c]/60"
                 }`}
               />
               <span className="truncate">Vehicles ({vehiclesCount})</span>
@@ -163,15 +163,15 @@ export default function AdminTransferServicePage() {
               }}
               className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "prices"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
               }`}
             >
               <FiDollarSign
                 className={`w-4 h-4 ${
                   activeTab === "prices"
-                    ? "text-[#E8B34A]"
-                    : "text-[#013E51]/60"
+                    ? "text-[#087ea5]"
+                    : "text-[#102c4c]/60"
                 }`}
               />
               <span className="truncate">Route Prices ({pricesCount})</span>

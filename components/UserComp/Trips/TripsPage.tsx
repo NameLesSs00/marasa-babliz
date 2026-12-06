@@ -116,7 +116,7 @@ export default function TripsPage() {
   };
 
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen">
+    <div className="w-full bg-[#f1fafb] min-h-screen">
       {/* Hero Banner */}
       <TripsHeroBanner />
 

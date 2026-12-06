@@ -187,9 +187,9 @@ export default function HotelBookingCreateDrawer({
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-xl bg-white shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
+          <div className="px-6 py-5 bg-[#102c4c] text-white flex items-center justify-between">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#087ea5] font-bold block">
                 Reservations
               </span>
               <h2 className="text-lg font-bold">New Hotel Reservation</h2>
@@ -233,16 +233,16 @@ export default function HotelBookingCreateDrawer({
             {/* Rooms Builder */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
                   Reserved Rooms ({rooms.length})
                 </h3>
                 <button
                   type="button"
                   onClick={handleAddRoom}
                   disabled={availableRatePlans.length === 0}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#013E51] hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#102c4c] hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <FiPlus className="w-3.5 h-3.5 text-[#E8B34A]" />
+                  <FiPlus className="w-3.5 h-3.5 text-[#087ea5]" />
                   <span>Add Room</span>
                 </button>
               </div>
@@ -274,9 +274,9 @@ export default function HotelBookingCreateDrawer({
               <button
                 type="submit"
                 disabled={createMutation.isPending}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
               >
-                <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+                <FiPlus className="w-4 h-4 text-[#087ea5]" />
                 <span>
                   {createMutation.isPending ? "Creating..." : "Create Reservation"}
                 </span>

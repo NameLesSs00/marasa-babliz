@@ -33,7 +33,7 @@ export default function DivingCoursesTable({
 }: DivingCoursesTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#102c4c]/10 overflow-hidden shadow-xs">
         <div className="p-8 text-center text-xs text-gray-400 font-medium">
           Loading diving courses...
         </div>
@@ -43,8 +43,8 @@ export default function DivingCoursesTable({
 
   if (courses.length === 0) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-12 text-center shadow-xs">
-        <p className="text-sm font-bold text-[#013E51] mb-1">
+      <div className="bg-white rounded-2xl border border-[#102c4c]/10 p-12 text-center shadow-xs">
+        <p className="text-sm font-bold text-[#102c4c] mb-1">
           No Diving Courses Found
         </p>
         <p className="text-xs text-gray-500">
@@ -55,11 +55,11 @@ export default function DivingCoursesTable({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-xs">
+    <div className="bg-white rounded-2xl border border-[#102c4c]/10 overflow-hidden shadow-xs">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="border-b border-gray-100 bg-[#FAF7F2]/60 text-[#013E51] font-bold text-[11px] uppercase tracking-wider">
+            <tr className="border-b border-gray-100 bg-[#f7fcfd]/60 text-[#102c4c] font-bold text-[11px] uppercase tracking-wider">
               <th className="py-3 px-4">Course</th>
               <th className="py-3 px-4">Price</th>
               <th className="py-3 px-4">Rating & Reviews</th>
@@ -78,14 +78,14 @@ export default function DivingCoursesTable({
               return (
                 <tr
                   key={course.id}
-                  className="hover:bg-[#FAF7F2]/30 transition group"
+                  className="hover:bg-[#f7fcfd]/30 transition group"
                 >
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3.5">
                       <div
                         onClick={() => onOpenImages(course)}
                         title="Manage photos"
-                        className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl bg-gray-100 overflow-hidden shrink-0 border border-gray-200 cursor-pointer hover:ring-2 hover:ring-[#013E51]/30 transition group/img shadow-2xs"
+                        className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl bg-gray-100 overflow-hidden shrink-0 border border-gray-200 cursor-pointer hover:ring-2 hover:ring-[#102c4c]/30 transition group/img shadow-2xs"
                       >
                         <SafeImage
                           src={fullCover}
@@ -97,12 +97,12 @@ export default function DivingCoursesTable({
                           placeholderSize="xs"
                         />
                         <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-bold flex items-center gap-1 backdrop-blur-xs">
-                          <FiImage className="w-2.5 h-2.5 text-[#E8B34A]" />
+                          <FiImage className="w-2.5 h-2.5 text-[#087ea5]" />
                           <span>{photosCount}</span>
                         </span>
                       </div>
                       <div className="min-w-0 max-w-xs sm:max-w-sm">
-                        <div className="font-bold text-[#013E51] truncate text-xs sm:text-sm">
+                        <div className="font-bold text-[#102c4c] truncate text-xs sm:text-sm">
                           {course.name}
                         </div>
                         <p className="text-[11px] text-gray-500 line-clamp-2 mt-0.5 leading-relaxed">
@@ -112,7 +112,7 @@ export default function DivingCoursesTable({
                     </div>
                   </td>
 
-                  <td className="py-3.5 px-4 font-bold text-[#013E51] whitespace-nowrap">
+                  <td className="py-3.5 px-4 font-bold text-[#102c4c] whitespace-nowrap">
                     ${Number(course.price || 0).toLocaleString()} {course.currency || "USD"}
                   </td>
 
@@ -121,10 +121,10 @@ export default function DivingCoursesTable({
                       type="button"
                       onClick={() => onOpenReviews(course)}
                       title="View & moderate reviews"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FAF7F2] border border-[#013E51]/10 hover:border-[#013E51]/30 transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#f7fcfd] border border-[#102c4c]/10 hover:border-[#102c4c]/30 transition cursor-pointer"
                     >
-                      <FaStar className="w-3 h-3 text-[#E8B34A]" />
-                      <span className="text-xs font-bold text-[#013E51]">
+                      <FaStar className="w-3 h-3 text-[#087ea5]" />
+                      <span className="text-xs font-bold text-[#102c4c]">
                         {Number(course.rating || 0).toFixed(1)}
                       </span>
                       <span className="text-[11px] text-gray-400 font-medium">
@@ -138,7 +138,7 @@ export default function DivingCoursesTable({
                       type="button"
                       onClick={() => onOpenFacilities(course)}
                       title="Reorder facilities"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#013E51]/5 text-[#013E51] border border-[#013E51]/15 hover:bg-[#013E51]/10 transition cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#102c4c]/5 text-[#102c4c] border border-[#102c4c]/15 hover:bg-[#102c4c]/10 transition cursor-pointer"
                     >
                       <span>{facilitiesCount} Facilities</span>
                     </button>
@@ -150,7 +150,7 @@ export default function DivingCoursesTable({
                         type="button"
                         onClick={() => onOpenImages(course)}
                         title="Manage photos"
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#102c4c] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiImage className="w-3.5 h-3.5" />
                       </button>
@@ -158,7 +158,7 @@ export default function DivingCoursesTable({
                         type="button"
                         onClick={() => onOpenReviews(course)}
                         title="Manage reviews"
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#102c4c] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiMessageSquare className="w-3.5 h-3.5" />
                       </button>
@@ -166,7 +166,7 @@ export default function DivingCoursesTable({
                         type="button"
                         onClick={() => onOpenFacilities(course)}
                         title="Reorder facilities"
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#102c4c] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiLayers className="w-3.5 h-3.5" />
                       </button>
@@ -174,7 +174,7 @@ export default function DivingCoursesTable({
                         type="button"
                         onClick={() => onEdit(course)}
                         title="Edit course"
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#102c4c] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiEdit2 className="w-3.5 h-3.5" />
                       </button>

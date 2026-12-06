@@ -5,6 +5,7 @@ import {
   deleteDestinationImage,
   getDestinationAllLanguages,
   getDestinations,
+  restoreDestination,
   updateDestination,
   updateDestinationImage,
 } from "@/clientApi/destinationsApi";
@@ -63,7 +64,6 @@ export function useCreateDestinationMutation() {
       }
       queryClient.invalidateQueries({
         queryKey: DESTINATIONS_QUERY_KEYS.all,
-        refetchType: "active",
       });
     },
   });
@@ -106,7 +106,6 @@ export function useUpdateDestinationMutation() {
 
       queryClient.invalidateQueries({
         queryKey: DESTINATIONS_QUERY_KEYS.all,
-        refetchType: "active",
       });
     },
   });
@@ -127,7 +126,6 @@ export function useDeleteDestinationMutation() {
       });
       queryClient.invalidateQueries({
         queryKey: DESTINATIONS_QUERY_KEYS.all,
-        refetchType: "active",
       });
     },
   });
@@ -168,7 +166,6 @@ export function useUpdateDestinationImageMutation() {
 
       queryClient.invalidateQueries({
         queryKey: DESTINATIONS_QUERY_KEYS.all,
-        refetchType: "active",
       });
     },
   });
@@ -208,7 +205,19 @@ export function useDeleteDestinationImageMutation() {
 
       queryClient.invalidateQueries({
         queryKey: DESTINATIONS_QUERY_KEYS.all,
-        refetchType: "active",
+      });
+    },
+  });
+}
+
+export function useRestoreDestinationMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: number) => restoreDestination(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: DESTINATIONS_QUERY_KEYS.all,
       });
     },
   });

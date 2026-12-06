@@ -1,21 +1,17 @@
 "use client";
 
-import { FiStar } from "react-icons/fi";
-import { BsSunFill, BsGeoAltFill } from "react-icons/bs";
+import {
+  FiAnchor,
+  FiAward,
+  FiCompass,
+  FiHome,
+  FiMapPin,
+} from "react-icons/fi";
+import { FaCar } from "react-icons/fa6";
 import { motion, useReducedMotion } from "framer-motion";
-import { ElementType } from "react";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
-type IconEntry = ElementType | string;
-
-const PILLAR_ICONS: IconEntry[] = [
-  BsSunFill,
-  BsGeoAltFill,
-  FiStar,
-  "/About/coolicons_hotel-fill-sharp.svg",
-  "/About/Vector.svg",
-  "/About/Vector (1).svg",
-];
+const PILLAR_ICONS = [FiAnchor, FiMapPin, FiAward, FiHome, FaCar, FiCompass];
 
 export default function AboutWhatWeOffer() {
   const { dictionary: dict } = useLocale();
@@ -24,23 +20,23 @@ export default function AboutWhatWeOffer() {
 
   return (
     <section id="what-we-offer" className="w-full scroll-mt-24">
-      {/* Big Outer Card: 24px radius, no shadow, gold border */}
-      <div className="bg-white rounded-[24px] p-7 sm:p-9 lg:p-10 border-[1px] border-[#E8B34A]">
-        {/* Section Header */}
+      <div className="rounded-[28px] border border-[#d6eaf0] bg-white p-6 sm:p-8 lg:p-10">
         <div className="mb-7 sm:mb-8">
-          <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#013E51] tracking-tight mb-2 sm:mb-3">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#087ea5]">
+            {s.eyebrow}
+          </p>
+          <h2 className="mb-2 font-[family-name:var(--font-cormorant)] text-3xl font-bold tracking-tight text-[#102c4c] sm:mb-3 sm:text-4xl lg:text-[42px]">
             {s.heading}
           </h2>
 
-          <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#000000] max-w-3xl font-normal leading-relaxed">
+          <p className="max-w-3xl font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#344b5f] sm:text-base">
             {s.description}
           </p>
         </div>
 
-        {/* 6 Small Cards Grid: 16px radius, no shadow, gold-accented border */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {s.pillars.map((pillar, i) => {
-            const icon = PILLAR_ICONS[i];
+            const Icon = PILLAR_ICONS[i] ?? FiCompass;
             return (
               <motion.div
                 key={pillar.title}
@@ -52,28 +48,18 @@ export default function AboutWhatWeOffer() {
                   delay: reduced ? 0 : i * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="bg-[#F7EDE1] rounded-[16px] p-5 sm:p-6 border border-[#E8B34A] shadow-none flex flex-col justify-between"
+                className="flex flex-col justify-between rounded-2xl border border-[#d6eaf0] bg-[#f7fcfd] p-5 transition-colors hover:border-[#9bcbd8] hover:bg-[#eff9fb] sm:p-6"
               >
                 <div>
-                  {/* Icon Circle (Dark Teal with Gold Icon) */}
-                  <div className="w-10 h-10 rounded-full bg-[#013E51] flex items-center justify-center text-[#E8B34A] shrink-0 mb-4">
-                    {typeof icon === "string" ? (
-                      <img src={icon} alt="" className="w-5 h-5" />
-                    ) : (
-                      (() => {
-                        const IconComponent = icon;
-                        return <IconComponent className="w-5 h-5" />;
-                      })()
-                    )}
+                  <div className="mb-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#102c4c] text-[#a9e3ed]">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
                   </div>
 
-                  {/* Pillar Title */}
-                  <h3 className="font-[family-name:var(--font-cormorant)] text-xl sm:text-[22px] font-bold text-[#013E51] mb-2 leading-snug">
+                  <h3 className="mb-2 font-[family-name:var(--font-cormorant)] text-xl font-bold leading-snug text-[#102c4c] sm:text-[22px]">
                     {pillar.title}
                   </h3>
 
-                  {/* Pillar Description */}
-                  <p className="font-[family-name:var(--font-lato)] text-xs sm:text-[13px] text-[#000000] leading-relaxed font-normal">
+                  <p className="font-[family-name:var(--font-lato)] text-xs leading-relaxed text-[#344b5f] sm:text-[13px]">
                     {pillar.description}
                   </p>
                 </div>

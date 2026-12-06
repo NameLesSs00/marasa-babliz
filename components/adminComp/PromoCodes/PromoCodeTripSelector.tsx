@@ -29,14 +29,14 @@ export default function PromoCodeTripSelector({
   }, [tripsQuery.data, tripSearch]);
 
   return (
-    <div className="space-y-2 mt-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#013E51]/10">
+    <div className="space-y-2 mt-3 p-3 rounded-2xl bg-[#f7fcfd] border border-[#102c4c]/10">
       <div className="relative">
         <input
           type="text"
           value={tripSearch}
           onChange={(e) => setTripSearch(e.target.value)}
           placeholder="Search trip title or ID..."
-          className="w-full px-3 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-hidden focus:border-[#013E51]"
+          className="w-full px-3 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-hidden focus:border-[#102c4c]"
         />
       </div>
 
@@ -59,7 +59,7 @@ export default function PromoCodeTripSelector({
                 onClick={() => onSelectTrip(trip.id)}
                 className={`w-full p-2.5 rounded-xl border text-left text-xs transition flex items-center justify-between cursor-pointer ${
                   isSelected
-                    ? "bg-[#013E51] text-white border-[#013E51]"
+                    ? "bg-[#102c4c] text-white border-[#102c4c]"
                     : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
                 }`}
               >
@@ -69,14 +69,14 @@ export default function PromoCodeTripSelector({
                   </span>
                   <span
                     className={`text-[10px] ${
-                      isSelected ? "text-[#E8B34A]" : "text-gray-400"
+                      isSelected ? "text-[#087ea5]" : "text-gray-400"
                     }`}
                   >
                     ID: #{trip.id} {trip.tripTypeName && `• ${trip.tripTypeName}`}
                   </span>
                 </div>
                 {isSelected && (
-                  <FiCheck className="w-4 h-4 text-[#E8B34A] shrink-0" />
+                  <FiCheck className="w-4 h-4 text-[#087ea5] shrink-0" />
                 )}
               </button>
             );

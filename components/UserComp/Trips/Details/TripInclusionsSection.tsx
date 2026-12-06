@@ -26,10 +26,10 @@ export default function TripInclusionsSection({
     <div className="space-y-6 font-[family-name:var(--font-lato)]">
       {/* What's to Bring Card */}
       {hasWhatToBring && (
-        <div className="bg-white rounded-[24px] p-6 sm:p-7 border border-[#E8B34A]/30 shadow-xs space-y-4">
+        <div className="bg-white rounded-[24px] p-6 sm:p-7 border border-[#e1f6fa]/30 shadow-xs space-y-4">
           <div className="flex items-center gap-2.5">
-            <FiPackage className="w-5 h-5 text-[#013E51]" />
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+            <FiPackage className="w-5 h-5 text-[#102c4c]" />
+            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c]">
               {dict.whatsToBring}
             </h2>
           </div>
@@ -37,7 +37,7 @@ export default function TripInclusionsSection({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
             {whatToBring.map((item, idx) => (
               <div key={idx} className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#E8B34A] shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#e1f6fa] shrink-0" />
                 <span className="text-xs sm:text-sm text-gray-700 font-medium">
                   {item}
                 </span>
@@ -52,10 +52,10 @@ export default function TripInclusionsSection({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* What's Included */}
           {hasIncludes && (
-            <div className="bg-white rounded-[24px] p-6 sm:p-7 border border-[#E8B34A]/30 shadow-xs space-y-4">
+            <div className="bg-white rounded-[24px] p-6 sm:p-7 border border-[#e1f6fa]/30 shadow-xs space-y-4">
               <div className="flex items-center gap-2.5">
                 <FiCheckCircle className="w-5 h-5 text-emerald-600" />
-                <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+                <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c]">
                   {dict.whatsIncluded}
                 </h2>
               </div>
@@ -63,7 +63,7 @@ export default function TripInclusionsSection({
               <div className="space-y-2.5">
                 {includes.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-[#E8B34A] shrink-0 mt-1.5" />
+                    <span className="w-2 h-2 rounded-full bg-[#e1f6fa] shrink-0 mt-1.5" />
                     <span className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed">
                       {item}
                     </span>
@@ -75,10 +75,10 @@ export default function TripInclusionsSection({
 
           {/* What's Not Included */}
           {hasExcludes && (
-            <div className="bg-white rounded-[24px] p-6 sm:p-7 border border-[#E8B34A]/30 shadow-xs space-y-4">
+            <div className="bg-white rounded-[24px] p-6 sm:p-7 border border-[#e1f6fa]/30 shadow-xs space-y-4">
               <div className="flex items-center gap-2.5">
                 <FiXCircle className="w-5 h-5 text-rose-500" />
-                <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+                <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c]">
                   {dict.whatsNotIncluded}
                 </h2>
               </div>

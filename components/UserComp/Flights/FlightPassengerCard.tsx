@@ -60,15 +60,15 @@ export default function FlightPassengerCard({
   };
 
   return (
-    <div className="rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] p-4 sm:p-5 space-y-4">
+    <div className="rounded-2xl bg-[#f7fcfd] border border-[#dbe8ed] p-4 sm:p-5 space-y-4">
       {/* Passenger Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="px-2.5 py-1 rounded-full bg-[#E8B34A] text-[#013E51] text-[10px] font-bold uppercase tracking-wider">
+          <span className="px-2.5 py-1 rounded-full bg-[#e1f6fa] text-[#102c4c] text-[10px] font-bold uppercase tracking-wider">
             {t.passengerBadge} #{index + 1}
           </span>
           {index === 0 && (
-            <span className="text-xs font-medium text-[#013E51]/60">
+            <span className="text-xs font-medium text-[#102c4c]/60">
               {t.leadTraveler}
             </span>
           )}
@@ -88,7 +88,7 @@ export default function FlightPassengerCard({
       {/* Identity Inputs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/70 mb-1">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1">
             {t.fullNameLabel} *
           </label>
           <input
@@ -97,12 +97,12 @@ export default function FlightPassengerCard({
             value={passenger.fullName}
             onChange={(e) => updateField("fullName", e.target.value)}
             placeholder={t.fullNamePlaceholder}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] placeholder:text-[#102c4c]/35 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5]"
           />
         </div>
 
         <div>
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/70 mb-1">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1">
             {t.passportLabel} *
           </label>
           <input
@@ -111,12 +111,12 @@ export default function FlightPassengerCard({
             value={passenger.passportNumber}
             onChange={(e) => updateField("passportNumber", e.target.value)}
             placeholder={t.passportPlaceholder}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] placeholder:text-[#102c4c]/35 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5]"
           />
         </div>
 
         <div>
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/70 mb-1">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1">
             {t.passengerTypeLabel} *
           </label>
           <select
@@ -127,7 +127,7 @@ export default function FlightPassengerCard({
                 Number(e.target.value) as PassengerTypeEnum
               )
             }
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A] cursor-pointer"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] focus:outline-hidden focus:ring-2 focus:ring-[#087ea5] cursor-pointer"
           >
             <option value={PassengerTypeEnum.Adult}>{t.adult}</option>
             <option value={PassengerTypeEnum.Child}>{t.child}</option>
@@ -137,16 +137,16 @@ export default function FlightPassengerCard({
       </div>
 
       {/* Baggage Items */}
-      <div className="pt-2 border-t border-[#E5DDD0]/80 space-y-2.5">
+      <div className="pt-2 border-t border-[#dbe8ed]/80 space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#013E51]/70">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#102c4c]/70">
             <FiBriefcase className="w-3.5 h-3.5" />
             {t.baggageItems}
           </span>
           <button
             type="button"
             onClick={handleAddBaggage}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-[#E5DDD0] text-[11px] font-bold text-[#013E51] hover:border-[#013E51] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-[#dbe8ed] text-[11px] font-bold text-[#102c4c] hover:border-[#102c4c] transition-colors cursor-pointer"
           >
             <FiPlus className="w-3 h-3" />
             <span>{t.addBaggage}</span>
@@ -156,10 +156,10 @@ export default function FlightPassengerCard({
         {passenger.baggages.map((bag, bagIdx) => (
           <div
             key={`bag-${bagIdx}`}
-            className="grid grid-cols-12 gap-2.5 items-end bg-white p-3 rounded-xl border border-[#E5DDD0]"
+            className="grid grid-cols-12 gap-2.5 items-end bg-white p-3 rounded-xl border border-[#dbe8ed]"
           >
             <div className="col-span-12 sm:col-span-5">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/60 mb-1">
                 {t.luggageType}
               </label>
               <select
@@ -169,7 +169,7 @@ export default function FlightPassengerCard({
                     baggageType: Number(e.target.value) as BaggageTypeEnum,
                   })
                 }
-                className="w-full px-3 py-2 rounded-lg bg-[#FAF7F2]/60 border border-[#E5DDD0] text-xs font-semibold text-[#013E51] focus:outline-hidden cursor-pointer"
+                className="w-full px-3 py-2 rounded-lg bg-[#f7fcfd]/60 border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] focus:outline-hidden cursor-pointer"
               >
                 <option value={BaggageTypeEnum.CarryOn}>{t.carryOn}</option>
                 <option value={BaggageTypeEnum.PersonalItem}>
@@ -185,10 +185,10 @@ export default function FlightPassengerCard({
             </div>
 
             <div className="col-span-5 sm:col-span-3">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/60 mb-1">
                 {t.qty}
               </label>
-              <div className="flex items-center justify-between px-2 py-1.5 rounded-lg border border-[#E5DDD0] bg-[#FAF7F2]/60">
+              <div className="flex items-center justify-between px-2 py-1.5 rounded-lg border border-[#dbe8ed] bg-[#f7fcfd]/60">
                 <button
                   type="button"
                   onClick={() =>
@@ -196,11 +196,11 @@ export default function FlightPassengerCard({
                       quantity: Math.max(1, bag.quantity - 1),
                     })
                   }
-                  className="p-0.5 text-[#013E51] hover:text-[#E8B34A] cursor-pointer"
+                  className="p-0.5 text-[#102c4c] hover:text-[#087ea5] cursor-pointer"
                 >
                   <FiMinus className="w-3 h-3" />
                 </button>
-                <span className="text-xs font-bold text-[#013E51]">
+                <span className="text-xs font-bold text-[#102c4c]">
                   {bag.quantity}
                 </span>
                 <button
@@ -210,7 +210,7 @@ export default function FlightPassengerCard({
                       quantity: Math.min(10, bag.quantity + 1),
                     })
                   }
-                  className="p-0.5 text-[#013E51] hover:text-[#E8B34A] cursor-pointer"
+                  className="p-0.5 text-[#102c4c] hover:text-[#087ea5] cursor-pointer"
                 >
                   <FiPlus className="w-3 h-3" />
                 </button>
@@ -218,7 +218,7 @@ export default function FlightPassengerCard({
             </div>
 
             <div className="col-span-5 sm:col-span-3">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/60 mb-1">
                 {t.weightKg}
               </label>
               <input
@@ -231,7 +231,7 @@ export default function FlightPassengerCard({
                     weightPerItem: Math.max(0, Number(e.target.value) || 0),
                   })
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg border border-[#E5DDD0] bg-[#FAF7F2]/60 text-xs font-bold text-[#013E51] focus:outline-hidden"
+                className="w-full px-2.5 py-1.5 rounded-lg border border-[#dbe8ed] bg-[#f7fcfd]/60 text-xs font-bold text-[#102c4c] focus:outline-hidden"
               />
             </div>
 
@@ -241,7 +241,7 @@ export default function FlightPassengerCard({
                 onClick={() => handleRemoveBaggage(bagIdx)}
                 disabled={passenger.baggages.length <= 1}
                 aria-label="Remove baggage"
-                className="w-8 h-8 rounded-full bg-[#FAF7F2] border border-[#E5DDD0] flex items-center justify-center text-[#013E51]/60 hover:text-red-500 hover:border-red-200 disabled:opacity-40 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#f7fcfd] border border-[#dbe8ed] flex items-center justify-center text-[#102c4c]/60 hover:text-red-500 hover:border-red-200 disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <FiX className="w-3.5 h-3.5" />
               </button>

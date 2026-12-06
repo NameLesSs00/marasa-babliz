@@ -74,7 +74,7 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
         ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={shouldReduce ? undefined : { y: -4 }}
-      className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden border border-[#888888]/20 shadow-[0px_2px_12px_0px_rgba(0,0,0,0.06)] hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer"
+      className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden border border-[#4c6577]/20 shadow-[0px_2px_12px_0px_rgba(0,0,0,0.06)] hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer"
     >
       {/* Course Image & Top Badges */}
       <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-100">
@@ -89,11 +89,11 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
         
 
         {/* Top-right rating pill */}
-        <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-white/95 backdrop-blur-xs text-[#013E51] px-2.5 py-1 rounded-full shadow-xs text-xs font-bold">
-          <FiStar className="w-3.5 h-3.5 text-[#E8B34A] fill-[#E8B34A]" />
+        <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-white/95 backdrop-blur-xs text-[#102c4c] px-2.5 py-1 rounded-full shadow-xs text-xs font-bold">
+          <FiStar className="w-3.5 h-3.5 text-[#087ea5] fill-[#087ea5]" />
           <span>{ratingValue.toFixed(1)}</span>
           {reviewsCount > 0 && (
-            <span className="text-[10px] text-[#888888] font-normal">
+            <span className="text-[10px] text-[#4c6577] font-normal">
               ({reviewsCount})
             </span>
           )}
@@ -104,12 +104,12 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
       <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between">
         <div>
           {/* Course Name */}
-          <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] group-hover:text-[#E8B34A] transition-colors leading-tight mb-2">
+          <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#102c4c] group-hover:text-[#087ea5] transition-colors leading-tight mb-2">
             {course.name}
           </h3>
 
           {/* Description */}
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] leading-relaxed line-clamp-2 mb-4">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577] leading-relaxed line-clamp-2 mb-4">
             {course.description}
           </p>
 
@@ -119,9 +119,9 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
               {displayFacilities.map((fac) => (
                 <span
                   key={fac.id || fac.name}
-                  className="inline-flex items-center gap-1 bg-[#F7EDE1]/60 text-[#013E51] text-[11px] px-2.5 py-1 rounded-full font-medium"
+                  className="inline-flex items-center gap-1 bg-[#f1fafb]/60 text-[#102c4c] text-[11px] px-2.5 py-1 rounded-full font-medium"
                 >
-                  <FiCheckCircle className="w-3 h-3 text-[#E8B34A] shrink-0" />
+                  <FiCheckCircle className="w-3 h-3 text-[#087ea5] shrink-0" />
                   <span className="truncate max-w-[140px]">
                     {fac.name || fac.values}
                   </span>
@@ -133,15 +133,15 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
 
         <div>
           {/* Pricing Row */}
-          <div className="flex items-baseline justify-between pt-4 border-t border-[#888888]/15">
-            <span className="font-[family-name:var(--font-lato)] text-[10px] tracking-wider uppercase text-[#888888] font-bold">
+          <div className="flex items-baseline justify-between pt-4 border-t border-[#4c6577]/15">
+            <span className="font-[family-name:var(--font-lato)] text-[10px] tracking-wider uppercase text-[#4c6577] font-bold">
               {cardT.startingFrom}
             </span>
             <div className="flex items-baseline gap-1">
-              <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+              <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
                 {formatCurrencyPrice(course.price, course.currency)}
               </span>
-              <span className="font-[family-name:var(--font-lato)] text-xs text-[#888888]">
+              <span className="font-[family-name:var(--font-lato)] text-xs text-[#4c6577]">
                 {cardT.perPerson}
               </span>
             </div>
@@ -152,7 +152,7 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
             <Link
               href={detailsPath}
               onClick={(e) => e.stopPropagation()}
-              className="w-full inline-flex items-center justify-center py-3 px-4 rounded-full bg-[#013E51] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#024f67] transition-colors duration-200 shadow-xs"
+              className="w-full inline-flex items-center justify-center py-3 px-4 rounded-full bg-[#102c4c] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#0c5675] transition-colors duration-200 shadow-xs"
             >
               {cardT.details}
             </Link>

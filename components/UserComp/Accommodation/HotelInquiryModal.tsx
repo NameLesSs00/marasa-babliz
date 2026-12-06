@@ -121,7 +121,7 @@ export default function HotelInquiryModal({
             sizes="512px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#013E51] via-[#013E51]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#102c4c] via-[#102c4c]/60 to-transparent" />
           <button
             type="button"
             onClick={onClose}
@@ -144,7 +144,7 @@ export default function HotelInquiryModal({
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+              <label className="block text-xs font-semibold text-[#102c4c] uppercase mb-1">
                 Full Name *
               </label>
               <input
@@ -153,11 +153,11 @@ export default function HotelInquiryModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Jane Doe"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+              <label className="block text-xs font-semibold text-[#102c4c] uppercase mb-1">
                 Email Address *
               </label>
               <input
@@ -166,14 +166,14 @@ export default function HotelInquiryModal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="jane@example.com"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+              <label className="block text-xs font-semibold text-[#102c4c] uppercase mb-1">
                 WhatsApp / Phone *
               </label>
               <input
@@ -182,11 +182,11 @@ export default function HotelInquiryModal({
                 value={whatsApp}
                 onChange={(e) => setWhatsApp(e.target.value)}
                 placeholder="+41 79 123 4567"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+              <label className="block text-xs font-semibold text-[#102c4c] uppercase mb-1">
                 Nationality
               </label>
               <input
@@ -194,26 +194,26 @@ export default function HotelInquiryModal({
                 value={nationality}
                 onChange={(e) => setNationality(e.target.value)}
                 placeholder="Swiss / German / etc."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1 flex items-center gap-1">
-                <FiCalendar className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <label className="block text-xs font-semibold text-[#102c4c] uppercase mb-1 flex items-center gap-1">
+                <FiCalendar className="w-3.5 h-3.5 text-[#087ea5]" />
                 Check-in Date
               </label>
               <input
                 type="date"
                 value={bookingDate}
                 onChange={(e) => setBookingDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+              <label className="block text-xs font-semibold text-[#102c4c] uppercase mb-1">
                 Nights
               </label>
               <input
@@ -222,15 +222,15 @@ export default function HotelInquiryModal({
                 max={30}
                 value={nightsCount}
                 onChange={(e) => setNightsCount(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1 flex items-center gap-1">
-                <FiUsers className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <label className="block text-xs font-semibold text-[#102c4c] uppercase mb-1 flex items-center gap-1">
+                <FiUsers className="w-3.5 h-3.5 text-[#087ea5]" />
                 Adults
               </label>
               <input
@@ -239,11 +239,11 @@ export default function HotelInquiryModal({
                 max={10}
                 value={adults}
                 onChange={(e) => setAdults(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+              <label className="block text-xs font-semibold text-[#102c4c] uppercase mb-1">
                 Children
               </label>
               <input
@@ -252,7 +252,7 @@ export default function HotelInquiryModal({
                 max={10}
                 value={children}
                 onChange={(e) => setChildren(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
           </div>
@@ -261,7 +261,7 @@ export default function HotelInquiryModal({
             <button
               type="submit"
               disabled={createBookingMutation.isPending}
-              className="w-full bg-[#013E51] hover:bg-[#E8B34A] hover:text-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 text-center cursor-pointer shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full bg-[#102c4c] hover:bg-[#e1f6fa] hover:text-[#102c4c] text-white font-[family-name:var(--font-lato)] font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 text-center cursor-pointer shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {createBookingMutation.isPending ? (
                 <span>Submitting Inquiry...</span>

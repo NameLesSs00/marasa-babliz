@@ -108,26 +108,26 @@ export default function FlightLocationEndpointCard({
   const showManualCityInput = isManualCity || (Boolean(countryId || customCountry) && cities.length === 0);
 
   return (
-    <div className="rounded-2xl bg-[#FBF7F0] border border-[#EFE6D8] p-4 space-y-3">
+    <div className="rounded-2xl bg-[#f1fafb] border border-[#dbe8ed] p-4 space-y-3">
       <div className="flex items-center gap-2">
-        <span className="w-6 h-6 rounded-full bg-[#E8B34A] text-[#013E51] flex items-center justify-center shrink-0">
+        <span className="w-6 h-6 rounded-full bg-[#e1f6fa] text-[#102c4c] flex items-center justify-center shrink-0">
           <Icon className="w-3.5 h-3.5" />
         </span>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#013E51]">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#102c4c]">
           {title}
         </span>
       </div>
 
       {/* Country Selection */}
       <div>
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/60 mb-1">
           {t.countryLabel} {requiredCountryCity && !isEgyptLocked && "*"}
         </label>
 
         {isEgyptLocked ? (
-          <div className="w-full px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs font-bold text-[#013E51] flex items-center justify-between">
+          <div className="w-full px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs font-bold text-[#102c4c] flex items-center justify-between">
             <span>{t.egyptLabel || "Egypt"}</span>
-            <span className="text-[10px] font-semibold text-[#013E51]/60 uppercase tracking-wider">
+            <span className="text-[10px] font-semibold text-[#102c4c]/60 uppercase tracking-wider">
               Domestic / Egypt
             </span>
           </div>
@@ -140,7 +140,7 @@ export default function FlightLocationEndpointCard({
               value={customCountry}
               onChange={(e) => handleManualCountryType(e.target.value)}
               placeholder={t.customCountryPlaceholder}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:opacity-0"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] placeholder:text-[#102c4c]/35 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:opacity-0"
             />
             <datalist id={`${datalistId}-country-list`}>
               {countries.map((c) => (
@@ -153,7 +153,7 @@ export default function FlightLocationEndpointCard({
             required={requiredCountryCity}
             value={countryId ?? ""}
             onChange={(e) => handleCountrySelect(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A] cursor-pointer"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] focus:outline-hidden focus:ring-2 focus:ring-[#087ea5] cursor-pointer"
           >
             <option value="">{t.selectCountry}</option>
             {countries.map((c) => (
@@ -169,13 +169,13 @@ export default function FlightLocationEndpointCard({
       {!isEgyptLocked && (
         <div>
           <div className="flex items-center justify-between mb-1">
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/60">
               {t.cityLabel} {requiredCountryCity && "*"}
             </label>
             <button
               type="button"
               onClick={() => setIsManualCity(!isManualCity)}
-              className="text-[10px] font-bold text-[#013E51]/75 hover:text-[#013E51] hover:underline cursor-pointer"
+              className="text-[10px] font-bold text-[#102c4c]/75 hover:text-[#102c4c] hover:underline cursor-pointer"
             >
               {showManualCityInput ? t.selectFromList : t.typeManually}
             </button>
@@ -190,7 +190,7 @@ export default function FlightLocationEndpointCard({
                 value={customCity}
                 onChange={(e) => handleManualCityType(e.target.value)}
                 placeholder={t.customCityPlaceholder}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:opacity-0"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] placeholder:text-[#102c4c]/35 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:opacity-0"
               />
               <datalist id={`${datalistId}-city-list`}>
                 {cities.map((ct) => (
@@ -204,7 +204,7 @@ export default function FlightLocationEndpointCard({
               disabled={!countryId && !customCountry}
               value={cityId ?? ""}
               onChange={(e) => handleCitySelect(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] disabled:bg-gray-100/80 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A] cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] disabled:bg-gray-100/80 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5] cursor-pointer"
             >
               <option value="">
                 {countryId || customCountry ? t.selectCity : t.selectCountryFirst}
@@ -221,7 +221,7 @@ export default function FlightLocationEndpointCard({
 
       {/* Airport Input */}
       <div>
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/60 mb-1">
           {t.airportLabel} *
         </label>
         <input
@@ -231,7 +231,7 @@ export default function FlightLocationEndpointCard({
           value={airport}
           onChange={(e) => onAirportChange(e.target.value)}
           placeholder={t.airportPlaceholder}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:opacity-0"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] placeholder:text-[#102c4c]/35 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:opacity-0"
         />
       </div>
     </div>

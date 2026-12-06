@@ -61,24 +61,24 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
     <section className="mt-14 pt-10 border-t border-slate-200 font-[family-name:var(--font-lato)]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Rating Overview Card */}
-        <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#E8B34A]/30 shadow-xs space-y-6">
+        <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#e1f6fa]/30 shadow-xs space-y-6">
           <div>
-            <h3 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51]">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#102c4c]">
               {dict.reviews}
             </h3>
             <div className="flex items-baseline gap-2 mt-3">
-              <span className="text-4xl font-[family-name:var(--font-cormorant)] font-bold text-[#013E51]">
+              <span className="text-4xl font-[family-name:var(--font-cormorant)] font-bold text-[#102c4c]">
                 {displayRating}
               </span>
               <span className="text-base text-slate-400 font-medium">/ 5</span>
             </div>
-            <div className="flex items-center gap-1 mt-1 text-[#E8B34A]">
+            <div className="flex items-center gap-1 mt-1 text-[#087ea5]">
               {[1, 2, 3, 4, 5].map((s) => (
                 <FiStar
                   key={s}
                   className={`text-base ${
                     displayTotal > 0 && s <= Math.round(Number(displayRating))
-                      ? "fill-[#E8B34A]"
+                      ? "fill-[#087ea5]"
                       : "text-slate-200"
                   }`}
                 />
@@ -98,7 +98,7 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
                 </span>
                 <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full bg-[#E8B34A] rounded-full transition-all duration-500"
+                    className="h-full bg-[#e1f6fa] rounded-full transition-all duration-500"
                     style={{ width: `${item.pct}%` }}
                   />
                 </div>
@@ -113,9 +113,9 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="w-full py-3 px-5 rounded-2xl border-2 border-[#E8B34A] text-[#013E51] font-bold text-xs uppercase tracking-wider hover:bg-[#E8B34A]/10 transition-colors flex items-center justify-center gap-2"
+            className="w-full py-3 px-5 rounded-2xl border-2 border-[#e1f6fa] text-[#102c4c] font-bold text-xs uppercase tracking-wider hover:bg-[#e1f6fa]/10 transition-colors flex items-center justify-center gap-2"
           >
-            <FiEdit3 className="text-sm text-[#013E51]" />
+            <FiEdit3 className="text-sm text-[#102c4c]" />
             <span>{dict.writeReview}</span>
           </button>
         </div>
@@ -123,15 +123,15 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
         {/* Right Testimonial Reviews Grid */}
         <div className="lg:col-span-7 space-y-5">
           {featuredReview ? (
-            <div className="bg-[#FAF7F2] rounded-3xl p-6 sm:p-7 border border-[#E8B34A]/25 relative">
-              <FaQuoteLeft className="text-[#E8B34A]/30 text-4xl absolute top-5 right-6 pointer-events-none" />
-              <div className="flex items-center gap-1 text-[#E8B34A] mb-3">
+            <div className="bg-[#f7fcfd] rounded-3xl p-6 sm:p-7 border border-[#e1f6fa]/25 relative">
+              <FaQuoteLeft className="text-[#087ea5]/30 text-4xl absolute top-5 right-6 pointer-events-none" />
+              <div className="flex items-center gap-1 text-[#087ea5] mb-3">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <FiStar
                     key={s}
                     className={`text-sm ${
                       s <= (featuredReview.rate || 5)
-                        ? "fill-[#E8B34A]"
+                        ? "fill-[#087ea5]"
                         : "text-slate-300"
                     }`}
                   />
@@ -141,7 +141,7 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
                 &ldquo;{featuredReview.comment}&rdquo;
               </p>
               <div className="flex items-center gap-3 pt-3 border-t border-slate-200/60">
-                <div className="w-9 h-9 rounded-full bg-[#013E51] text-[#E8B34A] flex items-center justify-center font-bold text-xs">
+                <div className="w-9 h-9 rounded-full bg-[#102c4c] text-[#e1f6fa] flex items-center justify-center font-bold text-xs">
                   {featuredReview.firstName ? featuredReview.firstName[0] : "T"}
                 </div>
                 <div>
@@ -157,9 +157,9 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-3xl p-8 border border-[#E8B34A]/25 text-center space-y-3">
-              <FiMessageSquare className="text-4xl text-[#E8B34A] mx-auto" />
-              <h4 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#013E51]">
+            <div className="bg-white rounded-3xl p-8 border border-[#e1f6fa]/25 text-center space-y-3">
+              <FiMessageSquare className="text-4xl text-[#087ea5] mx-auto" />
+              <h4 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#102c4c]">
                 {dict.noReviewsYet}
               </h4>
               <p className="text-xs text-slate-500 max-w-sm mx-auto">
@@ -178,7 +178,7 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#E8B34A]/20 text-[#013E51] flex items-center justify-center font-bold text-xs">
+                      <div className="w-8 h-8 rounded-full bg-[#e1f6fa]/20 text-[#102c4c] flex items-center justify-center font-bold text-xs">
                         {rev.firstName ? rev.firstName[0] : "T"}
                       </div>
                       <div>
@@ -192,13 +192,13 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-0.5 text-[#E8B34A]">
+                    <div className="flex items-center gap-0.5 text-[#087ea5]">
                       {[1, 2, 3, 4, 5].map((s) => (
                         <FiStar
                           key={s}
                           className={`text-xs ${
                             s <= (rev.rate || 5)
-                              ? "fill-[#E8B34A]"
+                              ? "fill-[#087ea5]"
                               : "text-slate-200"
                           }`}
                         />

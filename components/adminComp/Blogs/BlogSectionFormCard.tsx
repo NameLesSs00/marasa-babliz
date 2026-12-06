@@ -72,7 +72,7 @@ export default function BlogSectionFormCard({
   return (
     <div className="bg-[#F8F9FA] p-4 rounded-2xl border border-gray-200 space-y-4 font-[family-name:var(--font-lato)]">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-[#013E51]">
+        <span className="text-xs font-extrabold uppercase tracking-wider text-[#102c4c]">
           Section #{section.sectionNumber}
         </span>
         {canRemove && (
@@ -106,8 +106,8 @@ export default function BlogSectionFormCard({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-[#013E51] hover:bg-gray-50 cursor-pointer transition-colors shadow-2xs">
-              <FiUpload className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-[#102c4c] hover:bg-gray-50 cursor-pointer transition-colors shadow-2xs">
+              <FiUpload className="w-3.5 h-3.5 text-[#087ea5]" />
               <span>{previewUrl ? "Change Image" : "Upload Image"}</span>
               <input
                 type="file"
@@ -147,19 +147,19 @@ export default function BlogSectionFormCard({
       <div className="pt-3 border-t border-gray-200/80 space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block">
+            <label className="text-xs font-bold text-[#102c4c] uppercase tracking-wider block">
               Section #{section.sectionNumber} Translations
             </label>
-            <span className="text-[11px] text-[#888888]">
+            <span className="text-[11px] text-[#4c6577]">
               English is required; other languages auto-fallback to English if left blank.
             </span>
           </div>
           <button
             type="button"
             onClick={handleCopyEnToAll}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#013E51]/20 bg-white text-xs font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-white text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
           >
-            <FiCopy className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <FiCopy className="w-3.5 h-3.5 text-[#087ea5]" />
             <span>Fill Empty from EN</span>
           </button>
         </div>
@@ -172,14 +172,14 @@ export default function BlogSectionFormCard({
                 key={lang.key}
                 className={`p-3 rounded-xl border space-y-2 transition ${
                   isEn
-                    ? "border-[#013E51]/30 bg-[#FAF7F2]/60 ring-1 ring-[#013E51]/10"
+                    ? "border-[#102c4c]/30 bg-[#f7fcfd]/60 ring-1 ring-[#102c4c]/10"
                     : "border-gray-200 bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <LanguageFlag code={lang.code} size="xs" />
-                    <span className="text-xs font-bold text-[#013E51]">
+                    <span className="text-xs font-bold text-[#102c4c]">
                       {lang.label} ({lang.code})
                     </span>
                     {isEn && <span className="text-red-500 font-bold">*</span>}
@@ -210,7 +210,7 @@ export default function BlogSectionFormCard({
                         ? "e.g. Diving Gear & Coral Reefs"
                         : `Section title in ${lang.label}...`
                     }
-                    className="w-full px-3 py-1.5 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] font-semibold focus:outline-hidden focus:border-[#013E51]"
+                    className="w-full px-3 py-1.5 text-xs rounded-xl border border-gray-200 bg-white text-[#102c4c] font-semibold focus:outline-hidden focus:border-[#102c4c]"
                   />
                 </div>
 
@@ -233,7 +233,7 @@ export default function BlogSectionFormCard({
                         ? "Detailed insights, paragraphs, and descriptions..."
                         : `Section content in ${lang.label}...`
                     }
-                    className="w-full px-3 py-1.5 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] leading-relaxed focus:outline-hidden focus:border-[#013E51]"
+                    className="w-full px-3 py-1.5 text-xs rounded-xl border border-gray-200 bg-white text-[#102c4c] leading-relaxed focus:outline-hidden focus:border-[#102c4c]"
                   />
                 </div>
               </div>

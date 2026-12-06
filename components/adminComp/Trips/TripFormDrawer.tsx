@@ -144,8 +144,8 @@ export default function TripFormDrawer({
       title={isEdit ? "Edit Excursion" : "Create Excursion"}
       subtitle={
         isEdit
-          ? "Update itinerary, pricing, and 5-language translations."
-          : "Publish a new excursion with pricing and translations."
+          ? "Update itinerary and pricing. Trip content is maintained in English."
+          : "Create a group excursion with English content."
       }
       widthClassName="max-w-2xl sm:max-w-3xl"
       footer={
@@ -155,7 +155,7 @@ export default function TripFormDrawer({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#102c4c] hover:bg-[#f7fcfd] transition cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -163,16 +163,16 @@ export default function TripFormDrawer({
               type="submit"
               form="trip-form-drawer"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#087ea5] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
-                  <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                  <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
                   <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+                  <FiCheck className="w-4 h-4 text-[#087ea5]" />
                   <span>{isEdit ? "Update Changes" : "Save Excursion"}</span>
                 </>
               )}
@@ -182,9 +182,9 @@ export default function TripFormDrawer({
       }
     >
       {isLoadingDetails ? (
-        <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
-          <FiLoader className="w-7 h-7 animate-spin text-[#E8B34A]" />
-          <span>Loading excursion details across 5 languages...</span>
+        <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#102c4c]">
+          <FiLoader className="w-7 h-7 animate-spin text-[#087ea5]" />
+          <span>Loading trip details...</span>
         </div>
       ) : (
         <form id="trip-form-drawer" onSubmit={handleSubmit} className="space-y-6">
@@ -194,7 +194,6 @@ export default function TripFormDrawer({
             tripTypeId={form.tripTypeId}
             onTripTypeChange={form.setTripTypeId}
             category={form.category}
-            onCategoryChange={form.setCategory}
             timeFrom={form.timeFrom}
             onTimeFromChange={(val) => {
               form.setTimeFrom(val);

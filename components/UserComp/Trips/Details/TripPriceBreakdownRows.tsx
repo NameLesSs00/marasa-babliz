@@ -38,7 +38,7 @@ export default function TripPriceBreakdownRows({
   return (
     <div className="pt-3 border-t border-gray-100 space-y-1.5 text-xs text-slate-600">
       {isOnContact ? (
-        <div className="flex justify-between font-semibold text-[#013E51]">
+        <div className="flex justify-between font-semibold text-[#102c4c]">
           <span>{dict.adultsLabel} ({noAdult}x)</span>
           <span>{dict.onContact || "On contact"}</span>
         </div>
@@ -66,9 +66,9 @@ export default function TripPriceBreakdownRows({
       )}
 
       {isPrivate && transferPrice > 0 && (
-        <div className="flex justify-between text-[#013E51] font-semibold">
+        <div className="flex justify-between text-[#102c4c] font-semibold">
           <span className="flex items-center gap-1">
-            <FiTruck className="text-[#E8B34A]" />
+            <FiTruck className="text-[#087ea5]" />
             {dict.privateTransfer || "Private Transfer"}
             {vehicleName ? ` (${vehicleName})` : ""}
           </span>
@@ -77,7 +77,7 @@ export default function TripPriceBreakdownRows({
       )}
 
       {servicesTotal > 0 && (
-        <div className="flex justify-between text-[#013E51] font-semibold">
+        <div className="flex justify-between text-[#102c4c] font-semibold">
           <span>{dict.selectedServices}</span>
           <span>+{servicesTotal} &euro;</span>
         </div>

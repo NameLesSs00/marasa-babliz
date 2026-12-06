@@ -68,7 +68,7 @@ export default function LanguageFlag({
   return (
     <span className="inline-flex items-center gap-1.5 align-middle">
       {flagIcon}
-      <span className="font-semibold text-xs text-[#013E51]">
+      <span className="font-semibold text-xs text-[#102c4c]">
         {label || config.displayCode}
       </span>
     </span>

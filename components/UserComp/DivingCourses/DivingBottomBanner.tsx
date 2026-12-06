@@ -21,7 +21,7 @@ export default function DivingBottomBanner() {
           whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, ease: BRAND_EASE }}
-          className="relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#013E51] shadow-xl w-full h-[210px] sm:h-[240px] lg:h-[260px] flex items-center"
+          className="relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#102c4c] shadow-xl w-full h-[210px] sm:h-[240px] lg:h-[260px] flex items-center"
         >
           {/* Scuba Diver Background Image */}
           <Image
@@ -36,19 +36,19 @@ export default function DivingBottomBanner() {
           {/* Left Dark Ocean Gradient Overlay for Text Readability */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#012633] via-[#012b38]/85 sm:via-[#012b38]/70 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#012633] via-[#09395a]/85 sm:via-[#09395a]/70 to-transparent"
           />
 
           {/* Banner Content */}
           <div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-10 lg:px-14 max-w-xl">
             {/* Eyebrow with gold dash */}
             <div className="flex items-center gap-2.5 mb-1.5 sm:mb-2">
-              <span className="font-[family-name:var(--font-lato)] text-[10px] sm:text-xs font-bold tracking-[0.2em] text-[#E8B34A] uppercase">
+              <span className="font-[family-name:var(--font-lato)] text-[10px] sm:text-xs font-bold tracking-[0.2em] text-[#087ea5] uppercase">
                 {b.eyebrow}
               </span>
               <span
                 aria-hidden="true"
-                className="h-[1.5px] w-6 sm:w-10 bg-[#E8B34A]"
+                className="h-[1.5px] w-6 sm:w-10 bg-[#e1f6fa]"
               />
             </div>
 
@@ -61,7 +61,7 @@ export default function DivingBottomBanner() {
             <div>
               <Link
                 href={`/${locale}/trips`}
-                className="inline-flex items-center gap-2 bg-[#E8B34A] hover:bg-[#d9a33b] text-[#013E51] font-bold text-xs sm:text-sm px-6 py-2.5 sm:px-7 sm:py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:gap-3 group"
+                className="inline-flex items-center gap-2 bg-[#e1f6fa] hover:bg-[#c2e8ee] text-[#102c4c] font-bold text-xs sm:text-sm px-6 py-2.5 sm:px-7 sm:py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:gap-3 group"
               >
                 <span>{b.cta}</span>
                 <FiArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />

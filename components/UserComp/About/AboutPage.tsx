@@ -2,37 +2,42 @@
 
 import AboutHero from "./AboutHero";
 import AboutWhoWeAre from "./AboutWhoWeAre";
+import AboutFleetSection from "./AboutFleetSection";
 import AboutMission from "./AboutMission";
 import AboutWhatWeOffer from "./AboutWhatWeOffer";
 import AboutVision from "./AboutVision";
+import AboutSiteInformation from "./AboutSiteInformation";
 import FadeUp from "@/components/UserComp/Common/FadeUp";
 
 export default function AboutPage() {
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen">
-      {/* 1. Hero Section (Dark Teal) — no animation, visible on load */}
+    <div className="min-h-screen w-full bg-[#f1fafb]">
       <AboutHero />
 
-      {/* 2. Main Body Container (Cream #F7EDE1) */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 space-y-6 sm:space-y-8">
-        {/* Who We Are Card */}
+      <div className="mx-auto max-w-[1240px] space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12 lg:space-y-12 lg:px-8 lg:py-14">
         <FadeUp delay={0}>
           <AboutWhoWeAre />
         </FadeUp>
 
-        {/* Our Mission + Beach Scene */}
-        <FadeUp delay={0.08}>
-          <AboutMission />
+        <FadeUp delay={0.06}>
+          <AboutFleetSection />
         </FadeUp>
 
-        {/* What We Offer (6 Core Pillars) */}
-        <FadeUp delay={0.06}>
+        <FadeUp delay={0.04}>
           <AboutWhatWeOffer />
         </FadeUp>
 
-        {/* Our Vision + Airplane Window View */}
-        <FadeUp delay={0.08}>
-          <AboutVision />
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
+          <FadeUp delay={0.04} className="h-full">
+            <AboutMission />
+          </FadeUp>
+          <FadeUp delay={0.08} className="h-full">
+            <AboutVision />
+          </FadeUp>
+        </div>
+
+        <FadeUp delay={0.1}>
+          <AboutSiteInformation />
         </FadeUp>
       </div>
     </div>

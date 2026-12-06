@@ -87,7 +87,7 @@ export default function DivingCoursesSection() {
   }, [data, d?.from, locale]);
 
   return (
-    <section className="w-full py-10 sm:py-14 lg:py-16 bg-[#F7EDE1] overflow-hidden font-[family-name:var(--font-lato)]">
+    <section className="w-full py-10 sm:py-14 lg:py-16 bg-[#f1fafb] overflow-hidden font-[family-name:var(--font-lato)]">
       <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Large Rounded Hero Banner */}
         <motion.div
@@ -136,7 +136,7 @@ export default function DivingCoursesSection() {
                   height={48}
                   className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
                 />
-                <span className="font-[family-name:var(--font-lato)] text-sm sm:text-base lg:text-lg leading-tight font-bold tracking-[3px] text-[#E8B34A] uppercase">
+                <span className="font-[family-name:var(--font-lato)] text-sm sm:text-base lg:text-lg leading-tight font-bold tracking-[3px] text-[#087ea5] uppercase">
                   {d?.eyebrow || "DIVING COURSES"}
                 </span>
               </div>
@@ -155,7 +155,7 @@ export default function DivingCoursesSection() {
               {/* CTA Explore Button */}
               <Link
                 href={`/${locale}/diving-courses`}
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#E8B34A] hover:bg-[#d99f33] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-base sm:text-[18px] leading-none shadow-lg transition-all duration-300 hover:scale-[1.03] text-center"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#e1f6fa] hover:bg-[#c2e8ee] text-[#102c4c] font-[family-name:var(--font-lato)] font-bold text-base sm:text-[18px] leading-none shadow-lg transition-all duration-300 hover:scale-[1.03] text-center"
               >
                 <span>{d?.cta || "Explore Diving Courses"}</span>
                 <FiArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -168,7 +168,7 @@ export default function DivingCoursesSection() {
                 Array.from({ length: 3 }).map((_, idx) => (
                   <div
                     key={`skeleton-${idx}`}
-                    className="h-20 sm:h-24 rounded-[20px] sm:rounded-[22px] bg-[#013E51]/60 border border-white/10 animate-pulse"
+                    className="h-20 sm:h-24 rounded-[20px] sm:rounded-[22px] bg-[#102c4c]/60 border border-white/10 animate-pulse"
                   />
                 ))
               ) : (
@@ -186,12 +186,12 @@ export default function DivingCoursesSection() {
                   >
                     <Link
                       href={course.href}
-                      className="group relative flex items-center justify-between p-3.5 sm:p-4 rounded-[20px] sm:rounded-[22px] bg-[#013E51]/85 hover:bg-[#013E51]/95 backdrop-blur-md border border-white/10 hover:border-white/25 shadow-xl transition-all duration-300 hover:-translate-y-0.5"
+                      className="group relative flex items-center justify-between p-3.5 sm:p-4 rounded-[20px] sm:rounded-[22px] bg-[#102c4c]/85 hover:bg-[#102c4c]/95 backdrop-blur-md border border-white/10 hover:border-white/25 shadow-xl transition-all duration-300 hover:-translate-y-0.5"
                     >
                       {/* Left: Thumbnail & Details */}
                       <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 pr-2 sm:pr-3">
                         {/* Thumbnail Image */}
-                        <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-[14px] sm:rounded-[18px] overflow-hidden shrink-0 shadow-md bg-[#012533]">
+                        <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-[14px] sm:rounded-[18px] overflow-hidden shrink-0 shadow-md bg-[#09395a]">
                           <SafeImage
                             src={course.image}
                             alt={course.title}
@@ -213,14 +213,14 @@ export default function DivingCoursesSection() {
                               {course.subtitle}
                             </p>
                           ) : null}
-                          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold text-[#E8B34A]">
+                          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold text-[#087ea5]">
                             {course.price}
                           </p>
                         </div>
                       </div>
 
                       {/* Right: Golden Arrow Button */}
-                      <div className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#E8B34A] flex items-center justify-center text-[#013E51] shadow-md transition-all duration-300 group-hover:scale-105 group-hover:bg-[#dfa636]">
+                      <div className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#e1f6fa] flex items-center justify-center text-[#102c4c] shadow-md transition-all duration-300 group-hover:scale-105 group-hover:bg-[#c2e8ee]">
                         <FiArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </div>
                     </Link>

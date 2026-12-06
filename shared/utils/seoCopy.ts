@@ -4,6 +4,7 @@ export type SeoRouteKey =
   | "home"
   | "about"
   | "trips"
+  | "ships"
   | "destinations"
   | "categories"
   | "trip-types"
@@ -20,9 +21,11 @@ export interface LocalizedSeoEntry {
   description: string;
 }
 
+type SeoLocale = "en" | "fr" | "ru" | "ro" | "it";
+
 export const ROUTE_SEO_COPY: Record<
   SeoRouteKey,
-  Record<SupportedLocale, LocalizedSeoEntry>
+  Record<SeoLocale, LocalizedSeoEntry>
 > = {
   home: {
     en: {
@@ -53,29 +56,29 @@ export const ROUTE_SEO_COPY: Record<
   },
   about: {
     en: {
-      title: "About Us",
+      title: "Our Story | Marsa Babliz",
       description:
-        "Learn about Egypt Travel Swiss, our Swiss-standard hospitality, local Egyptology experts, and commitment to unforgettable journeys.",
+        "Meet Marsa Babliz and discover Red Sea ship trips, diving, coastal experiences, and journeys across Egypt.",
     },
     fr: {
-      title: "A Propos",
+      title: "Notre histoire | Marsa Babliz",
       description:
-        "Decouvrez Egypt Travel Swiss, notre hospitalite aux standards suisses, nos experts egyptologues et notre passion pour des voyages d'exception.",
+        "Decouvrez Marsa Babliz : sorties en mer Rouge, plongee, experiences cotieres et voyages en Egypte.",
     },
     ru: {
-      title: "О нас",
+      title: "Наша история | Marsa Babliz",
       description:
-        "Узнайте больше об Egypt Travel Swiss, нашем швейцарском стандарте сервиса, опытных гидах-египтологах и индивидуальном подходе.",
+        "Познакомьтесь с Marsa Babliz: морские поездки по Красному морю, дайвинг, прибрежные впечатления и путешествия по Египту.",
     },
     ro: {
-      title: "Despre Noi",
+      title: "Povestea noastra | Marsa Babliz",
       description:
-        "Afla mai multe despre Egypt Travel Swiss, standardele noastre elvetiene de ospitalitate si echipa noastra de ghizi locali.",
+        "Descopera Marsa Babliz: excursii pe Marea Rosie, scufundari, experiente de coasta si calatorii in Egipt.",
     },
     it: {
-      title: "Chi Siamo",
+      title: "La nostra storia | Marsa Babliz",
       description:
-        "Scopri Egypt Travel Swiss, la nostra ospitalita di standard svizzero, le guide egittologhe locali e i nostri viaggi curati nei dettagli.",
+        "Scopri Marsa Babliz: uscite in mare sul Mar Rosso, immersioni, esperienze costiere e viaggi in Egitto.",
     },
   },
   trips: {
@@ -105,31 +108,58 @@ export const ROUTE_SEO_COPY: Record<
         "Esplora i nostri tour in Egitto, visite alle Piramidi, crociere sul Nilo a Luxor e Assuan, safari nel deserto ed escursioni sul Mar Rosso.",
     },
   },
-  destinations: {
+  ships: {
     en: {
-      title: "Destinations in Egypt",
+      title: "Red Sea Ships | Egypt Travel Swiss",
       description:
-        "Explore Egypt's iconic destinations: Cairo, Giza, Luxor, Aswan, Hurghada, Sharm El Sheikh, Marsa Alam, and Alexandria.",
+        "Discover the ships behind our Red Sea adventures. Explore onboard facilities, photos, and details for each vessel.",
     },
     fr: {
-      title: "Destinations en Egypte",
+      title: "Bateaux de la mer Rouge | Egypt Travel Swiss",
       description:
-        "Explorez les destinations emblematiques d'Egypte : Le Caire, Gizeh, Louxor, Assouan, Hurghada, Charm el-Cheikh et Alexandrie.",
+        "Découvrez les bateaux de nos aventures en mer Rouge, leurs équipements à bord et les photos de notre flotte.",
     },
     ru: {
-      title: "Направления в Египте",
+      title: "Суда Красного моря | Egypt Travel Swiss",
       description:
-        "Откройте главные направления Египта: Каир, Гиза, Луксор, Асуан, Хургада, Шарм-эль-Шейх, Марса-Алам и Александрия.",
+        "Познакомьтесь с судами для путешествий по Красному морю, удобствами на борту и фотографиями флота.",
     },
     ro: {
-      title: "Destinatii din Egipt",
+      title: "Navele Mării Roșii | Egypt Travel Swiss",
       description:
-        "Descopera cele mai frumoase destinatii din Egipt: Cairo, Giza, Luxor, Aswan, Hurghada, Sharm El Sheikh si Alexandria.",
+        "Descoperă navele aventurilor noastre la Marea Roșie, facilitățile de la bord și fotografiile flotei.",
     },
     it: {
-      title: "Destinazioni in Egitto",
+      title: "Imbarcazioni del Mar Rosso | Egypt Travel Swiss",
       description:
-        "Scopri le destinazioni iconiche dell'Egitto: Il Cairo, Giza, Luxor, Assuan, Hurghada, Sharm El Sheikh, Marsa Alam e Alessandria.",
+        "Scopri le imbarcazioni delle nostre avventure sul Mar Rosso, i servizi a bordo e le foto della flotta.",
+    },
+  },
+  destinations: {
+    en: {
+      title: "Dive Sites in Marsa Alam",
+      description:
+        "Discover the dive sites of Marsa Alam, from sheltered coral gardens to offshore reefs. Explore the Red Sea and find trips to match each site.",
+    },
+    fr: {
+      title: "Sites de plongée à Marsa Alam",
+      description:
+        "Découvrez les sites de plongée de Marsa Alam, des jardins de corail abrités aux récifs du large. Explorez la mer Rouge et trouvez des excursions adaptées à chaque site.",
+    },
+    ru: {
+      title: "Места для дайвинга в Марса-Аламе",
+      description:
+        "Откройте места для дайвинга в Марса-Аламе: от защищённых коралловых садов до удалённых рифов. Исследуйте Красное море и выберите поездку для каждого места.",
+    },
+    ro: {
+      title: "Locuri de scufundare în Marsa Alam",
+      description:
+        "Descoperă locurile de scufundare din Marsa Alam, de la grădini de corali adăpostite la recifuri din larg. Explorează Marea Roșie și găsește excursii potrivite pentru fiecare loc.",
+    },
+    it: {
+      title: "Siti d'immersione a Marsa Alam",
+      description:
+        "Scopri i siti d'immersione di Marsa Alam, dai giardini di corallo riparati alle barriere al largo. Esplora il Mar Rosso e trova escursioni adatte a ogni sito.",
     },
   },
   categories: {
@@ -350,29 +380,29 @@ export const ROUTE_SEO_COPY: Record<
   },
   contact: {
     en: {
-      title: "Contact Us",
+      title: "Get in Touch | Marsa Babliz",
       description:
-        "Get in touch with Egypt Travel Swiss for custom Egypt itineraries, group bookings, WhatsApp concierge support, and inquiries.",
+        "Contact Marsa Babliz to plan Red Sea trips, diving experiences, and coastal adventures in Marsa Alam.",
     },
     fr: {
-      title: "Contactez-Nous",
+      title: "Contact | Marsa Babliz",
       description:
-        "Contactez Egypt Travel Swiss pour des itineraires sur mesure en Egypte, reservations de groupe et assistance WhatsApp.",
+        "Contactez Marsa Babliz pour organiser vos excursions en mer Rouge, vos plongees et vos aventures a Marsa Alam.",
     },
     ru: {
-      title: "Контакты",
+      title: "Контакты | Marsa Babliz",
       description:
-        "Свяжитесь с Egypt Travel Swiss для подбора индивидуальных маршрутов по Египту и поддержки через WhatsApp.",
+        "Свяжитесь с Marsa Babliz, чтобы спланировать поездки по Красному морю и дайвинг в Марса-Аламе.",
     },
     ro: {
-      title: "Contact",
+      title: "Contact | Marsa Babliz",
       description:
-        "Contacteaza Egypt Travel Swiss pentru itinerarii personalizate in Egipt, rezervari de grup si asistenta rapida.",
+        "Contacteaza Marsa Babliz pentru excursii la Marea Rosie, scufundari si aventuri in Marsa Alam.",
     },
     it: {
-      title: "Contattaci",
+      title: "Contatti | Marsa Babliz",
       description:
-        "Contatta Egypt Travel Swiss per itinerari personalizzati in Egitto, prenotazioni di gruppo e supporto dedicato.",
+        "Contatta Marsa Babliz per organizzare escursioni sul Mar Rosso, immersioni e avventure a Marsa Alam.",
     },
   },
 };

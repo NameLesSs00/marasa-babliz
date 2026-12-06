@@ -28,22 +28,22 @@ export default function AdminPrivateVehiclesPage() {
     >
       <div className="space-y-6">
         {/* Navigation Tabs */}
-        <div className="bg-white rounded-[20px] p-2.5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10">
+        <div className="bg-white rounded-[20px] p-2.5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#102c4c]/10">
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setActiveTab("transfers")}
               className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                 activeTab === "transfers"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
               }`}
             >
               <FiDollarSign
                 className={`w-4 h-4 ${
                   activeTab === "transfers"
-                    ? "text-[#E8B34A]"
-                    : "text-[#013E51]/60"
+                    ? "text-[#087ea5]"
+                    : "text-[#102c4c]/60"
                 }`}
               />
               <span>Trip Transfer Pricing ({transfersCount})</span>
@@ -54,13 +54,13 @@ export default function AdminPrivateVehiclesPage() {
               onClick={() => setActiveTab("vehicles")}
               className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                 activeTab === "vehicles"
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                  ? "bg-[#102c4c] text-white shadow-xs"
+                  : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
               }`}
             >
               <FaCar
                 className={`w-4 h-4 ${
-                  activeTab === "vehicles" ? "text-[#E8B34A]" : "text-[#013E51]/60"
+                  activeTab === "vehicles" ? "text-[#087ea5]" : "text-[#102c4c]/60"
                 }`}
               />
               <span>Vehicle Classes ({vehiclesCount})</span>

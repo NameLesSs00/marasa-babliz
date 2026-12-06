@@ -123,18 +123,18 @@ export default function AdminFlightLocationsPage() {
         <button
           type="button"
           onClick={handleCreate}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#102c4c] hover:bg-[#087ea5] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#087ea5]" />
           <span>Add {activeTab === "countries" ? "Country" : "City"}</span>
         </button>
       }
     >
       <div className="space-y-6">
         {/* Controls Card */}
-        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col gap-4">
+        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#102c4c]/10 flex flex-col gap-4">
           {/* Main Tab Toggle: Countries vs Cities */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#013E51]/10 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#102c4c]/10 pb-4">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -144,11 +144,11 @@ export default function AdminFlightLocationsPage() {
                 }}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   activeTab === "countries"
-                    ? "bg-[#013E51] text-white shadow-xs"
-                    : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                    ? "bg-[#102c4c] text-white shadow-xs"
+                    : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
                 }`}
               >
-                <FiGlobe className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiGlobe className="w-3.5 h-3.5 text-[#087ea5]" />
                 <span>Countries ({countries.length})</span>
               </button>
               <button
@@ -159,16 +159,16 @@ export default function AdminFlightLocationsPage() {
                 }}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   activeTab === "cities"
-                    ? "bg-[#013E51] text-white shadow-xs"
-                    : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
+                    ? "bg-[#102c4c] text-white shadow-xs"
+                    : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
                 }`}
               >
-                <FiMapPin className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiMapPin className="w-3.5 h-3.5 text-[#087ea5]" />
                 <span>Cities ({cities.length})</span>
               </button>
             </div>
 
-            <div className="text-xs font-semibold text-[#013E51] bg-[#FAF7F2] px-3.5 py-1.5 rounded-xl border border-[#013E51]/10 self-start sm:self-auto">
+            <div className="text-xs font-semibold text-[#102c4c] bg-[#f7fcfd] px-3.5 py-1.5 rounded-xl border border-[#102c4c]/10 self-start sm:self-auto">
               Total {activeTab === "countries" ? "Countries" : "Cities"}:{" "}
               <strong className="font-bold">
                 {activeTab === "countries" ? countries.length : cities.length}
@@ -184,21 +184,21 @@ export default function AdminFlightLocationsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Search ${activeTab}...`}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm text-[#102c4c] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
               />
               <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             </div>
 
             {activeTab === "cities" && (
               <div className="flex items-center gap-2 w-full sm:w-auto">
-                <FiCompass className="w-4 h-4 text-[#013E51]/60 shrink-0" />
+                <FiCompass className="w-4 h-4 text-[#102c4c]/60 shrink-0" />
                 <select
                   value={selectedCountryFilter}
                   onChange={(e) => {
                     const val = e.target.value;
                     setSelectedCountryFilter(val === "all" ? "all" : Number(val));
                   }}
-                  className="w-full sm:w-60 px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm font-semibold text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 cursor-pointer"
+                  className="w-full sm:w-60 px-3 py-2 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm font-semibold text-[#102c4c] focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 cursor-pointer"
                 >
                   <option value="all">All Countries</option>
                   {countries.map((c) => (

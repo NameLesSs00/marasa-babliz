@@ -209,7 +209,7 @@ export default function DestinationFormDrawer({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#102c4c] hover:bg-[#f7fcfd] transition cursor-pointer disabled:opacity-50"
             >
               Done
             </button>
@@ -220,7 +220,7 @@ export default function DestinationFormDrawer({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#102c4c] hover:bg-[#f7fcfd] transition cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -228,16 +228,16 @@ export default function DestinationFormDrawer({
               type="submit"
               form="destination-drawer-form"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#087ea5] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
-                  <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                  <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
                   <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+                  <FiCheck className="w-4 h-4 text-[#087ea5]" />
                   <span>{isEdit ? "Update Changes" : "Save Destination"}</span>
                 </>
               )}
@@ -247,8 +247,8 @@ export default function DestinationFormDrawer({
       }
     >
       {isLoadingData ? (
-        <div className="py-16 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
-          <FiLoader className="w-6 h-6 animate-spin text-[#E8B34A]" />
+        <div className="py-16 flex flex-col items-center justify-center gap-3 text-sm text-[#102c4c]">
+          <FiLoader className="w-6 h-6 animate-spin text-[#087ea5]" />
           <span>Loading destination details across 5 languages...</span>
         </div>
       ) : (

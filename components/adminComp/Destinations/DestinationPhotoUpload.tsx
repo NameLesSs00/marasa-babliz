@@ -22,11 +22,11 @@ export default function DestinationPhotoUpload({
 }: DestinationPhotoUploadProps) {
   return (
     <div className="space-y-2.5">
-      <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+      <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
         Cover Photo {isRequired ? "*" : "(Select to replace)"}
       </label>
-      <div className="flex items-center gap-4 p-4 rounded-2xl border border-[#013E51]/10 bg-[#FAF7F2]/40">
-        <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-white border border-[#013E51]/15 shrink-0 flex items-center justify-center">
+      <div className="flex items-center gap-4 p-4 rounded-2xl border border-[#102c4c]/10 bg-[#f7fcfd]/40">
+        <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-white border border-[#102c4c]/15 shrink-0 flex items-center justify-center">
           <SafeImage
             src={previewUrl}
             alt="Destination Preview"
@@ -48,7 +48,7 @@ export default function DestinationPhotoUpload({
           <div className="flex flex-wrap items-center gap-2">
             <label
               htmlFor="destination-image-upload"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#013E51]/15 text-xs font-bold uppercase tracking-wider text-[#013E51] bg-white hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#102c4c]/15 text-xs font-bold uppercase tracking-wider text-[#102c4c] bg-white hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
             >
               <FiUploadCloud className="w-4 h-4" />
               <span>{previewUrl ? "Change Photo" : "Upload Photo"}</span>
@@ -65,7 +65,7 @@ export default function DestinationPhotoUpload({
               </button>
             )}
           </div>
-          <p className="text-[11px] text-[#888888]">
+          <p className="text-[11px] text-[#4c6577]">
             Recommended: WebP, JPG or PNG landscape format.
           </p>
         </div>

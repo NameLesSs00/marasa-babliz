@@ -14,7 +14,7 @@ export default function FlightsPage() {
   const form = useFlightsInquiryForm();
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#013E51] font-[family-name:var(--font-lato)] pb-16">
+    <div className="min-h-screen bg-[#f7fcfd] text-[#102c4c] font-[family-name:var(--font-lato)] pb-16">
       <FlightsHeroBanner />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 space-y-10">

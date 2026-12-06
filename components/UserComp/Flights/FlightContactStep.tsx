@@ -33,17 +33,17 @@ export default function FlightContactStep({
   const t = dictionary.flightsPage;
 
   return (
-    <section className="bg-white rounded-[24px] p-6 sm:p-8 shadow-sm border border-[#E5DDD0] space-y-5">
+    <section className="bg-white rounded-[24px] p-6 sm:p-8 shadow-sm border border-[#dbe8ed] space-y-5">
       {/* Step Header */}
       <div className="flex items-start gap-3.5">
-        <span className="w-7 h-7 rounded-full bg-[#013E51] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+        <span className="w-7 h-7 rounded-full bg-[#102c4c] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
           4
         </span>
         <div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-tight">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#102c4c] leading-tight">
             {t.step4Title}
           </h2>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/65 mt-0.5">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#102c4c]/65 mt-0.5">
             {t.step4Subtitle}
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function FlightContactStep({
       {/* Email & Phone */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/70 mb-1.5">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1.5">
             {t.emailLabel} *
           </label>
           <input
@@ -61,12 +61,12 @@ export default function FlightContactStep({
             value={email}
             onChange={(e) => onEmailChange(e.target.value)}
             placeholder={t.emailPlaceholder}
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] placeholder:text-[#102c4c]/35 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5]"
           />
         </div>
 
         <div>
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/70 mb-1.5">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1.5">
             {t.phoneLabel} *
           </label>
           <input
@@ -75,14 +75,14 @@ export default function FlightContactStep({
             value={phone}
             onChange={(e) => onPhoneChange(e.target.value)}
             placeholder={t.phonePlaceholder}
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#dbe8ed] text-xs font-semibold text-[#102c4c] placeholder:text-[#102c4c]/35 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5]"
           />
         </div>
       </div>
 
       {/* Special Requests */}
       <div>
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/70 mb-1.5">
+        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102c4c]/70 mb-1.5">
           {t.specialRequestsLabel}
         </label>
         <textarea
@@ -90,7 +90,7 @@ export default function FlightContactStep({
           value={specialRequests}
           onChange={(e) => onSpecialRequestsChange(e.target.value)}
           placeholder={t.specialRequestsPlaceholder}
-          className="w-full px-4 py-3 rounded-xl bg-white border border-[#E5DDD0] text-xs font-medium text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A] resize-y"
+          className="w-full px-4 py-3 rounded-xl bg-white border border-[#dbe8ed] text-xs font-medium text-[#102c4c] placeholder:text-[#102c4c]/35 focus:outline-hidden focus:ring-2 focus:ring-[#087ea5] resize-y"
         />
       </div>
 
@@ -101,9 +101,9 @@ export default function FlightContactStep({
           required
           checked={agreeTerms}
           onChange={(e) => onAgreeTermsChange(e.target.checked)}
-          className="mt-0.5 w-4 h-4 rounded accent-[#013E51] cursor-pointer"
+          className="mt-0.5 w-4 h-4 rounded accent-[#102c4c] cursor-pointer"
         />
-        <span className="text-xs text-[#013E51]/80 leading-relaxed">
+        <span className="text-xs text-[#102c4c]/80 leading-relaxed">
           {t.agreeTerms}
         </span>
       </label>
@@ -114,7 +114,7 @@ export default function FlightContactStep({
           type="button"
           onClick={onClear}
           disabled={isSubmitting}
-          className="px-5 py-2.5 rounded-full border border-[#E5DDD0] bg-white text-xs font-bold text-[#013E51] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
+          className="px-5 py-2.5 rounded-full border border-[#dbe8ed] bg-white text-xs font-bold text-[#102c4c] hover:bg-[#f7fcfd] transition-colors cursor-pointer"
         >
           {t.clearForm}
         </button>
@@ -122,11 +122,11 @@ export default function FlightContactStep({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white text-xs font-bold shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#102c4c] hover:bg-[#09395a] text-white text-xs font-bold shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 cursor-pointer"
         >
           {isSubmitting ? (
             <>
-              <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+              <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
               <span>{t.submitting}</span>
             </>
           ) : (

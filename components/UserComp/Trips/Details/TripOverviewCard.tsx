@@ -40,75 +40,75 @@ export default function TripOverviewCard({
   const experienceText = isPrivate ? dict.privateTrip : dict.guidedTour;
 
   return (
-    <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#E8B34A]/30 shadow-xs space-y-6 font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#e1f6fa]/30 shadow-xs space-y-6 font-[family-name:var(--font-lato)]">
       {/* Title & Category Line */}
       <div className="space-y-3">
-        <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#013E51] leading-tight tracking-tight">
+        <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#102c4c] leading-tight tracking-tight">
           {trip.name}
         </h1>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#013E51]/80 font-semibold">
-            <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+          <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#102c4c]/80 font-semibold">
+            <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#087ea5] shrink-0" />
             <span>{destination}</span>
           </div>
 
-          <span className="px-3.5 py-1 rounded-full bg-gray-100 text-[#013E51] text-xs font-bold tracking-wider uppercase">
+          <span className="px-3.5 py-1 rounded-full bg-gray-100 text-[#102c4c] text-xs font-bold tracking-wider uppercase">
             {tripType}
           </span>
         </div>
       </div>
 
       {/* 4-Column Stat Bar */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#F8FAFB] border border-[#013E51]/10 text-center">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#F8FAFB] border border-[#102c4c]/10 text-center">
         {/* Duration */}
         <div className="space-y-1">
-          <div className="flex items-center justify-center gap-1.5 text-[#E8B34A]">
+          <div className="flex items-center justify-center gap-1.5 text-[#087ea5]">
             <FiClock className="w-4 h-4" />
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-500">
               {dict.duration}
             </span>
           </div>
-          <p className="text-xs sm:text-sm font-bold text-[#013E51]">
+          <p className="text-xs sm:text-sm font-bold text-[#102c4c]">
             {durationText}
           </p>
         </div>
 
         {/* Availability */}
         <div className="space-y-1 border-l border-gray-200/80">
-          <div className="flex items-center justify-center gap-1.5 text-[#E8B34A]">
+          <div className="flex items-center justify-center gap-1.5 text-[#087ea5]">
             <FiCalendar className="w-4 h-4" />
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-500">
               {dict.availability}
             </span>
           </div>
-          <p className="text-xs sm:text-sm font-bold text-[#013E51] truncate px-1">
+          <p className="text-xs sm:text-sm font-bold text-[#102c4c] truncate px-1">
             {availabilityText}
           </p>
         </div>
 
         {/* Departure */}
         <div className="space-y-1 md:border-l border-gray-200/80">
-          <div className="flex items-center justify-center gap-1.5 text-[#E8B34A]">
+          <div className="flex items-center justify-center gap-1.5 text-[#087ea5]">
             <FiCompass className="w-4 h-4" />
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-500">
               {dict.departure}
             </span>
           </div>
-          <p className="text-xs sm:text-sm font-bold text-[#013E51]">
+          <p className="text-xs sm:text-sm font-bold text-[#102c4c]">
             {departureText}
           </p>
         </div>
 
         {/* Experience */}
         <div className="space-y-1 border-l border-gray-200/80">
-          <div className="flex items-center justify-center gap-1.5 text-[#E8B34A]">
+          <div className="flex items-center justify-center gap-1.5 text-[#087ea5]">
             <FiAward className="w-4 h-4" />
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-500">
               {dict.experience}
             </span>
           </div>
-          <p className="text-xs sm:text-sm font-bold text-[#013E51]">
+          <p className="text-xs sm:text-sm font-bold text-[#102c4c]">
             {experienceText}
           </p>
         </div>
@@ -116,7 +116,7 @@ export default function TripOverviewCard({
 
       {/* About This Trip Narrative */}
       <div className="space-y-3 pt-2">
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
           {dict.aboutThisTrip}
         </h2>
         <div className="text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line space-y-3">

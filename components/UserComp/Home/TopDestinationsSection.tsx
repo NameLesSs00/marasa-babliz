@@ -57,7 +57,7 @@ export default function TopDestinationsSection() {
   return (
     <section
       id="destinations"
-      className="relative w-full overflow-hidden bg-[#fff6e8] pt-20 pb-16 sm:py-[100px]"
+      className="relative w-full overflow-hidden bg-[#f1fafb] pt-20 pb-16 sm:py-[100px]"
     >
       {/* Top Wave Divider */}
       <svg
@@ -75,7 +75,7 @@ export default function TopDestinationsSection() {
       {/* Subtle Offset Corner Watermarks */}
       <IoCompassOutline
         aria-hidden="true"
-        className="pointer-events-none absolute -top-2 -right-4 z-0 h-28 w-28 rotate-12 select-none text-[#087da5]/18 sm:top-8 sm:right-10 sm:h-36 sm:w-36"
+        className="pointer-events-none absolute -top-2 -right-4 z-0 h-28 w-28 rotate-12 select-none text-[#087ea5]/18 sm:top-8 sm:right-10 sm:h-36 sm:w-36"
       />
       <LuWaves
         aria-hidden="true"
@@ -93,8 +93,8 @@ export default function TopDestinationsSection() {
           className="mb-8 flex flex-col justify-between gap-6 sm:mb-11 sm:flex-row sm:items-end"
         >
           <div className="max-w-[760px]">
-            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087fa5]">
-              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
+              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
               <span>{t.eyebrow}</span>
             </p>
             <h2 className="font-[family-name:var(--font-lato)] text-[35px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#102c4c] sm:text-[42px] lg:text-[49px]">
@@ -106,7 +106,7 @@ export default function TopDestinationsSection() {
           </div>
 
           <Link
-            href={`/${locale}/destinations`}
+            href={`/${locale}/dive-sites`}
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-3 self-start rounded-full border border-[#b5d5e0] bg-white/50 px-6 py-3 font-[family-name:var(--font-lato)] text-[15px] font-bold text-[#076b8b] transition hover:bg-white sm:self-auto"
           >
             <span>{t.viewAll}</span>
@@ -117,10 +117,10 @@ export default function TopDestinationsSection() {
         {/* Loading Skeleton */}
         {isLoading && (
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-[1.15fr_0.9fr_0.9fr] lg:grid-rows-[280px_250px]">
-            <div className="col-span-2 h-[260px] animate-pulse rounded-[22px] bg-[#e9dfce] sm:h-auto lg:col-span-1 lg:row-span-2" />
-            <div className="h-[180px] animate-pulse rounded-[22px] bg-[#e9dfce] sm:h-auto" />
-            <div className="h-[180px] animate-pulse rounded-[22px] bg-[#e9dfce] sm:h-auto" />
-            <div className="col-span-2 h-[200px] animate-pulse rounded-[22px] bg-[#e9dfce] sm:h-auto" />
+            <div className="col-span-2 h-[260px] animate-pulse rounded-[22px] bg-[#dbe8ed] sm:h-auto lg:col-span-1 lg:row-span-2" />
+            <div className="h-[180px] animate-pulse rounded-[22px] bg-[#dbe8ed] sm:h-auto" />
+            <div className="h-[180px] animate-pulse rounded-[22px] bg-[#dbe8ed] sm:h-auto" />
+            <div className="col-span-2 h-[200px] animate-pulse rounded-[22px] bg-[#dbe8ed] sm:h-auto" />
           </div>
         )}
 
@@ -172,7 +172,7 @@ export default function TopDestinationsSection() {
                 >
                   <Link
                     href={`/${locale}/trips?dest=${dest.id}`}
-                    className="group relative isolate block h-full w-full overflow-hidden rounded-[22px] bg-[#073f64] text-white"
+                    className="group relative isolate block h-full w-full overflow-hidden rounded-[22px] bg-[#09395a] text-white"
                   >
                     <SafeImage
                       src={imageSrc}
@@ -187,7 +187,7 @@ export default function TopDestinationsSection() {
                         isFeaturedFirst ? "object-[64%_center]" : "object-center"
                       }`}
                       placeholderVariant="dark"
-                      placeholderClassName="bg-[#073f64]"
+                      placeholderClassName="bg-[#09395a]"
                     />
 
                     {/* Bottom Gradient Overlay */}
@@ -223,7 +223,7 @@ export default function TopDestinationsSection() {
                       <span
                         className={`grid shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${
                           isFeaturedFirst
-                            ? "h-8 w-8 bg-[#ffb341] text-[#153749] sm:h-[46px] sm:w-[46px]"
+                            ? "h-8 w-8 bg-[#e1f6fa] text-[#153749] sm:h-[46px] sm:w-[46px]"
                             : "h-8 w-8 bg-white text-[#0d6487] sm:h-[46px] sm:w-[46px]"
                         }`}
                       >

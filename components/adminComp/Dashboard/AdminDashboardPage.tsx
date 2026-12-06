@@ -45,17 +45,17 @@ export default function AdminDashboardPage() {
             disabled={reportQuery.isFetching}
             title="Refresh Report Data"
             aria-label="Refresh report data"
-            className="p-2 rounded-xl bg-white border border-[#013E51]/10 text-[#013E51] hover:bg-[#FAF7F2] transition shadow-xs cursor-pointer disabled:opacity-50"
+            className="p-2 rounded-xl bg-white border border-[#102c4c]/10 text-[#102c4c] hover:bg-[#f7fcfd] transition shadow-xs cursor-pointer disabled:opacity-50"
           >
             <FiRefreshCw
               className={`w-4 h-4 ${
-                reportQuery.isFetching ? "animate-spin text-[#E8B34A]" : ""
+                reportQuery.isFetching ? "animate-spin text-[#087ea5]" : ""
               }`}
             />
           </button>
 
           {/* Period Selector Tabs */}
-          <div className="inline-flex rounded-xl p-1 bg-white border border-[#013E51]/10 shadow-xs">
+          <div className="inline-flex rounded-xl p-1 bg-white border border-[#102c4c]/10 shadow-xs">
             {reportPeriods.map((period) => {
               const isActive = activePeriod === period.value;
               return (
@@ -65,8 +65,8 @@ export default function AdminDashboardPage() {
                   onClick={() => setActivePeriod(period.value)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#013E51] text-white shadow-xs"
-                      : "text-[#013E51]/70 hover:bg-[#FAF7F2] hover:text-[#013E51]"
+                      ? "bg-[#102c4c] text-white shadow-xs"
+                      : "text-[#102c4c]/70 hover:bg-[#f7fcfd] hover:text-[#102c4c]"
                   }`}
                 >
                   {period.label}

@@ -110,7 +110,7 @@ export default function ServiceImagesDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+            className="px-5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#102c4c] hover:bg-[#f7fcfd] transition cursor-pointer"
           >
             Done
           </button>
@@ -119,10 +119,10 @@ export default function ServiceImagesDrawer({
     >
       <div className="space-y-6">
         {/* Upload Box */}
-        <div className="p-4 rounded-2xl border border-dashed border-[#013E51]/20 bg-[#FAF7F2]/60 space-y-3">
+        <div className="p-4 rounded-2xl border border-dashed border-[#102c4c]/20 bg-[#f7fcfd]/60 space-y-3">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#102c4c] block">
                 Add Service Photos
               </span>
               <p className="text-[11px] text-gray-500 mt-0.5">
@@ -142,13 +142,13 @@ export default function ServiceImagesDrawer({
               />
               <label
                 htmlFor="service-multi-image-upload"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#013E51]/20 bg-white text-xs font-bold text-[#013E51] hover:bg-gray-100 transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#102c4c]/20 bg-white text-xs font-bold text-[#102c4c] hover:bg-gray-100 transition cursor-pointer ${
                   isActionLoading ? "opacity-50 pointer-events-none" : ""
                 }`}
               >
                 {uploadMutation.isPending ? (
                   <>
-                    <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                    <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
                     <span>Uploading...</span>
                   </>
                 ) : (

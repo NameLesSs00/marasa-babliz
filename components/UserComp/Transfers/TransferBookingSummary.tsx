@@ -47,7 +47,7 @@ export default function TransferBookingSummary({
   const hasRoute = Boolean(fromName && toName);
 
   return (
-    <div className="w-full bg-[#013E51] text-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-7 shadow-xl border border-[#E8B34A]/20 space-y-5">
+    <div className="w-full bg-[#102c4c] text-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-7 shadow-xl border border-[#e1f6fa]/20 space-y-5">
       <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-white pb-3 mb-2 border-b border-white/10">
         {t.heading}
       </h3>
@@ -70,15 +70,15 @@ export default function TransferBookingSummary({
             </div>
           ) : (
             <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 font-medium text-xs leading-relaxed flex items-center justify-between gap-2">
-              <span className={fromName ? "text-[#E8B34A] font-medium" : "text-white/40 italic"}>
+              <span className={fromName ? "text-[#087ea5] font-medium" : "text-white/40 italic"}>
                 {fromName || t.pickupPoint || "Pickup point"}
               </span>
               {isRoundTrip ? (
-                <FaExchangeAlt className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+                <FaExchangeAlt className="w-3.5 h-3.5 text-[#087ea5] shrink-0" />
               ) : (
-                <span className="text-sm text-[#E8B34A]/80 font-bold shrink-0">&rarr;</span>
+                <span className="text-sm text-[#087ea5]/80 font-bold shrink-0">&rarr;</span>
               )}
-              <span className={toName ? "text-[#E8B34A] font-medium" : "text-white/40 italic"}>
+              <span className={toName ? "text-[#087ea5] font-medium" : "text-white/40 italic"}>
                 {toName || t.dropoffDestination || "Drop-off destination"}
               </span>
             </div>
@@ -126,7 +126,7 @@ export default function TransferBookingSummary({
             )}
 
             {isRoundTrip && pricing.discountAmount > 0 && (
-              <div className="flex justify-between text-[#19B8A5] font-semibold">
+              <div className="flex justify-between text-[#1692a4] font-semibold">
                 <span>
                   {t.roundTripDiscount.replace(
                     "{pct}",
@@ -139,7 +139,7 @@ export default function TransferBookingSummary({
             )}
 
             {isRoundTrip && additionalHours > 0 && pricing.additionalHoursCost > 0 && (
-              <div className="flex justify-between text-[#E8B34A] font-semibold">
+              <div className="flex justify-between text-[#087ea5] font-semibold">
                 <span>
                   {t.extraHoursCost.replace("{hours}", String(additionalHours))}:
                 </span>
@@ -157,7 +157,7 @@ export default function TransferBookingSummary({
           <div className="text-right">
             {hasLivePrice ? (
               <>
-                <span className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#E8B34A]">
+                <span className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#087ea5]">
                   &euro;{finalPrice.toFixed(2)}
                 </span>
                 <span className="text-[10px] sm:text-xs text-white/60 block mt-0.5">
@@ -166,7 +166,7 @@ export default function TransferBookingSummary({
               </>
             ) : hasRoute ? (
               <>
-                <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#E8B34A]">
+                <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#087ea5]">
                   {t.customQuote || "Custom Quote"}
                 </span>
                 <span className="text-[10px] sm:text-xs text-white/60 block mt-0.5">
@@ -189,7 +189,7 @@ export default function TransferBookingSummary({
 
       {/* Guarantee Notice */}
       <div className="pt-3 border-t border-white/10 flex items-center justify-center gap-1.5 text-[11px] text-white/70 text-center">
-        <FiShield className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+        <FiShield className="w-3.5 h-3.5 text-[#087ea5] shrink-0" />
         <span>{t.guarantees}</span>
       </div>
 
@@ -199,7 +199,7 @@ export default function TransferBookingSummary({
           type="button"
           onClick={onSubmit}
           disabled={isLoading}
-          className="w-full bg-[#E8B34A] hover:bg-[#d8a339] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2"
+          className="w-full bg-[#e1f6fa] hover:bg-[#c2e8ee] text-[#102c4c] font-[family-name:var(--font-lato)] font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2"
         >
           {isLoading ? (
             <>

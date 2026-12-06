@@ -128,7 +128,7 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
 
   if (isTripLoading) {
     return (
-      <main className="min-h-screen bg-[#FBF8F3]">
+      <main className="min-h-screen bg-[#f7fcfd]">
         <TripDetailSkeleton />
       </main>
     );
@@ -136,9 +136,9 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
 
   if (isTripError || !trip) {
     return (
-      <main className="min-h-screen bg-[#FBF8F3] flex flex-col items-center justify-center px-4 py-20 text-center font-[family-name:var(--font-lato)]">
-        <FiAlertCircle className="text-5xl text-[#E8B34A] mb-4" />
-        <h2 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51] mb-2">
+      <main className="min-h-screen bg-[#f7fcfd] flex flex-col items-center justify-center px-4 py-20 text-center font-[family-name:var(--font-lato)]">
+        <FiAlertCircle className="text-5xl text-[#087ea5] mb-4" />
+        <h2 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#102c4c] mb-2">
           {dict.tripNotFound}
         </h2>
         <p className="text-sm text-slate-500 mb-6 max-w-sm">
@@ -146,7 +146,7 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
         </p>
         <Link
           href={`/${locale}/trips`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#013E51] text-white font-semibold text-sm hover:bg-[#E8B34A] hover:text-[#013E51] transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#102c4c] text-white font-semibold text-sm hover:bg-[#e1f6fa] hover:text-[#102c4c] transition-colors"
         >
           <FiArrowLeft className="text-base" />
           <span>{dict.backToTrips}</span>
@@ -156,7 +156,7 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
   }
 
   return (
-    <main className="min-h-screen bg-[#FBF8F3] pb-20 font-[family-name:var(--font-lato)]">
+    <main className="min-h-screen bg-[#f7fcfd] pb-20 font-[family-name:var(--font-lato)]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* Breadcrumb Navigation */}
         <nav
@@ -165,14 +165,14 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
         >
           <Link
             href={`/${locale}`}
-            className="hover:text-[#E8B34A] transition-colors"
+            className="hover:text-[#087ea5] transition-colors"
           >
             {dictionary.common.home}
           </Link>
           <FiChevronRight className="text-slate-400 text-xs shrink-0" />
           <Link
             href={`/${locale}/trips`}
-            className="hover:text-[#E8B34A] transition-colors"
+            className="hover:text-[#087ea5] transition-colors"
           >
             {dict.breadcrumbExperiences}
           </Link>
@@ -185,7 +185,7 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
             </>
           )}
           <FiChevronRight className="text-slate-400 text-xs shrink-0" />
-          <span className="text-[#013E51] font-semibold truncate max-w-[240px]">
+          <span className="text-[#102c4c] font-semibold truncate max-w-[240px]">
             {trip.name}
           </span>
         </nav>

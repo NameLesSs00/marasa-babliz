@@ -14,39 +14,43 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "PROFIL EDITORIAL",
-      "heading": "Conceput pentru Marea Rosie si Egiptul etern",
-      "description": "O casa de calatorie costiera care uneste explorarea recifelor, orizonturile desertice si coordonarea locala atenta in toata Egipt.",
-      "pills": [
-        "Cine suntem",
-        "Ce oferim",
-        "Viziune si Misiune",
-        "Concepte de calatorie"
-      ]
+      "eyebrow": "POVESTEA NOASTRA",
+      "heading": "O poveste despre Marea Rosie, scrisa de mare",
+      "description": "Navele noastre, experientele de scufundari si aventurile de coasta se reunesc in jurul unui singur loc: Marea Rosie.",
+      "ctaPrimary": "Descopera experientele"
     },
     "whoWeAre": {
-      "heading": "Cine suntem",
-      "para1": "Suntem o echipa de coordonatori costieri, instructori de scuba diving si planificatori de destinatii care numesc Marea Rosie casa. Fiecare calatorie pe care o organizam este fundamentata pe cunoasterea directa a apelor locale, a vanturilor sezoniere, a traseelor din desert si a partenerilor de ospitalitate de incredere din toata Egipt.",
-      "para2": "In loc sa tratam calatoria ca pe o lista rigida, ne concentram pe un ritm calm, indrumari oneste, siguranta in desert si pregatire culturala—pentru ca oaspetii sa poata urca pe o barca, intr-un canion sau intr-o suita costiera cu deplina incredere.",
+      "eyebrow": "MAREA ROSIE, IN FELUL NOSTRU",
+      "heading": "Mai aproape de Marea Rosie",
+      "para1": "Marsa Babliz aduce Marea Rosie in prim-plan: de la timpul petrecut la bordul navelor noastre pana la recifele si experientele de coasta care fac regiunea de neuitat.",
+      "para2": "Reunim excursii pe mare, scufundari, cazare si moduri de a explora litoralul, astfel incat fiecare oaspete sa isi poata crea o calatorie dupa propriile preferinte.",
       "tags": [
-        "Operatiuni locale la Marea Rosie",
-        "Planificare axata pe siguranta",
-        "Suport personal pentru oaspeti"
+        "Zile pe mare",
+        "Scufundari si recife",
+        "Experiente pe uscat si pe mare"
       ]
+    },
+    "fleet": {
+      "eyebrow": "VIATA PE APA",
+      "heading": "Navele noastre fac parte din calatorie",
+      "description": "O zi pe mare inseamna mai mult decat destinatia. Navele noastre ofera o noua perspectiva asupra Marii Rosii, de la iesirea pe mare pana la recif si inapoi la tarm.",
+      "cta": "Descopera experientele pe mare",
+      "imageCaption": "O alta perspectiva asupra Marii Rosii"
     },
     "mission": {
       "heading": "Misiunea noastra",
-      "statement": "Oferirea de calatorii sigure, bine structurate si transparente, de la prima solicitare pana la plecarea finala.",
+      "statement": "Sa facem descoperirea Marii Rosii mai simpla, clara si atenta.",
       "points": [
-        "Prioritizarea sigurantei cu instructori certificati, echipamente intretinute si briefinguri clare.",
-        "Mentinerea programelor organizate cu transferuri de incredere si coordonare locala directa.",
-        "Comunicarea transparenta a incluziunilor, optiunilor si preturilor, fara nicio ambiguitate."
+        "Sa reunim zilele pe nava, scufundarile si timpul petrecut pe tarm intr-o singura calatorie.",
+        "Sa facem fiecare experienta usor de inteles inainte de rezervare.",
+        "Sa pastram in centru marea si momentele care fac o calatorie memorabila."
       ],
-      "footer": "Standarde concrete pe fiecare ruta terestra si maritima"
+      "footer": "De la prima idee pana la o zi pe apa"
     },
     "whatWeOffer": {
-      "heading": "Ce oferim",
-      "description": "Sase piloni fundamentali conceputi sa acopere fiecare parte a unei calatorii in Egipt—de la excursii la recife si cursuri de scuba diving pana la cazare si transferuri.",
+      "eyebrow": "EXPLOREAZA IN FELUL TAU",
+      "heading": "Mai multe moduri de a descoperi Marea Rosie",
+      "description": "De la zile pe nava si scufundari pana la sejururi pe coasta si transferuri, combina experientele calatoriei tale in Egipt.",
       "pillars": [
         {
           "title": "Experiente & Excursii",
@@ -75,44 +79,95 @@
       ]
     },
     "vision": {
+      "eyebrow": "PRIVIM SPRE VIITOR",
       "heading": "Viziunea noastra",
-      "statement": "O Mare Rosie si un Egipt unde recifele prospere, patrimoniul viu si ospitalitatea atenta dureaza impreuna.",
-      "description": "Privim spre un viitor in care calatoria aprofundeaza respectul fata de habitatele coralifere fragile, peisajele desertice si comunitatile locale—lasand fiecare loc vizitat mai sanatos si fiecare oaspete mai conectat la Egipt.",
-      "footer": "Administrare pe termen lung & Descoperire responsabila"
+      "statement": "O experienta a Marii Rosii care ramane cu tine mult dupa incheierea calatoriei.",
+      "description": "Ne dorim ca fiecare calatorie sa apropie oaspetii de apa, de litoral si de numeroasele moduri de a explora aceasta parte a Egiptului.",
+      "footer": "Descopera experienta ta la Marea Rosie"
+    },
+    "siteInfo": {
+      "eyebrow": "INFORMATII PRACTICE",
+      "heading": "Contact si locatie",
+      "description": "Gasesti aici canalele noastre de contact si detaliile locatiei.",
+      "phone": "Telefon",
+      "whatsapp": "WhatsApp",
+      "concierge": "WhatsApp concierge",
+      "email": "Email",
+      "address": "Adresa",
+      "coordinates": "Coordonate",
+      "notSet": "Necompletat",
+      "mapHeading": "Harta locatiei",
+      "openMap": "Deschide in Google Maps",
+      "socialHeading": "Retele sociale",
+      "followOn": "Urmareste-ne pe"
     }
+  },
+  "shipsPage": {
+    "heroEyebrow": "FLOTA NOASTRĂ",
+    "title": "Descoperiți navele noastre",
+    "intro": "Urcați la bord și descoperiți navele care dau viață aventurilor noastre la Marea Roșie.",
+    "sectionEyebrow": "VIAȚA PE MARE",
+    "sectionHeading": "Găsiți-vă locul pe mare",
+    "sectionDescription": "Descoperiți navele, facilitățile de la bord și fotografiile flotei noastre.",
+    "featuresHeading": "Facilități la bord",
+    "viewPhoto": "Vezi fotografia",
+    "photoOf": "din",
+    "noPhoto": "Fotografia navei nu este disponibilă",
+    "loading": "Se încarcă navele...",
+    "errorTitle": "Navele nu au putut fi încărcate",
+    "errorDescription": "Încercați din nou în câteva momente.",
+    "retry": "Încearcă din nou",
+    "retrying": "Se reîncearcă...",
+    "emptyTitle": "Nu există nave de afișat momentan",
+    "emptyDescription": "Informațiile despre flotă sunt în curs de actualizare. Reveniți în curând.",
+    "ctaEyebrow": "PLANIFICAȚI O ZI PE MARE",
+    "ctaHeading": "Sunteți gata să explorați Marea Roșie?",
+    "ctaDescription": "Spuneți-ne cum vă imaginați o zi pe mare, iar echipa noastră vă va ajuta să o planificați.",
+    "cta": "Contactați-ne"
   },
   "contact": {
     "hero": {
+      "eyebrow": "MARSA BABLIZ | MAREA ROSIE",
       "heading": "Contactati-ne la Marea Rosie",
-      "description": "Planificati excursii la Marea Rosie, sejururi la hotel si transferuri private cu echipa noastra din Hurghada. Suport local direct in cinci limbi, in fiecare zi.",
-      "location": "Hurghada El Kawther, Egipt"
+      "description": "Planificati excursii la Marea Rosie, scufundari si aventuri pe coasta alaturi de echipa noastra din Marsa Alam.",
+      "location": "Marsa Alam, Marea Rosie, Egipt",
+      "cta": "Trimite o solicitare"
     },
     "cards": {
+      "sectionHeading": "Cum ne poti contacta",
+      "sectionIntro": "Alege metoda de contact care ti se potriveste.",
+      "socialHeading": "Urmareste-ne",
+      "followOn": "Urmareste-ne pe",
       "whatsapp": "WhatsApp",
+      "whatsappNumberInvalid": "Numarul WhatsApp nu este configurat corect.",
       "phone": "Telefon",
       "email": "Email",
-      "hours": "Program birou Marea Rosie",
-      "hoursValue": "Zilnic, 08:00 – 22:00",
-      "airportLine": "Linie transfer aeroport 24/7",
       "chat": "Chat",
       "call": "Suna",
       "copy": "Copiaza",
       "copied": "Copiat",
-      "copiedToClipboard": "copiat in clipboard"
+      "copiedToClipboard": "copiat in clipboard",
+      "copyFailed": "Copierea a esuat. Copiati manual datele de contact."
     },
     "form": {
-      "heading": "Trimite un mesaj",
+      "heading": "Spune-ne ce planuiesti",
+      "intro": "Trimite-ne datele calatoriei, statiunea sau intrebarile tale. Te ajutam sa alegi experienta potrivita la Marea Rosie.",
       "fullName": "Nume complet",
       "email": "Email",
       "phoneWhatsApp": "Telefon / WhatsApp",
       "subject": "Subiect",
       "message": "Mesaj",
       "messagePlaceholder": "Spune-ne despre datele calatoriei, statiunea sau intrebarile tale...",
-      "send": "Trimite mesaj",
-      "sending": "Se trimite...",
-      "sent": "Mesaj trimis",
+      "sendWhatsapp": "Continua in WhatsApp",
+      "sendEmail": "Pregateste un email",
+      "whatsappNote": "WhatsApp se va deschide cu mesajul pregatit pentru trimitere.",
+      "emailNote": "Se va deschide aplicatia ta de email. Nu uita sa trimiti mesajul.",
+      "unavailableMessage": "Trimiterea mesajelor nu este configurata inca. Datele de contact vor aparea aici dupa adaugare.",
+      "popupBlocked": "Browserul a blocat fereastra WhatsApp. Permite ferestrele pop-up si incearca din nou.",
+      "whatsappOpened": "WhatsApp s-a deschis cu mesajul tau. Trimite-l pentru a finaliza solicitarea.",
+      "inquiryTitle": "Solicitare noua pentru Marsa Babliz",
+      "notProvided": "Necompletat",
       "errorRequired": "Completati campurile obligatorii",
-      "successMessage": "Multumim! Mesajul tau a fost trimis cu succes.",
       "subjects": [
         "Excursii & Calatorii",
         "Rezervare hotel",
@@ -122,28 +177,31 @@
       ]
     },
     "map": {
-      "heading": "Hurghada Marina",
-      "address": "Bulevardul Hurghada Marina, Marea Rosie, Egipt",
-      "openInMaps": "Deschide in Google Maps"
+      "heading": "Locatia noastra",
+      "regionLabel": "Marsa Alam, Marea Rosie, Egipt",
+      "coordinatesLabel": "Coordonate",
+      "openInMaps": "Deschide in Google Maps",
+      "mapFallback": "Harta interactiva nu este disponibila aici. Deschide Google Maps pentru a vedea locatia.",
+      "mapPending": "Locatia exacta va aparea aici dupa adaugarea latitudinii si longitudinii.",
+      "coordinatesInvalid": "Coordonatele salvate sunt invalide. Verifica latitudinea si longitudinea din setari."
     }
   },
   "destinations": {
     "header": {
-      "title": "Explorati Destinatiile Noastre",
-      "subtitle": "De la minuni antice la paradisuri naturale"
-    },
-    "banner": {
-      "eyebrow": "PLANIFICA-TI CALATORIA",
-      "heading": "Urmatoarea Ta Aventura Te Asteapta",
-      "cta": "Exploreaza Mai Mult"
+      "eyebrow": "LOCURI DE SCUFUNDARE",
+      "title": "Marea Roșie te cheamă.",
+      "subtitle": "Descoperă locurile care fac Marsa Alam specială. Fiecare oferă o întâlnire diferită cu Marea Roșie."
     },
     "card": {
+      "featured": "Recomandat",
       "trip": "Calatorie",
       "trips": "Calatorii"
     },
     "states": {
-      "loading": "Se incarca destinatiile...",
-      "empty": "Nicio destinatie disponibila momentan."
+      "loading": "Se încarcă locurile de scufundare...",
+      "empty": "Momentan nu sunt disponibile locuri de scufundare.",
+      "error": "Nu am putut încărca locurile de scufundare.",
+      "retry": "Încearcă din nou"
     }
   },
   "accommodation": {
@@ -472,6 +530,7 @@
   "nav": {
     "home": "Acasa",
     "trips": "Calatorii",
+    "ships": "Nave",
     "destinations": "Destinatii",
     "divingCourses": "Cursuri de Scufundare",
     "accommodation": "Cazare",
@@ -838,6 +897,7 @@
     "retry": "Încearcă Din Nou"
   },
   "tripTypesPage": {
+    "heroEyebrow": "EXPERIENȚE LA MAREA ROȘIE",
     "title": "Găsește-ți Calea Către Miracol",
     "subtitle": "Cinci moduri de a experimenta extraordinarul.",
     "emptyTitle": "Niciun tip de călătorie disponibil în acest moment.",

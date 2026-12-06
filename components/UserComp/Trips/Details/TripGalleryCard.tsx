@@ -36,7 +36,7 @@ export default function TripGalleryCard({
   };
 
   return (
-    <div className="bg-white rounded-[24px] p-3 sm:p-4 border border-[#E8B34A]/30 shadow-xs space-y-3 font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-[24px] p-3 sm:p-4 border border-[#e1f6fa]/30 shadow-xs space-y-3 font-[family-name:var(--font-lato)]">
       {/* Featured Main Image */}
       <div
         onClick={() => hasImages && setIsLightboxOpen(true)}
@@ -53,7 +53,7 @@ export default function TripGalleryCard({
 
         {/* Category / Featured Ribbon */}
         <div className="absolute top-4 left-4 z-10">
-          <span className="px-3.5 py-1.5 rounded-full bg-[#E8B34A] text-[#013E51] text-xs font-bold shadow-sm uppercase tracking-wider">
+          <span className="px-3.5 py-1.5 rounded-full bg-[#e1f6fa] text-[#102c4c] text-xs font-bold shadow-sm uppercase tracking-wider">
             {categoryLabel}
           </span>
         </div>
@@ -61,7 +61,7 @@ export default function TripGalleryCard({
         {/* Counter Badge */}
         {hasImages && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5">
-            <FiCamera className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <FiCamera className="w-3.5 h-3.5 text-[#087ea5]" />
             <span>{`${selectedIndex + 1} / ${validImages.length}`}</span>
           </div>
         )}
@@ -102,7 +102,7 @@ export default function TripGalleryCard({
                 onClick={() => setSelectedIndex(idx)}
                 className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                   isSelected
-                    ? "border-[#E8B34A] ring-2 ring-[#E8B34A]/40 scale-102"
+                    ? "border-[#e1f6fa] ring-2 ring-[#e1f6fa]/40 scale-102"
                     : "border-transparent opacity-75 hover:opacity-100"
                 }`}
               >

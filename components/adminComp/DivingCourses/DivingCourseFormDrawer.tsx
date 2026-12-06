@@ -110,19 +110,19 @@ export default function DivingCourseFormDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex justify-end bg-[#013E51]/40 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#102c4c]/40 backdrop-blur-xs transition-opacity"
     >
       <div className="relative w-full max-w-3xl bg-white h-full shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/10 flex items-center justify-center text-[#013E51]">
+            <div className="w-10 h-10 rounded-xl bg-[#102c4c]/10 flex items-center justify-center text-[#102c4c]">
               <FiCompass className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#013E51]">
+              <h2 className="text-base font-bold text-[#102c4c]">
                 {isEdit ? "Edit Diving Course" : "New Diving Course"}
               </h2>
-              <p className="text-xs text-[#888888]">
+              <p className="text-xs text-[#4c6577]">
                 {isEdit
                   ? "Update course details & features across all languages"
                   : "Create a new scuba diving course with multi-language support"}
@@ -134,7 +134,7 @@ export default function DivingCourseFormDrawer({
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Close drawer"
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#102c4c] hover:bg-gray-100 transition cursor-pointer"
           >
             <FiX className="w-5 h-5" />
           </button>
@@ -142,14 +142,14 @@ export default function DivingCourseFormDrawer({
 
         {isLoadingMultiLang ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-2 text-gray-400">
-            <FiLoader className="w-6 h-6 animate-spin text-[#013E51]" />
+            <FiLoader className="w-6 h-6 animate-spin text-[#102c4c]" />
             <span className="text-xs font-medium">Loading course translations...</span>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex-1 flex flex-col overflow-hidden">
             <div className="flex-1 overflow-y-auto p-5 space-y-5">
               <div>
-                <label className="text-xs font-bold text-[#013E51] block mb-1.5">
+                <label className="text-xs font-bold text-[#102c4c] block mb-1.5">
                   Course Price (USD) <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -160,7 +160,7 @@ export default function DivingCourseFormDrawer({
                   value={price || ""}
                   onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
                   placeholder="e.g. 290"
-                  className="w-full sm:w-48 px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#013E51] font-semibold"
+                  className="w-full sm:w-48 px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#102c4c] font-semibold"
                 />
               </div>
 
@@ -181,7 +181,7 @@ export default function DivingCourseFormDrawer({
               />
             </div>
 
-            <div className="p-4 border-t border-gray-100 bg-[#FAF7F2] flex items-center justify-end gap-2 shrink-0">
+            <div className="p-4 border-t border-gray-100 bg-[#f7fcfd] flex items-center justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={onClose}
@@ -193,12 +193,12 @@ export default function DivingCourseFormDrawer({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#013E51]/90 transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#102c4c] text-white text-xs font-bold hover:bg-[#102c4c]/90 transition cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <FiLoader className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+                  <FiCheck className="w-3.5 h-3.5 text-[#087ea5]" />
                 )}
                 <span>{isEdit ? "Update Course" : "Create Course"}</span>
               </button>

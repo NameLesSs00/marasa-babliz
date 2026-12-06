@@ -2,8 +2,7 @@
 
 import { useMemo } from "react";
 import DestinationCard from "./DestinationCard";
-import DestinationsBanner from "./DestinationsBanner";
-import DestinationsHeader from "./DestinationsHeader";
+import DiveSitesHero from "./DiveSitesHero";
 import { useDestinationsQuery } from "@/features/destinations/useDestinations";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
@@ -15,51 +14,83 @@ export default function DestinationsPage() {
     [locale]
   );
 
-  const { data: destinations = [], isLoading } = useDestinationsQuery({
+  const {
+    data: destinations = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useDestinationsQuery({
     PageSize: 100,
     language: backendLanguage,
   });
 
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen">
-      {/* Decorative Palm Trees Header */}
-      <DestinationsHeader />
+    <div className="min-h-screen w-full bg-[#f1fafb]">
+      <DiveSitesHero />
 
-      {/* Main Content Container */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 py-16 sm:py-14 lg:py-14 space-y-10 sm:space-y-12 lg:space-y-14">
-        {/* Loading Skeleton */}
-        {isLoading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
-            {[1, 2, 3].map((idx) => (
-              <div
-                key={idx}
-                className="w-full aspect-[1.05/1] sm:aspect-square rounded-[12px] bg-[#013E51]/10 animate-pulse"
-              />
-            ))}
-          </div>
-        )}
+      <section
+        id="dive-sites-list"
+        className="px-[18px] py-12 sm:px-8 sm:py-16 xl:px-14 xl:py-20"
+      >
+        <div className="mx-auto max-w-[1240px]">
+          {isLoading && (
+            <div
+              role="status"
+              aria-label={dict.destinations.states.loading}
+              className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+            >
+              {Array.from({ length: 6 }, (_, idx) => (
+                <div
+                  key={idx}
+                  aria-hidden="true"
+                  className="aspect-[4/3] w-full animate-pulse rounded-[24px] bg-[#dce7e7]"
+                />
+              ))}
+            </div>
+          )}
 
-        {/* Empty State */}
-        {!isLoading && destinations.length === 0 && (
-          <div className="text-center py-16">
-            <p className="font-[family-name:var(--font-lato)] text-lg text-[#013E51]/70">
-              {dict.destinations.states.empty}
-            </p>
-          </div>
-        )}
+          {isError && !isLoading && destinations.length === 0 && (
+            <div
+              role="alert"
+              className="mx-auto max-w-lg rounded-[24px] border border-[#d6e3e5] bg-white/80 px-6 py-12 text-center shadow-sm sm:px-10"
+            >
+              <p className="font-[family-name:var(--font-lato)] text-lg text-[#102c4c]">
+                {dict.destinations.states.error}
+              </p>
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#087ea5] px-6 py-3 font-[family-name:var(--font-lato)] text-sm font-bold text-white transition-colors hover:bg-[#076b8b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087ea5]"
+              >
+                {dict.destinations.states.retry}
+              </button>
+            </div>
+          )}
 
-        {/* Backend Destinations Grid */}
-        {!isLoading && destinations.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
-            {destinations.map((dest, index) => (
-              <DestinationCard key={dest.id} destination={dest} index={index} />
-            ))}
-          </div>
-        )}
+          {!isLoading && !isError && destinations.length === 0 && (
+            <div
+              role="status"
+              className="rounded-[24px] border border-[#d6e3e5] bg-white/70 px-6 py-12 text-center"
+            >
+              <p className="font-[family-name:var(--font-lato)] text-base text-[#51697c] sm:text-lg">
+                {dict.destinations.states.empty}
+              </p>
+            </div>
+          )}
 
-        {/* Bottom Yacht Adventure Banner */}
-        <DestinationsBanner />
-      </div>
+          {!isLoading && !isError && destinations.length > 0 && (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+              {destinations.map((dest, index) => (
+                <DestinationCard
+                  key={dest.id}
+                  destination={dest}
+                  index={index}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

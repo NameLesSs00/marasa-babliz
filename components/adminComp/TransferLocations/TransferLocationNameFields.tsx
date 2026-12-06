@@ -20,19 +20,19 @@ export default function TransferLocationNameFields({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block">
+          <label className="text-xs font-bold text-[#102c4c] uppercase tracking-wider block">
             Location Name Across All 5 Languages
           </label>
-          <span className="text-[11px] text-[#888888]">
+          <span className="text-[11px] text-[#4c6577]">
             English is required; other languages auto-fallback to English if left blank.
           </span>
         </div>
         <button
           type="button"
           onClick={onCopyEnToAll}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#013E51]/20 bg-[#FAF7F2] text-xs font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-[#f7fcfd] text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
         >
-          <FiCopy className="w-3.5 h-3.5 text-[#E8B34A]" />
+          <FiCopy className="w-3.5 h-3.5 text-[#087ea5]" />
           <span>Fill Empty from EN</span>
         </button>
       </div>
@@ -45,14 +45,14 @@ export default function TransferLocationNameFields({
               key={lang.code}
               className={`p-3.5 rounded-2xl border space-y-2 transition ${
                 isEn
-                  ? "border-[#013E51]/30 bg-[#FAF7F2]/60 ring-1 ring-[#013E51]/10"
+                  ? "border-[#102c4c]/30 bg-[#f7fcfd]/60 ring-1 ring-[#102c4c]/10"
                   : "border-gray-200 bg-white"
               }`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <LanguageFlag code={lang.code} size="sm" />
-                  <span className="text-xs font-bold text-[#013E51]">
+                  <span className="text-xs font-bold text-[#102c4c]">
                     {lang.label}
                   </span>
                   {isEn && <span className="text-red-500 font-bold">*</span>}
@@ -74,7 +74,7 @@ export default function TransferLocationNameFields({
                     ? "e.g. Hurghada International Airport"
                     : `Location name in ${lang.label}...`
                 }
-                className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] placeholder-gray-400 focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#102c4c] placeholder-gray-400 focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
           );

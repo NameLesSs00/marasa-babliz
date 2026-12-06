@@ -20,7 +20,7 @@ export default function TripsHeroBanner() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden shadow-[0px_16px_40px_0px_#013E512E]">
+    <section className="relative w-full overflow-hidden shadow-[0px_16px_40px_0px_#102c4c2E]">
       <div className="relative w-full h-[250px] sm:h-[300px] lg:h-[350px] xl:h-[360px] flex items-center overflow-hidden">
         {/* Full Width Image (2160 x 687) with smooth scale */}
         <motion.div

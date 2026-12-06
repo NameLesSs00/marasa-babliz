@@ -49,22 +49,22 @@ export default function DivingCourseFacilityCard({
   );
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-[#FAF7F2]/40 p-4 space-y-3.5 shadow-2xs">
+    <div className="rounded-2xl border border-gray-200 bg-[#f7fcfd]/40 p-4 space-y-3.5 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200/80 pb-3">
         <div className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-lg bg-[#013E51] text-[#E8B34A] text-xs font-bold flex items-center justify-center shrink-0">
+          <span className="w-6 h-6 rounded-lg bg-[#102c4c] text-[#e1f6fa] text-xs font-bold flex items-center justify-center shrink-0">
             {index + 1}
           </span>
           <div className="flex items-center gap-1.5">
             <DynamicIcon
               name={facility.icon}
-              className="w-4 h-4 text-[#013E51]"
+              className="w-4 h-4 text-[#102c4c]"
             />
-            <span className="text-xs font-bold text-[#013E51]">
+            <span className="text-xs font-bold text-[#102c4c]">
               {facility.name.en || `Feature #${index + 1}`}
             </span>
             {matchedPreset && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8B34A]/20 text-[#013E51] border border-[#E8B34A]/40">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e1f6fa]/20 text-[#102c4c] border border-[#e1f6fa]/40">
                 Course Highlight ({matchedPreset.label})
               </span>
             )}
@@ -91,7 +91,7 @@ export default function DivingCourseFacilityCard({
       </div>
 
       <div className="space-y-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#102c4c] block">
           Feature Translations (All 5 Languages)
         </span>
         <div className="space-y-2">
@@ -104,12 +104,12 @@ export default function DivingCourseFacilityCard({
                 key={lang.code}
                 className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 rounded-xl border ${
                   isEn
-                    ? "border-[#013E51]/20 bg-[#FAF7F2]/60"
+                    ? "border-[#102c4c]/20 bg-[#f7fcfd]/60"
                     : "border-gray-200 bg-white"
                 }`}
               >
                 <div>
-                  <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#013E51] mb-1">
+                  <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#102c4c] mb-1">
                     <LanguageFlag code={lang.code} size="xs" />
                     <span>
                       Name ({lang.code}) {isEn && <span className="text-red-500">*</span>}
@@ -127,11 +127,11 @@ export default function DivingCourseFacilityCard({
                           : "e.g. Course Duration"
                         : `Feature name in ${lang.label}...`
                     }
-                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-hidden focus:border-[#013E51]"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-hidden focus:border-[#102c4c]"
                   />
                 </div>
                 <div>
-                  <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#013E51] mb-1">
+                  <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#102c4c] mb-1">
                     <LanguageFlag code={lang.code} size="xs" />
                     <span>
                       Value ({lang.code}) {isEn && <span className="text-red-500">*</span>}
@@ -149,7 +149,7 @@ export default function DivingCourseFacilityCard({
                           : "e.g. 3 Days / 6 Dives"
                         : `Value in ${lang.label}...`
                     }
-                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-hidden focus:border-[#013E51]"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-hidden focus:border-[#102c4c]"
                   />
                 </div>
               </div>

@@ -2,7 +2,7 @@
 
 export default function CourseCardSkeleton() {
   return (
-    <div className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden border border-[#888888]/20 shadow-[0px_2px_12px_0px_rgba(0,0,0,0.06)] flex flex-col animate-pulse">
+    <div className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden border border-[#4c6577]/20 shadow-[0px_2px_12px_0px_rgba(0,0,0,0.06)] flex flex-col animate-pulse">
       {/* Image Skeleton */}
       <div className="h-56 sm:h-64 w-full bg-slate-200" />
 
@@ -33,7 +33,7 @@ export default function CourseCardSkeleton() {
 
         <div>
           {/* Price Row skeleton */}
-          <div className="flex items-baseline justify-between pt-4 border-t border-[#888888]/15">
+          <div className="flex items-baseline justify-between pt-4 border-t border-[#4c6577]/15">
             <div className="h-3 w-20 bg-slate-200 rounded-sm" />
             <div className="h-7 w-24 bg-slate-200 rounded-md" />
           </div>

@@ -31,7 +31,7 @@ export default function BlogDetailHero({
       <div className="mb-6">
         <Link
           href={backHref}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#888888] hover:text-[#013E51] transition-colors font-[family-name:var(--font-lato)] group"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#4c6577] hover:text-[#102c4c] transition-colors font-[family-name:var(--font-lato)] group"
         >
           <FiArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" />
           <span>{backLabel}</span>
@@ -39,14 +39,14 @@ export default function BlogDetailHero({
       </div>
 
       {/* Eyebrow: Tag & Read Time */}
-      <div className="flex items-center gap-2 text-xs font-semibold text-[#888888] tracking-widest uppercase mb-3 font-[family-name:var(--font-lato)]">
-        <span className="text-[#E8B34A] font-bold">{tag}</span>
-        <span className="text-[#888888]/50">·</span>
+      <div className="flex items-center gap-2 text-xs font-semibold text-[#4c6577] tracking-widest uppercase mb-3 font-[family-name:var(--font-lato)]">
+        <span className="text-[#087ea5] font-bold">{tag}</span>
+        <span className="text-[#4c6577]/50">·</span>
         <span>{readTime}</span>
       </div>
 
       {/* Editorial Title */}
-      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl md:text-5xl font-bold text-[#013E51] leading-[1.2] mb-6 sm:mb-8">
+      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl md:text-5xl font-bold text-[#102c4c] leading-[1.2] mb-6 sm:mb-8">
         {blog.title}
       </h1>
 

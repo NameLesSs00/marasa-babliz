@@ -188,7 +188,7 @@ export default function ServiceFormDrawer({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#102c4c] hover:bg-[#f7fcfd] transition cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -196,16 +196,16 @@ export default function ServiceFormDrawer({
               type="submit"
               form="service-form-drawer"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#087ea5] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
-                  <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                  <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
                   <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+                  <FiCheck className="w-4 h-4 text-[#087ea5]" />
                   <span>{isEdit ? "Save Changes" : "Create Service"}</span>
                 </>
               )}
@@ -215,8 +215,8 @@ export default function ServiceFormDrawer({
       }
     >
       {isLoadingDetails ? (
-        <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
-          <FiLoader className="w-6 h-6 animate-spin text-[#E8B34A]" />
+        <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#102c4c]">
+          <FiLoader className="w-6 h-6 animate-spin text-[#087ea5]" />
           <span>Loading service details across 5 languages...</span>
         </div>
       ) : (
@@ -248,10 +248,10 @@ export default function ServiceFormDrawer({
           {/* Initial Photos Picker (Create mode only) */}
           {!isEdit && (
             <div className="space-y-2 pt-4 border-t border-gray-100">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
                 Initial Service Photos (Optional)
               </label>
-              <div className="p-4 rounded-xl border border-dashed border-[#013E51]/20 bg-[#FAF7F2]/60 flex items-center justify-between">
+              <div className="p-4 rounded-xl border border-dashed border-[#102c4c]/20 bg-[#f7fcfd]/60 flex items-center justify-between">
                 <span className="text-xs text-gray-500">
                   {initialFiles.length > 0
                     ? `${initialFiles.length} photos ready to upload`
@@ -271,7 +271,7 @@ export default function ServiceFormDrawer({
                 />
                 <label
                   htmlFor="service-initial-photos"
-                  className="px-3 py-1.5 rounded-lg border border-[#013E51]/20 bg-white text-xs font-bold text-[#013E51] hover:bg-gray-100 transition cursor-pointer flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg border border-[#102c4c]/20 bg-white text-xs font-bold text-[#102c4c] hover:bg-gray-100 transition cursor-pointer flex items-center gap-1.5"
                 >
                   <FiUploadCloud className="w-3.5 h-3.5" />
                   <span>

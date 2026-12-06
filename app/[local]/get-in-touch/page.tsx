@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AboutPage from "@/components/UserComp/About/AboutPage";
+import ContactPage from "@/components/UserComp/Contact/ContactPage";
 import { getLocalizedRouteMetadata } from "@/shared/utils/seo";
 
 export async function generateMetadata({
@@ -8,9 +8,9 @@ export async function generateMetadata({
   params: Promise<{ local: string }>;
 }): Promise<Metadata> {
   const { local } = await params;
-  return getLocalizedRouteMetadata(local, "about", "/about");
+  return getLocalizedRouteMetadata(local, "contact", "/get-in-touch");
 }
 
-export default function AboutRoute() {
-  return <AboutPage />;
+export default function GetInTouchRoute() {
+  return <ContactPage />;
 }

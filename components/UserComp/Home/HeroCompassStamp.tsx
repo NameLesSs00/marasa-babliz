@@ -26,7 +26,7 @@ export default function HeroCompassStamp({
       >
         <circle cx="65" cy="65" r="47" />
         <circle cx="65" cy="65" r="38" strokeDasharray="2 6" />
-        <path d="m82 41-11 30-30 18 13-31Z" fill="#ffad3d" />
+        <path d="m82 41-11 30-30 18 13-31Z" fill="#e1f6fa" />
         <path d="M65 9v10m0 92v10M9 65h10m92 0h10" />
       </svg>
       <span>

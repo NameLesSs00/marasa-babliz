@@ -162,10 +162,10 @@ export default function HotelRatePlanFormDrawer({
       <form onSubmit={handleSubmit} className="space-y-6 pb-6">
         <div className="space-y-4">
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#102c4c] block">
               Rate Plan Name &amp; Description
             </label>
-            <p className="text-[11px] text-[#888888] mt-0.5">
+            <p className="text-[11px] text-[#4c6577] mt-0.5">
               English is required. Other languages are optional and will fallback to English if left blank.
             </p>
           </div>
@@ -177,12 +177,12 @@ export default function HotelRatePlanFormDrawer({
               return (
                 <div
                   key={lang.code}
-                  className="p-4 rounded-2xl border space-y-3 border-[#013E51]/20 bg-[#FAF7F2]/50 ring-1 ring-[#013E51]/10"
+                  className="p-4 rounded-2xl border space-y-3 border-[#102c4c]/20 bg-[#f7fcfd]/50 ring-1 ring-[#102c4c]/10"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
+                    <span className="text-xs font-bold text-[#102c4c] uppercase tracking-wider flex items-center gap-2">
                       <LanguageFlag code={lang.code} size="sm" />
-                      <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
+                      <span className="px-2 py-0.5 rounded-md bg-[#102c4c]/10 text-[#102c4c] font-mono text-[11px]">
                         {lang.code}
                       </span>
                       <span>{lang.label} *</span>
@@ -199,7 +199,7 @@ export default function HotelRatePlanFormDrawer({
                       value={name[key] || ""}
                       onChange={(e) => handleNameChange(key, e.target.value)}
                       placeholder={`e.g. Deluxe Sea View Room - Bed & Breakfast...`}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
                     />
                   </div>
 
@@ -213,7 +213,7 @@ export default function HotelRatePlanFormDrawer({
                       value={description[key] || ""}
                       onChange={(e) => handleDescriptionChange(key, e.target.value)}
                       placeholder={`Detailed description for this plan...`}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
                     />
                   </div>
                 </div>
@@ -236,9 +236,9 @@ export default function HotelRatePlanFormDrawer({
                     className="p-4 rounded-2xl border space-y-3 border-gray-200 bg-white"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
+                      <span className="text-xs font-bold text-[#102c4c] uppercase tracking-wider flex items-center gap-2">
                         <LanguageFlag code={lang.code} size="sm" />
-                        <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
+                        <span className="px-2 py-0.5 rounded-md bg-[#102c4c]/10 text-[#102c4c] font-mono text-[11px]">
                           {lang.code}
                         </span>
                         <span>{lang.label}</span>
@@ -257,7 +257,7 @@ export default function HotelRatePlanFormDrawer({
                         value={name[key] || ""}
                         onChange={(e) => handleNameChange(key, e.target.value)}
                         placeholder={`e.g. Deluxe Sea View Room - Bed & Breakfast (${lang.code})...`}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
                       />
                     </div>
 
@@ -270,7 +270,7 @@ export default function HotelRatePlanFormDrawer({
                         value={description[key] || ""}
                         onChange={(e) => handleDescriptionChange(key, e.target.value)}
                         placeholder={`Detailed description for this plan in ${lang.label.split(" ")[0]}...`}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
                       />
                     </div>
                   </div>
@@ -279,7 +279,7 @@ export default function HotelRatePlanFormDrawer({
             </CollapsibleLanguageSection>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#013E51] block">
+                    <label className="text-[11px] font-bold text-[#102c4c] block">
                       Detailed Description ({lang.code}){" "}
                       {isEn && <span className="text-red-500">*</span>}
                     </label>
@@ -291,7 +291,7 @@ export default function HotelRatePlanFormDrawer({
                         handleDescriptionChange(key, e.target.value)
                       }
                       placeholder={`Package inclusions, room size, and board type in ${lang.label.split(" ")[0]}...`}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
                     />
                   </div>
                 </div>
@@ -304,16 +304,16 @@ export default function HotelRatePlanFormDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+            className="px-5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-[#102c4c] hover:bg-gray-50 transition cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#025670] transition shadow-sm disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#102c4c] text-white text-xs font-bold hover:bg-[#087ea5] transition shadow-sm disabled:opacity-50 cursor-pointer"
           >
-            <FiSave className="w-4 h-4 text-[#E8B34A]" />
+            <FiSave className="w-4 h-4 text-[#087ea5]" />
             <span>{isSubmitting ? "Saving..." : "Save Rate Plan"}</span>
           </button>
         </div>

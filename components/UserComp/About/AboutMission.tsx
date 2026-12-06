@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { FiTarget, FiCheck, FiArrowRight } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
@@ -9,45 +8,28 @@ export default function AboutMission() {
   const s = dict.about.mission;
 
   return (
-    <section id="vision-mission" className="w-full scroll-mt-24">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch">
-        {/* Left: Beach & Coconut Cart Photo (24px radius, no shadow) */}
-        <div className="relative w-full min-h-[340px] sm:min-h-[400px] lg:min-h-[420px] rounded-[24px] overflow-hidden">
-          <Image
-            src="/About/5e42af6a958b0d867cb4afe7b0a51e14fa1b9bb5.png"
-            alt="Travelers enjoying fresh coconuts on the beach in Egypt"
-            fill
-            sizes="(max-width: 1024px) 100vw, 580px"
-            className="object-cover object-center"
-            priority
-          />
-        </div>
-
-        {/* Right: Our Mission Card (Big card: 24px radius, no shadow) */}
-        <div className="bg-[#013E51] rounded-[24px] p-7 sm:p-9 lg:p-10 text-white flex flex-col justify-between">
+    <section id="vision-mission" className="h-full w-full scroll-mt-24">
+        <div className="flex h-full flex-col justify-between rounded-[24px] bg-[#102c4c] p-6 text-white sm:p-8 lg:p-9">
           <div>
-            {/* Top Row: Title & Concentric Target Icon */}
-            <div className="flex items-center justify-between gap-4 mb-3">
+            <div className="mb-4 flex items-center justify-between gap-4">
               <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[40px] font-bold text-white tracking-tight">
                 {s.heading}
               </h2>
 
-              <div className="w-11 h-11 rounded-[16px] border border-[#E8B34A] bg-[#013E51] flex items-center justify-center shrink-0 shadow-[2px_2px_20px_0px_#E8B34A4D]">
-                <FiTarget className="w-6 h-6 text-[#E8B34A]" />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-[#a9e3ed]">
+                <FiTarget aria-hidden="true" className="h-5 w-5" />
               </div>
             </div>
 
-            {/* Core Mission Statement */}
-            <h3 className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl lg:text-[25px] text-white font-medium leading-snug mb-6">
+            <h3 className="mb-6 font-[family-name:var(--font-cormorant)] text-xl font-semibold leading-snug text-white sm:text-2xl lg:text-[25px]">
               {s.statement}
             </h3>
 
-            {/* 3 Checklist Bullet Items */}
-            <ul className="space-y-3.5 sm:space-y-4">
+            <ul className="space-y-3.5">
               {s.points.map((point) => (
                 <li key={point} className="flex items-start gap-3">
-                  <FiCheck className="w-4 h-4 text-[#E8B34A] shrink-0 mt-1" />
-                  <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-white/90 leading-relaxed font-normal">
+                  <FiCheck aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[#a9e3ed]" />
+                  <span className="font-[family-name:var(--font-lato)] text-xs leading-relaxed text-white/85 sm:text-sm">
                     {point}
                   </span>
                 </li>
@@ -55,15 +37,13 @@ export default function AboutMission() {
             </ul>
           </div>
 
-          {/* Bottom Divider & Actionable Standards Link */}
-          <div className="border-t border-[#E8B34A] mt-6 pt-5">
-            <div className="flex items-center gap-2 font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold text-[#E8B34A]">
-              <FiArrowRight className="w-4 h-4 text-[#E8B34A]" />
+          <div className="mt-6 border-t border-white/15 pt-5">
+            <div className="flex items-center gap-2 font-[family-name:var(--font-lato)] text-xs font-semibold text-[#a9e3ed] sm:text-sm">
+              <FiArrowRight aria-hidden="true" className="h-4 w-4" />
               <span>{s.footer}</span>
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 }

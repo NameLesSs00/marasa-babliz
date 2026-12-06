@@ -87,12 +87,12 @@ export default function AccommodationCard({
         <div className="pt-4 sm:pt-5 space-y-1.5">
           {/* Star Rating Row */}
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 text-[#E8B34A]">
+            <div className="flex items-center gap-1 text-[#087ea5]">
               {Array.from({ length: starCount }).map((_, idx) => (
                 <FaStar key={idx} className="w-3.5 h-3.5 fill-current" />
               ))}
             </div>
-            <span className="font-[family-name:var(--font-lato)] text-xs font-bold text-[#013E51]">
+            <span className="font-[family-name:var(--font-lato)] text-xs font-bold text-[#102c4c]">
               {starCount} {dict.accommodation.card.star}
             </span>
           </div>
@@ -103,17 +103,17 @@ export default function AccommodationCard({
             onClick={(e) => e.stopPropagation()}
             className="block"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] group-hover:text-[#025a75] transition-colors leading-snug line-clamp-1">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#102c4c] group-hover:text-[#0c5675] transition-colors leading-snug line-clamp-1">
               {hotel.name}
             </h3>
           </Link>
 
           {/* Location & Highlight */}
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] truncate">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577] truncate">
             <span>{hotel.location || "Egypt"}</span>
             {firstFacility ? (
               <>
-                <span className="mx-1.5 text-[#E8B34A]">&bull;</span>
+                <span className="mx-1.5 text-[#087ea5]">&bull;</span>
                 <span>{firstFacility}</span>
               </>
             ) : null}
@@ -126,7 +126,7 @@ export default function AccommodationCard({
         <Link
           href={detailsPath}
           onClick={(e) => e.stopPropagation()}
-          className="w-full bg-[#F7EDE1] hover:bg-[#E8B34A] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-sm py-3 rounded-xl transition-colors duration-200 text-center flex items-center justify-center"
+          className="w-full bg-[#f1fafb] hover:bg-[#e1f6fa] text-[#102c4c] font-[family-name:var(--font-lato)] font-bold text-sm py-3 rounded-xl transition-colors duration-200 text-center flex items-center justify-center"
         >
           {dict.accommodation.card.details}
         </Link>

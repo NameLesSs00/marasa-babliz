@@ -15,7 +15,7 @@ export default function TransferPage() {
   const form = useTransferPageForm();
 
   return (
-    <div className="w-full bg-[#FAF7F2] min-h-screen">
+    <div className="w-full bg-[#f7fcfd] min-h-screen">
       <TransferHeroBanner />
 
       <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 py-10 sm:py-14 lg:py-16">

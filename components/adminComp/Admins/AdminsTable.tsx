@@ -19,11 +19,11 @@ export default function AdminsTable({
 }: AdminsTableProps) {
   if (admins.length === 0) {
     return (
-      <div className="bg-white rounded-2xl p-12 text-center border border-[#013E51]/10 space-y-2">
-        <div className="w-12 h-12 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-2">
-          <FiUser className="w-6 h-6 text-[#013E51]/60" />
+      <div className="bg-white rounded-2xl p-12 text-center border border-[#102c4c]/10 space-y-2">
+        <div className="w-12 h-12 rounded-2xl bg-[#102c4c]/5 text-[#102c4c] flex items-center justify-center mx-auto mb-2">
+          <FiUser className="w-6 h-6 text-[#102c4c]/60" />
         </div>
-        <p className="text-sm text-[#013E51] font-bold">
+        <p className="text-sm text-[#102c4c] font-bold">
           No administrator accounts found
         </p>
         <p className="text-xs text-gray-500 max-w-sm mx-auto">
@@ -34,10 +34,10 @@ export default function AdminsTable({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-xs">
+    <div className="bg-white rounded-2xl border border-[#102c4c]/10 overflow-hidden shadow-xs">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
-          <thead className="bg-[#FAF7F2] border-b border-gray-200/80 text-[11px] font-bold uppercase tracking-wider text-[#013E51]/80">
+          <thead className="bg-[#f7fcfd] border-b border-gray-200/80 text-[11px] font-bold uppercase tracking-wider text-[#102c4c]/80">
             <tr>
               <th className="py-3.5 px-4">Administrator</th>
               <th className="py-3.5 px-4">Role</th>
@@ -56,20 +56,20 @@ export default function AdminsTable({
                 <tr
                   key={admin.id}
                   onClick={() => onView(admin)}
-                  className="hover:bg-[#FAF7F2]/50 transition cursor-pointer group"
+                  className="hover:bg-[#f7fcfd]/50 transition cursor-pointer group"
                 >
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#013E51] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                      <div className="w-9 h-9 rounded-xl bg-[#102c4c] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
                         {isSuper ? (
-                          <FiShield className="w-4 h-4 text-[#E8B34A]" />
+                          <FiShield className="w-4 h-4 text-[#087ea5]" />
                         ) : (
-                          <FiUser className="w-4 h-4 text-[#E8B34A]" />
+                          <FiUser className="w-4 h-4 text-[#087ea5]" />
                         )}
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-[#013E51] truncate group-hover:text-[#E8B34A] transition-colors">
+                          <span className="font-bold text-[#102c4c] truncate group-hover:text-[#087ea5] transition-colors">
                             {admin.firstName} {admin.lastName}
                           </span>
                           {isSelf && (
@@ -89,8 +89,8 @@ export default function AdminsTable({
                     <span
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
                         isSuper
-                          ? "bg-[#E8B34A]/15 text-[#013E51] border border-[#E8B34A]/30"
-                          : "bg-[#013E51]/10 text-[#013E51] border border-[#013E51]/15"
+                          ? "bg-[#e1f6fa]/15 text-[#102c4c] border border-[#e1f6fa]/30"
+                          : "bg-[#102c4c]/10 text-[#102c4c] border border-[#102c4c]/15"
                       }`}
                     >
                       {admin.role}
@@ -132,7 +132,7 @@ export default function AdminsTable({
                         type="button"
                         onClick={() => onView(admin)}
                         title="View Full Profile"
-                        className="p-2 rounded-lg text-gray-500 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+                        className="p-2 rounded-lg text-gray-500 hover:text-[#102c4c] hover:bg-gray-100 transition cursor-pointer"
                       >
                         <FiEye className="w-4 h-4" />
                       </button>
@@ -141,7 +141,7 @@ export default function AdminsTable({
                         type="button"
                         onClick={() => onEdit(admin)}
                         title="Edit Admin"
-                        className="p-2 rounded-lg text-gray-500 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+                        className="p-2 rounded-lg text-gray-500 hover:text-[#102c4c] hover:bg-gray-100 transition cursor-pointer"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>

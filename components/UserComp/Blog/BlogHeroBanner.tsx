@@ -50,7 +50,7 @@ export default function BlogHeroBanner() {
       {/* Dark Ocean Gradient Overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#01232e]/79 via-[#013547]/30 to-[#013547]/0"
+        className="absolute inset-0 bg-gradient-to-r from-[#09395a]/79 via-[#09395a]/30 to-[#09395a]/0"
       />
 
       {/* Hero Content Area */}
@@ -59,7 +59,7 @@ export default function BlogHeroBanner() {
           {/* Eyebrow */}
           <motion.span
             {...fadeUp(0)}
-            className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.22em] text-[#E8B34A] uppercase block mb-1.5 sm:mb-2"
+            className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.22em] text-[#087ea5] uppercase block mb-1.5 sm:mb-2"
           >
             {hero.eyebrow}
           </motion.span>

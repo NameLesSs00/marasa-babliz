@@ -1,17 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { FiArrowRight, FiChevronDown, FiCheck } from "react-icons/fi";
+import { FiArrowRight, FiChevronDown, FiMail } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
-import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
+import {
+  getWhatsAppDigits,
+  useSiteSettings,
+} from "@/features/settings/useSettings";
 
 export default function ContactForm() {
   const { dictionary: dict } = useLocale();
   const f = dict.contact.form;
   const settings = useSiteSettings();
-  const whatsappDigits = toDialDigits(settings.whatsapp_number);
+  const whatsappDigits = getWhatsAppDigits(settings.whatsapp_number);
+  const configuredEmail = settings.email?.trim() ?? "";
+  const email = configuredEmail === "#" ? "" : configuredEmail;
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -21,9 +26,6 @@ export default function ContactForm() {
     message: "",
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSent, setIsSent] = useState(false);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -32,59 +34,84 @@ export default function ContactForm() {
       return;
     }
 
-    setIsSubmitting(true);
-
-    const selectedSubject = f.subjects[formData.subjectIndex] || "General Inquiry";
-
+    const selectedSubject =
+      f.subjects[formData.subjectIndex] || f.subjects[0] || f.subject;
     const textLines = [
-      "*New Contact Inquiry - Egypt Travel Swiss*",
+      f.inquiryTitle,
       "",
-      `*Name:* ${formData.fullName.trim()}`,
-      `*Email:* ${formData.email.trim()}`,
-      `*Phone:* ${formData.phone.trim() || "Not provided"}`,
-      `*Subject:* ${selectedSubject}`,
+      `${f.fullName}: ${formData.fullName.trim()}`,
+      `${f.email}: ${formData.email.trim()}`,
+      `${f.phoneWhatsApp}: ${formData.phone.trim() || f.notProvided}`,
+      `${f.subject}: ${selectedSubject}`,
       "",
-      "*Message:*",
+      `${f.message}:`,
       formData.message.trim(),
     ];
 
-    if (!whatsappDigits) return;
+    if (whatsappDigits) {
+      const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+        textLines.join("\n")
+      )}`;
+      const whatsappWindow = window.open(whatsappUrl, "_blank");
 
-    const encodedText = encodeURIComponent(textLines.join("\n"));
-    const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodedText}`;
+      if (!whatsappWindow) {
+        toast.error(f.popupBlocked);
+        return;
+      }
 
-    if (typeof window !== "undefined") {
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      whatsappWindow.opener = null;
+      toast.success(f.whatsappOpened);
+      return;
     }
 
-    setIsSubmitting(false);
-    setIsSent(true);
-    toast.success(f.successMessage);
+    if (email) {
+      const emailSubject = encodeURIComponent(selectedSubject);
+      const emailBody = encodeURIComponent(textLines.join("\n"));
+      window.location.href = `mailto:${email}?subject=${emailSubject}&body=${emailBody}`;
+      return;
+    }
 
-    setFormData({
-      fullName: "",
-      email: "",
-      phone: "",
-      subjectIndex: 0,
-      message: "",
-    });
-
-    setTimeout(() => setIsSent(false), 4000);
+    toast.error(f.unavailableMessage);
   };
 
-  return (
-    <div className="bg-white rounded-[24px] p-7 sm:p-9 lg:p-10 border-[1px] border-[#E8B34A] flex flex-col justify-between">
-      <div>
-        <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#013E51] tracking-tight leading-tight mb-6">
+  if (!whatsappDigits && !email) {
+    return (
+      <div className="rounded-[24px] border border-[#e1f6fa] bg-white p-6 sm:p-9 lg:p-10">
+        <h2 className="mb-2 font-[family-name:var(--font-cormorant)] text-3xl font-bold leading-tight tracking-tight text-[#102c4c] sm:text-4xl lg:text-[40px]">
           {f.heading}
         </h2>
+        <p className="mb-6 max-w-xl font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#102c4c]/70">
+          {f.intro}
+        </p>
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded-2xl bg-[#f1fafb] p-4 font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#102c4c]"
+        >
+          <FiMail
+            aria-hidden="true"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#087ea5]"
+          />
+          <span>{f.unavailableMessage}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-[24px] border border-[#e1f6fa] bg-white p-6 sm:p-9 lg:p-10">
+      <div>
+        <h2 className="mb-2 font-[family-name:var(--font-cormorant)] text-3xl font-bold leading-tight tracking-tight text-[#102c4c] sm:text-4xl lg:text-[40px]">
+          {f.heading}
+        </h2>
+        <p className="mb-6 max-w-xl font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#102c4c]/70">
+          {f.intro}
+        </p>
 
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-          {/* Full Name */}
           <div>
             <label
               htmlFor="fullName"
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
+              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5"
             >
               {f.fullName}
             </label>
@@ -92,12 +119,12 @@ export default function ContactForm() {
               id="fullName"
               type="text"
               required
-              placeholder="Nadia Mansour"
+              autoComplete="name"
               value={formData.fullName}
               onChange={(e) =>
                 setFormData({ ...formData, fullName: e.target.value })
               }
-              className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden transition-all"
+              className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#102c4c] placeholder:text-[#102c4c]/40 focus:border-[#102c4c] focus:bg-white focus:ring-1 focus:ring-[#102c4c] outline-hidden transition-all"
             />
           </div>
 
@@ -106,7 +133,7 @@ export default function ContactForm() {
             <div>
               <label
                 htmlFor="email"
-                className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
+                className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5"
               >
                 {f.email}
               </label>
@@ -114,40 +141,39 @@ export default function ContactForm() {
                 id="email"
                 type="email"
                 required
-                placeholder="nadia@example.com"
+                autoComplete="email"
                 value={formData.email}
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden transition-all"
+                className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#102c4c] placeholder:text-[#102c4c]/40 focus:border-[#102c4c] focus:bg-white focus:ring-1 focus:ring-[#102c4c] outline-hidden transition-all"
               />
             </div>
 
             <div>
               <label
                 htmlFor="phone"
-                className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
+                className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5"
               >
                 {f.phoneWhatsApp}
               </label>
               <input
                 id="phone"
                 type="tel"
-                placeholder="+20 100 000 0000"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={(e) =>
                   setFormData({ ...formData, phone: e.target.value })
                 }
-                className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden transition-all"
+                className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#102c4c] placeholder:text-[#102c4c]/40 focus:border-[#102c4c] focus:bg-white focus:ring-1 focus:ring-[#102c4c] outline-hidden transition-all"
               />
             </div>
           </div>
 
-          {/* Subject Dropdown */}
           <div>
             <label
               htmlFor="subject"
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
+              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5"
             >
               {f.subject}
             </label>
@@ -158,7 +184,7 @@ export default function ContactForm() {
                 onChange={(e) =>
                   setFormData({ ...formData, subjectIndex: Number(e.target.value) })
                 }
-                className="w-full px-4 py-3 sm:py-3.5 pr-10 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden appearance-none cursor-pointer transition-all"
+                className="w-full px-4 py-3 sm:py-3.5 pr-10 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#102c4c] focus:border-[#102c4c] focus:bg-white focus:ring-1 focus:ring-[#102c4c] outline-hidden appearance-none cursor-pointer transition-all"
               >
                 {f.subjects.map((opt, i) => (
                   <option key={i} value={i}>
@@ -166,15 +192,14 @@ export default function ContactForm() {
                   </option>
                 ))}
               </select>
-              <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/70 pointer-events-none" />
+              <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/70 pointer-events-none" />
             </div>
           </div>
 
-          {/* Message Area */}
           <div>
             <label
               htmlFor="message"
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
+              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#102c4c] mb-1.5"
             >
               {f.message}
             </label>
@@ -187,31 +212,26 @@ export default function ContactForm() {
               onChange={(e) =>
                 setFormData({ ...formData, message: e.target.value })
               }
-              className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden transition-all resize-y min-h-[110px]"
+              className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#102c4c] placeholder:text-[#102c4c]/40 focus:border-[#102c4c] focus:bg-white focus:ring-1 focus:ring-[#102c4c] outline-hidden transition-all resize-y min-h-[110px]"
             />
           </div>
 
-          {/* Submit Button */}
-          {whatsappDigits && (
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full mt-3 py-3.5 sm:py-4 px-8 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#024f68] transition-all duration-300 flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md disabled:opacity-70 cursor-pointer"
-            >
-              {isSent ? (
-                <>
-                  <FiCheck className="w-4 h-4 text-[#25D366]" />
-                  <span>{f.sent}</span>
-                </>
-              ) : (
-                <>
-                  <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
-                  <span>{isSubmitting ? f.sending : f.send}</span>
-                  <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </>
-              )}
-            </button>
-          )}
+          <button
+            type="submit"
+            className="mt-2 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#102c4c] px-8 py-3.5 font-[family-name:var(--font-lato)] text-sm font-bold text-white shadow-sm transition-all duration-300 hover:bg-[#0c5675] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087ea5] sm:text-base"
+          >
+            {whatsappDigits ? (
+              <FaWhatsapp aria-hidden="true" className="h-4 w-4 text-[#25D366]" />
+            ) : (
+              <FiMail aria-hidden="true" className="h-4 w-4" />
+            )}
+            <span>{whatsappDigits ? f.sendWhatsapp : f.sendEmail}</span>
+            <FiArrowRight aria-hidden="true" className="h-4 w-4" />
+          </button>
+
+          <p className="text-center font-[family-name:var(--font-lato)] text-xs leading-relaxed text-[#102c4c]/65">
+            {whatsappDigits ? f.whatsappNote : f.emailNote}
+          </p>
         </form>
       </div>
     </div>

@@ -41,7 +41,7 @@ export function LoadingState({ count = 6 }: LoadingStateProps) {
         <motion.div
           key={i}
           {...skeletonVariant(i)}
-          className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-sm h-[380px] animate-pulse border border-[#888888]/15"
+          className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-sm h-[380px] animate-pulse border border-[#4c6577]/15"
         >
           <div className="w-full h-[220px] sm:h-[240px] lg:h-[250px] bg-gray-200" />
           <div className="p-6 sm:p-7 space-y-3">
@@ -77,10 +77,10 @@ export function ErrorState({ dict }: ErrorStateProps) {
       <div className="w-16 h-16 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
         <FiAlertCircle className="w-8 h-8" />
       </div>
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mb-2">
+      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] mb-2">
         {dict.errorTitle}
       </h3>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888]">
+      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577]">
         {dict.errorDescription}
       </p>
     </motion.div>
@@ -102,15 +102,15 @@ export function EmptyState({ dict }: EmptyStateProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="text-center py-16 bg-white rounded-3xl border border-[#888888]/20 shadow-sm p-8 max-w-xl mx-auto"
+      className="text-center py-16 bg-white rounded-3xl border border-[#4c6577]/20 shadow-sm p-8 max-w-xl mx-auto"
     >
-      <div className="w-16 h-16 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-4">
+      <div className="w-16 h-16 rounded-2xl bg-[#102c4c]/5 text-[#102c4c] flex items-center justify-center mx-auto mb-4">
         <FiFileText className="w-8 h-8" />
       </div>
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mb-2">
+      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] mb-2">
         {dict.emptyTitle}
       </h3>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888]">
+      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577]">
         {dict.emptyDescription}
       </p>
     </motion.div>
@@ -143,24 +143,24 @@ export function EndOfContent({ dict }: EndOfContentProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="mt-14 sm:mt-18 text-center pt-10 border-t border-[#013E51]/15 max-w-xl mx-auto"
+      className="mt-14 sm:mt-18 text-center pt-10 border-t border-[#102c4c]/15 max-w-xl mx-auto"
     >
       <div className="flex items-center justify-center gap-4 mb-2">
         <motion.span
           {...dividerVariant}
           aria-hidden="true"
-          className="h-px w-10 sm:w-16 bg-[#E8B34A] origin-center"
+          className="h-px w-10 sm:w-16 bg-[#e1f6fa] origin-center"
         />
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
           {dict.endOfStoriesTitle}
         </h3>
         <motion.span
           {...dividerVariant}
           aria-hidden="true"
-          className="h-px w-10 sm:w-16 bg-[#E8B34A] origin-center"
+          className="h-px w-10 sm:w-16 bg-[#e1f6fa] origin-center"
         />
       </div>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888]">
+      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577]">
         {dict.endOfStoriesDescription}
       </p>
     </motion.div>

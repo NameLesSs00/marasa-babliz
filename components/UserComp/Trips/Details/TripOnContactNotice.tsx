@@ -14,11 +14,11 @@ export default function TripOnContactNotice({
   dict,
 }: TripOnContactNoticeProps) {
   return (
-    <div className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E8B34A]/40 space-y-2.5">
-      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#013E51] text-white text-[11px] font-bold">
+    <div className="p-3.5 rounded-2xl bg-[#f7fcfd] border border-[#e1f6fa]/40 space-y-2.5">
+      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#102c4c] text-white text-[11px] font-bold">
         {dict.priceOnContact || "Price available on contact"}
       </span>
-      <p className="text-xs text-[#013E51]/85 leading-relaxed">
+      <p className="text-xs text-[#102c4c]/85 leading-relaxed">
         {dict.whatsappFullPriceNotice ||
           "Please contact us on WhatsApp to know the full price."}
       </p>

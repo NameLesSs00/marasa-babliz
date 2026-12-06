@@ -32,7 +32,7 @@ export default function DivingHeroBanner() {
           className="max-w-2xl"
         >
           {/* Eyebrow */}
-          <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.22em] text-[#E8B34A] uppercase block mb-1.5 sm:mb-2">
+          <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.22em] text-[#087ea5] uppercase block mb-1.5 sm:mb-2">
             {t.eyebrow}
           </span>
 

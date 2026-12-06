@@ -27,8 +27,8 @@ export default function CartGuestInputFields({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#013E51] mb-1">
-          <FiUser className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#102c4c] mb-1">
+          <FiUser className="w-3.5 h-3.5 text-[#087ea5]" />
           {t?.firstName || "First Name"} *
         </label>
         <input
@@ -38,13 +38,13 @@ export default function CartGuestInputFields({
           value={formData.firstName}
           onChange={onChange}
           placeholder="John"
-          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#013E51] focus:bg-white focus:border-[#013E51] outline-hidden transition-all"
+          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#102c4c] focus:bg-white focus:border-[#102c4c] outline-hidden transition-all"
         />
       </div>
 
       <div>
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#013E51] mb-1">
-          <FiUser className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#102c4c] mb-1">
+          <FiUser className="w-3.5 h-3.5 text-[#087ea5]" />
           {t?.lastName || "Last Name"} *
         </label>
         <input
@@ -54,13 +54,13 @@ export default function CartGuestInputFields({
           value={formData.lastName}
           onChange={onChange}
           placeholder="Doe"
-          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#013E51] focus:bg-white focus:border-[#013E51] outline-hidden transition-all"
+          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#102c4c] focus:bg-white focus:border-[#102c4c] outline-hidden transition-all"
         />
       </div>
 
       <div>
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#013E51] mb-1">
-          <FiMail className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#102c4c] mb-1">
+          <FiMail className="w-3.5 h-3.5 text-[#087ea5]" />
           {t?.email || "Email Address"} *
         </label>
         <input
@@ -70,13 +70,13 @@ export default function CartGuestInputFields({
           value={formData.email}
           onChange={onChange}
           placeholder="john.doe@example.com"
-          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#013E51] focus:bg-white focus:border-[#013E51] outline-hidden transition-all"
+          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#102c4c] focus:bg-white focus:border-[#102c4c] outline-hidden transition-all"
         />
       </div>
 
       <div>
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#013E51] mb-1">
-          <FiPhone className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#102c4c] mb-1">
+          <FiPhone className="w-3.5 h-3.5 text-[#087ea5]" />
           {t?.phone || "Phone / WhatsApp"} *
         </label>
         <input
@@ -86,13 +86,13 @@ export default function CartGuestInputFields({
           value={formData.phone}
           onChange={onChange}
           placeholder="+49 151 2345678"
-          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#013E51] focus:bg-white focus:border-[#013E51] outline-hidden transition-all"
+          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#102c4c] focus:bg-white focus:border-[#102c4c] outline-hidden transition-all"
         />
       </div>
 
       <div>
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#013E51] mb-1">
-          <FiGlobe className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#102c4c] mb-1">
+          <FiGlobe className="w-3.5 h-3.5 text-[#087ea5]" />
           {t?.nationality || "Nationality"} *
         </label>
         <input
@@ -102,13 +102,13 @@ export default function CartGuestInputFields({
           value={formData.nationality}
           onChange={onChange}
           placeholder="e.g. Swiss, German, British..."
-          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#013E51] focus:bg-white focus:border-[#013E51] outline-hidden transition-all"
+          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#102c4c] focus:bg-white focus:border-[#102c4c] outline-hidden transition-all"
         />
       </div>
 
       <div>
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#013E51] mb-1">
-          <FiHome className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#102c4c] mb-1">
+          <FiHome className="w-3.5 h-3.5 text-[#087ea5]" />
           {t?.hotelName || "Hotel / Resort Name (Pickup Location)"} *
         </label>
         <input
@@ -118,13 +118,13 @@ export default function CartGuestInputFields({
           value={formData.hotelName}
           onChange={onChange}
           placeholder="e.g. Steigenberger ALDAU Beach Hotel"
-          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#013E51] focus:bg-white focus:border-[#013E51] outline-hidden transition-all"
+          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#102c4c] focus:bg-white focus:border-[#102c4c] outline-hidden transition-all"
         />
       </div>
 
       <div className="sm:col-span-2">
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#013E51] mb-1">
-          <FiKey className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#102c4c] mb-1">
+          <FiKey className="w-3.5 h-3.5 text-[#087ea5]" />
           {t?.roomNo || "Room Number (Optional)"}
         </label>
         <input
@@ -133,7 +133,7 @@ export default function CartGuestInputFields({
           value={formData.roomNo}
           onChange={onChange}
           placeholder="e.g. 204"
-          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#013E51] focus:bg-white focus:border-[#013E51] outline-hidden transition-all"
+          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#102c4c] focus:bg-white focus:border-[#102c4c] outline-hidden transition-all"
         />
       </div>
     </div>

@@ -51,17 +51,17 @@ export default function FlightPassengersStep({
   };
 
   return (
-    <section className="bg-white rounded-[24px] p-6 sm:p-8 shadow-sm border border-[#E5DDD0] space-y-5">
+    <section className="bg-white rounded-[24px] p-6 sm:p-8 shadow-sm border border-[#dbe8ed] space-y-5">
       {/* Step Header */}
       <div className="flex items-start gap-3.5">
-        <span className="w-7 h-7 rounded-full bg-[#013E51] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+        <span className="w-7 h-7 rounded-full bg-[#102c4c] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
           3
         </span>
         <div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-tight">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#102c4c] leading-tight">
             {t.step3Title}
           </h2>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/65 mt-0.5">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#102c4c]/65 mt-0.5">
             {t.step3Subtitle}
           </p>
         </div>
@@ -69,7 +69,7 @@ export default function FlightPassengersStep({
 
       {/* Passenger Counter + Add Button */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF7F2] border border-[#E5DDD0] text-xs font-bold text-[#013E51]">
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f7fcfd] border border-[#dbe8ed] text-xs font-bold text-[#102c4c]">
           <FiUser className="w-3.5 h-3.5" />
           <span>
             {passengers.length}{" "}
@@ -82,7 +82,7 @@ export default function FlightPassengersStep({
         <button
           type="button"
           onClick={handleAddPassenger}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#102c4c] hover:bg-[#09395a] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           <FiPlus className="w-3.5 h-3.5" />
           <span>{t.addPassenger}</span>

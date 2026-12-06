@@ -37,10 +37,11 @@ export default function Navbar() {
   const navLinks: NavigationLink[] = [
     { key: "home", label: navDict.home, href: `/${locale}` },
     { key: "trips", label: navDict.trips, href: `/${locale}/trips` },
-    { key: "trip-types", label: navDict.tripTypes || "Experiences", href: `/${locale}/trip-types` },
-    { key: "destinations", label: navDict.destinations, href: `/${locale}/destinations` },
-    { key: "about", label: navDict.aboutUs, href: `/${locale}/about` },
-    { key: "contact", label: navDict.contactUs, href: `/${locale}/contact` },
+    { key: "trip-types", label: navDict.tripTypes || "Experiences", href: `/${locale}/experiences` },
+    { key: "ships", label: navDict.ships, href: `/${locale}/ships` },
+    { key: "destinations", label: navDict.destinations, href: `/${locale}/dive-sites` },
+    { key: "about", label: navDict.aboutUs, href: `/${locale}/our-story` },
+    { key: "contact", label: navDict.contactUs, href: `/${locale}/get-in-touch` },
   ];
 
   const isLinkActive = (href: string) =>
@@ -61,20 +62,20 @@ export default function Navbar() {
   return (
     <header className={headerClasses}>
       <div className="mx-auto flex h-[76px] w-[calc(100%_-_36px)] max-w-[1240px] items-center justify-between gap-5 border-b border-white/20 md:w-[calc(100%_-_56px)] lg:h-[92px] xl:w-[calc(100%_-_112px)]">
-        <Link href={`/${locale}`} aria-label="Egypt Travel Swiss home" className="shrink-0">
-          <Image src="/logo.png" alt="Egypt Travel Swiss" width={128} height={72} priority className="h-11 w-auto object-contain lg:h-14" />
+        <Link href={`/${locale}`} aria-label="Marsa Babliz home" className="shrink-0">
+          <Image src="/logo.png" alt="Marsa Babliz" width={128} height={72} priority className="h-11 w-auto object-contain lg:h-14" />
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 font-[family-name:var(--font-lato)] text-[14px] font-semibold lg:flex">
           {navLinks.map((link) => (
-            <Link key={link.key} href={link.href} className={`whitespace-nowrap transition-colors hover:text-[#FFAD3D] ${isLinkActive(link.href) ? "text-[#FFAD3D]" : "text-white"}`}>
+            <Link key={link.key} href={link.href} className={`whitespace-nowrap transition-colors hover:text-[#087ea5] ${isLinkActive(link.href) ? "text-[#087ea5]" : "text-white"}`}>
               {link.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href={`/${locale}/trips`} className="hidden min-h-11 items-center gap-2 rounded-full bg-[#FFAD3D] px-5 py-2.5 text-sm font-bold whitespace-nowrap text-[#122E43] transition hover:bg-[#F5C978] sm:inline-flex">
+          <Link href={`/${locale}/trips`} className="hidden min-h-11 items-center gap-2 rounded-full bg-[#e1f6fa] px-5 py-2.5 text-sm font-bold whitespace-nowrap text-[#122E43] transition hover:bg-[#c2e8ee] sm:inline-flex">
             <span>{navDict.bookNow || "Book a trip"}</span>
             <FiArrowRight className="h-4 w-4" />
           </Link>

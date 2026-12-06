@@ -56,18 +56,18 @@ export default function AdminSettingsPage() {
     >
       <div className="space-y-5">
         {/* Search Bar */}
-        <div className="bg-white rounded-2xl border border-[#013E51]/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white rounded-2xl border border-[#102c4c]/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
-            <FiSearch className="w-4 h-4 text-[#013E51]/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <FiSearch className="w-4 h-4 text-[#102c4c]/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by key or link..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm text-[#013E51] focus:outline-none focus:border-[#013E51]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm text-[#102c4c] focus:outline-none focus:border-[#102c4c]"
             />
           </div>
-          <span className="text-xs font-semibold text-[#013E51]/60">
+          <span className="text-xs font-semibold text-[#102c4c]/60">
             {filteredSettings.length}{" "}
             {filteredSettings.length === 1 ? "setting" : "settings"}
           </span>
@@ -75,7 +75,7 @@ export default function AdminSettingsPage() {
 
         {/* Loading State */}
         {isLoading && (
-          <div className="bg-white rounded-2xl border border-[#013E51]/10 p-6 space-y-3">
+          <div className="bg-white rounded-2xl border border-[#102c4c]/10 p-6 space-y-3">
             {[1, 2, 3, 4].map((idx) => (
               <div
                 key={idx}
@@ -94,7 +94,7 @@ export default function AdminSettingsPage() {
             <button
               type="button"
               onClick={() => refetch()}
-              className="px-4 py-2 rounded-xl bg-[#013E51] text-white text-sm font-semibold hover:bg-[#02526b] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#102c4c] text-white text-sm font-semibold hover:bg-[#0c5675] transition-colors cursor-pointer"
             >
               Try Again
             </button>
@@ -103,12 +103,12 @@ export default function AdminSettingsPage() {
 
         {/* Empty State */}
         {!isLoading && !isError && filteredSettings.length === 0 && (
-          <div className="bg-white rounded-2xl border border-[#013E51]/10 p-10 text-center space-y-2">
-            <FiLink className="w-8 h-8 text-[#013E51]/30 mx-auto" />
-            <p className="text-sm font-semibold text-[#013E51]">
+          <div className="bg-white rounded-2xl border border-[#102c4c]/10 p-10 text-center space-y-2">
+            <FiLink className="w-8 h-8 text-[#102c4c]/30 mx-auto" />
+            <p className="text-sm font-semibold text-[#102c4c]">
               No settings found
             </p>
-            <p className="text-xs text-[#013E51]/60">
+            <p className="text-xs text-[#102c4c]/60">
               {search
                 ? "Try clearing your search filter."
                 : "No pre-configured settings were returned by the backend."}
@@ -118,28 +118,29 @@ export default function AdminSettingsPage() {
 
         {/* Settings Table */}
         {!isLoading && !isError && filteredSettings.length > 0 && (
-          <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-2xs">
+          <div className="bg-white rounded-2xl border border-[#102c4c]/10 overflow-hidden shadow-2xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#FAF7F2] border-b border-[#013E51]/10 text-[11px] font-bold uppercase tracking-wider text-[#013E51]/70">
+                  <tr className="bg-[#f7fcfd] border-b border-[#102c4c]/10 text-[11px] font-bold uppercase tracking-wider text-[#102c4c]/70">
                     <th className="py-3.5 px-5">Key</th>
                     <th className="py-3.5 px-5">Value / Link</th>
                     <th className="py-3.5 px-5 whitespace-nowrap">Updated</th>
                     <th className="py-3.5 px-5 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#013E51]/8 text-sm">
+                <tbody className="divide-y divide-[#102c4c]/8 text-sm">
                   {filteredSettings.map((item) => {
-                    const trimmedVal = (item.value || "").trim();
+                    const rawValue = (item.value || "").trim();
+                    const trimmedVal = rawValue === "#" ? "" : rawValue;
                     const isUrl = isHttpUrl(trimmedVal);
 
                     return (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#FAF7F2]/60 transition-colors"
+                        className="hover:bg-[#f7fcfd]/60 transition-colors"
                       >
-                        <td className="py-3.5 px-5 font-mono font-semibold text-[#013E51] whitespace-nowrap">
+                        <td className="py-3.5 px-5 font-mono font-semibold text-[#102c4c] whitespace-nowrap">
                           {item.key}
                         </td>
                         <td className="py-3.5 px-5 max-w-md">
@@ -149,7 +150,7 @@ export default function AdminSettingsPage() {
                                 href={trimmedVal}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-[#013E51] hover:text-[#E8B34A] underline-offset-2 hover:underline break-all"
+                                className="inline-flex items-center gap-1.5 text-[#102c4c] hover:text-[#087ea5] underline-offset-2 hover:underline break-all"
                               >
                                 <span className="truncate max-w-[360px]">
                                   {trimmedVal}
@@ -157,24 +158,24 @@ export default function AdminSettingsPage() {
                                 <FiExternalLink className="w-3.5 h-3.5 shrink-0" />
                               </a>
                             ) : (
-                              <span className="text-[#013E51]/85 break-all">
+                              <span className="text-[#102c4c]/85 break-all">
                                 {trimmedVal}
                               </span>
                             )
                           ) : (
-                            <span className="text-xs italic text-[#013E51]/40">
+                            <span className="text-xs italic text-[#102c4c]/40">
                               Not set
                             </span>
                           )}
                         </td>
-                        <td className="py-3.5 px-5 text-xs text-[#013E51]/60 whitespace-nowrap">
+                        <td className="py-3.5 px-5 text-xs text-[#102c4c]/60 whitespace-nowrap">
                           {formatDate(item.updatedAt || item.createdAt)}
                         </td>
                         <td className="py-3.5 px-5 text-right whitespace-nowrap">
                           <button
                             type="button"
                             onClick={() => setEditingSetting(item)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#013E51]/8 hover:bg-[#013E51] text-[#013E51] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#102c4c]/8 hover:bg-[#102c4c] text-[#102c4c] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                           >
                             <FiEdit2 className="w-3.5 h-3.5" />
                             <span>Edit</span>

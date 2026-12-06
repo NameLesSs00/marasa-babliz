@@ -50,7 +50,7 @@ export default function FaqHero({
           {...fadeUp(0)}
           className="mb-[15px] inline-flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#b5e8e4]"
         >
-          <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+          <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
           <span>{dict.eyebrow}</span>
         </motion.p>
 
@@ -84,7 +84,7 @@ export default function FaqHero({
       >
         <path
           d="M0 40 C240 96 480 0 720 44 C960 88 1200 12 1440 52 L1440 96 L0 96 Z"
-          fill="#fff6e8"
+          fill="#f1fafb"
         />
       </svg>
     </section>

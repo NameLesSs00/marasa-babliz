@@ -19,14 +19,14 @@ export default function BlogSectionItem({
     <section className="mb-10 sm:mb-14">
       {/* Section title */}
       {section.title && (
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] leading-snug mb-3.5">
+        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] leading-snug mb-3.5">
           {section.title}
         </h2>
       )}
 
       {/* Section content */}
       {section.content && (
-        <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] text-[#374151] leading-[1.85] whitespace-pre-line mb-5">
+        <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] text-[#102c4c] leading-[1.85] whitespace-pre-line mb-5">
           {section.content}
         </p>
       )}

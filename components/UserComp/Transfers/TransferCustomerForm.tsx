@@ -43,13 +43,13 @@ export default function TransferCustomerForm({
   ];
 
   return (
-    <div className="w-full bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.06)] border border-[#013E51]/10">
+    <div className="w-full bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.06)] border border-[#102c4c]/10">
       {/* Step Header */}
       <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-gray-100">
-        <span className="w-7 h-7 rounded-full bg-[#013E51] text-[#E8B34A] flex items-center justify-center font-mono text-xs font-bold">
+        <span className="w-7 h-7 rounded-full bg-[#102c4c] text-[#e1f6fa] flex items-center justify-center font-mono text-xs font-bold">
           4
         </span>
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c]">
           {t.heading}
         </h2>
       </div>
@@ -58,8 +58,8 @@ export default function TransferCustomerForm({
         {/* Name & Email */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-              {t.fullName} <span className="text-[#E8B34A]">*</span>
+            <label className="block text-xs sm:text-sm font-semibold text-[#102c4c]">
+              {t.fullName} <span className="text-[#087ea5]">*</span>
             </label>
             <div className="relative">
               <input
@@ -68,15 +68,15 @@ export default function TransferCustomerForm({
                 value={name}
                 onChange={(e) => onNameChange(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#f7fcfd] text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
               />
-              <FiUser className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <FiUser className="w-4 h-4 text-[#4c6577] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-              {t.email} <span className="text-[#E8B34A]">*</span>
+            <label className="block text-xs sm:text-sm font-semibold text-[#102c4c]">
+              {t.email} <span className="text-[#087ea5]">*</span>
             </label>
             <div className="relative">
               <input
@@ -85,9 +85,9 @@ export default function TransferCustomerForm({
                 value={email}
                 onChange={(e) => onEmailChange(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#f7fcfd] text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
               />
-              <FiMail className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <FiMail className="w-4 h-4 text-[#4c6577] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
         </div>
@@ -95,8 +95,8 @@ export default function TransferCustomerForm({
         {/* Preferred Contact & Phone with Country Code */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-              {t.preferredContact} <span className="text-[#E8B34A]">*</span>
+            <label className="block text-xs sm:text-sm font-semibold text-[#102c4c]">
+              {t.preferredContact} <span className="text-[#087ea5]">*</span>
             </label>
             <div className="relative">
               <select
@@ -106,7 +106,7 @@ export default function TransferCustomerForm({
                     Number(e.target.value) as TransferCommunicationMethodEnum
                   )
                 }
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-sm text-[#013E51] font-medium focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51] cursor-pointer"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#f7fcfd] text-sm text-[#102c4c] font-medium focus:outline-hidden focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c] cursor-pointer"
               >
                 {methods.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -114,19 +114,19 @@ export default function TransferCustomerForm({
                   </option>
                 ))}
               </select>
-              <FiMessageCircle className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <FiMessageCircle className="w-4 h-4 text-[#4c6577] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-              {t.phone} <span className="text-[#E8B34A]">*</span>
+            <label className="block text-xs sm:text-sm font-semibold text-[#102c4c]">
+              {t.phone} <span className="text-[#087ea5]">*</span>
             </label>
             <div className="flex gap-2">
               <select
                 value={countryTransferId}
                 onChange={(e) => onCountryChange(Number(e.target.value))}
-                className="w-36 sm:w-44 px-3 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-xs sm:text-sm text-[#013E51] font-medium focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51] cursor-pointer shrink-0 truncate"
+                className="w-36 sm:w-44 px-3 py-3 rounded-xl border border-gray-200 bg-[#f7fcfd] text-xs sm:text-sm text-[#102c4c] font-medium focus:outline-hidden focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c] cursor-pointer shrink-0 truncate"
                 title="Country Phone Code"
               >
                 {countries.map((c) => (
@@ -143,9 +143,9 @@ export default function TransferCustomerForm({
                   value={phone}
                   onChange={(e) => onPhoneChange(e.target.value)}
                   required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#f7fcfd] text-sm text-[#102c4c] font-medium placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#102c4c]/20 focus:border-[#102c4c]"
                 />
-                <FiPhone className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <FiPhone className="w-4 h-4 text-[#4c6577] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </div>
           </div>

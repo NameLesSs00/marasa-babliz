@@ -25,11 +25,11 @@ export default function ReviewCard({
 
   return (
     <article
-      className={`flex min-h-[300px] flex-col self-stretch rounded-[20px] border border-[#f5e5cc] bg-[#fffaf1] p-7 shadow-[0_7px_20px_rgba(117,85,22,0.04)] even:border-[#d8edf2] even:bg-[#eef9fc] sm:p-8 ${widthClassName}`}
+      className={`flex min-h-[300px] flex-col self-stretch rounded-[20px] border border-[#dbe8ed] bg-[#f7fcfd] p-7 shadow-[0_7px_20px_rgba(16,44,76,0.04)] even:border-[#d8edf2] even:bg-[#eef9fc] sm:p-8 ${widthClassName}`}
     >
       <div
         role="img"
-        className="mb-4 flex items-center gap-1 text-[#e8910c]"
+        className="mb-4 flex items-center gap-1 text-[#087ea5]"
         aria-label={`${review.rate} out of 5 stars`}
       >
         {Array.from({ length: 5 }, (_, index) => (

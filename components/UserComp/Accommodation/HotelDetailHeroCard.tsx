@@ -64,10 +64,10 @@ export default function HotelDetailHeroCard({
     <section className="w-full space-y-4">
       {/* Breadcrumb & Superheading */}
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-[#888888] font-[family-name:var(--font-lato)]">
+        <div className="flex items-center gap-2 text-xs sm:text-sm text-[#4c6577] font-[family-name:var(--font-lato)]">
           <Link
             href={backHref}
-            className="hover:text-[#013E51] transition-colors inline-flex items-center gap-1.5"
+            className="hover:text-[#102c4c] transition-colors inline-flex items-center gap-1.5"
           >
             <FiArrowLeft className="w-3.5 h-3.5" />
             <span>{t.breadcrumbAccommodation}</span>
@@ -75,30 +75,30 @@ export default function HotelDetailHeroCard({
           <span>/</span>
           <span>{t.breadcrumbCategory}</span>
           <span>/</span>
-          <span className="text-[#013E51] font-semibold truncate max-w-[200px] sm:max-w-none">
+          <span className="text-[#102c4c] font-semibold truncate max-w-[200px] sm:max-w-none">
             {hotel.name}
           </span>
         </div>
-        <p className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl text-[#013E51] italic tracking-wide">
+        <p className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl text-[#102c4c] italic tracking-wide">
           {t.heroSubtitle}
         </p>
       </div>
 
       {/* Main Presentation Card */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#013E51]/10 space-y-6">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#102c4c]/10 space-y-6">
         {/* Title, Rating & Top CTA Row */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
-            <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#013E51] leading-tight">
+            <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102c4c] leading-tight">
               {hotel.name}
             </h1>
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1 text-[#E8B34A]">
+              <div className="flex items-center gap-1 text-[#087ea5]">
                 {Array.from({ length: starCount }).map((_, i) => (
                   <FaStar key={i} className="w-3.5 h-3.5 fill-current" />
                 ))}
               </div>
-              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#19B8A5] font-[family-name:var(--font-lato)]">
+              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1692a4] font-[family-name:var(--font-lato)]">
                 <FaMapMarkerAlt className="w-3.5 h-3.5 shrink-0" />
                 <span>{hotel.location}</span>
               </div>
@@ -108,7 +108,7 @@ export default function HotelDetailHeroCard({
           <button
             type="button"
             onClick={scrollToBooking}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] text-sm font-semibold hover:bg-[#024f67] transition-colors shadow-xs cursor-pointer self-start md:self-auto shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#102c4c] text-white font-[family-name:var(--font-lato)] text-sm font-semibold hover:bg-[#0c5675] transition-colors shadow-xs cursor-pointer self-start md:self-auto shrink-0"
           >
             <span>{t.selectRoomAndBook}</span>
             <span>&darr;</span>
@@ -150,7 +150,7 @@ export default function HotelDetailHeroCard({
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous photo"
-                    className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#013E51] flex items-center justify-center backdrop-blur-xs transition-all shadow-md z-10 cursor-pointer"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#102c4c] flex items-center justify-center backdrop-blur-xs transition-all shadow-md z-10 cursor-pointer"
                   >
                     <FiChevronLeft className="w-5 h-5" />
                   </button>
@@ -158,7 +158,7 @@ export default function HotelDetailHeroCard({
                     type="button"
                     onClick={handleNext}
                     aria-label="Next photo"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#013E51] flex items-center justify-center backdrop-blur-xs transition-all shadow-md z-10 cursor-pointer"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#102c4c] flex items-center justify-center backdrop-blur-xs transition-all shadow-md z-10 cursor-pointer"
                   >
                     <FiChevronRight className="w-5 h-5" />
                   </button>
@@ -167,7 +167,7 @@ export default function HotelDetailHeroCard({
 
               {/* Counter Pill */}
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-semibold">
-                <FaCamera className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FaCamera className="w-3.5 h-3.5 text-[#087ea5]" />
                 <span>
                   {heroIndex + 1}/{images.length}
                 </span>
@@ -214,7 +214,7 @@ export default function HotelDetailHeroCard({
                   onDoubleClick={() => openViewerAt(idx)}
                   className={`relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                     heroIndex === idx
-                      ? "border-[#013E51] scale-102 shadow-md ring-2 ring-[#E8B34A]/50"
+                      ? "border-[#102c4c] scale-102 shadow-md ring-2 ring-[#e1f6fa]/50"
                       : "border-transparent opacity-70 hover:opacity-100"
                   }`}
                   aria-label={`View photo ${idx + 1}`}

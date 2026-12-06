@@ -71,7 +71,7 @@ export default function GallerySection() {
         >
           <div className="max-w-[760px]">
             <p className="mb-[15px] flex items-center gap-[10px] text-xs font-extrabold uppercase tracking-[0.15em] text-[#8de4ed]">
-              <span className="inline-block h-[2px] w-6 rounded-[3px] bg-[#ffad3d]" />
+              <span className="inline-block h-[2px] w-6 rounded-[3px] bg-[#e1f6fa]" />
               <span>{copy.eyebrow}</span>
             </p>
             <h2
@@ -214,7 +214,7 @@ function GallerySkeleton({ label }: { label: string }) {
         aria-hidden="true"
         className="grid items-center gap-[25px] min-[651px]:grid-cols-[1.15fr_0.85fr] min-[651px]:gap-8"
       >
-        <div className="animate-pulse rounded-lg bg-[#fffdf6]/15 p-[11px]">
+        <div className="animate-pulse rounded-lg bg-[#f7fcfd]/15 p-[11px]">
           <div className="h-[300px] rounded-[3px] bg-white/10 min-[651px]:h-[380px] min-[951px]:h-[485px]" />
           <div className="h-[70px]" />
         </div>
@@ -222,7 +222,7 @@ function GallerySkeleton({ label }: { label: string }) {
           {[0, 1, 2].map((item) => (
             <div
               key={item}
-              className={`animate-pulse rounded-[7px] bg-[#fffdf6]/15 p-2 ${
+              className={`animate-pulse rounded-[7px] bg-[#f7fcfd]/15 p-2 ${
                 item === 0 ? "col-span-2" : ""
               }`}
             >

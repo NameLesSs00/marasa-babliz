@@ -19,7 +19,7 @@ export default function BlogSection() {
   return (
     <section
       id="blog"
-      className="relative w-full overflow-hidden bg-[#fff6e8] py-16 sm:py-20 lg:py-[100px]"
+      className="relative w-full overflow-hidden bg-[#f1fafb] py-16 sm:py-20 lg:py-[100px]"
       style={{ fontFamily: '"Segoe UI", Arial, sans-serif' }}
     >
       {/* Offset Corner Background Icons */}
@@ -31,14 +31,14 @@ export default function BlogSection() {
       <LuCompass
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087da5]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087ea5]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
       />
 
       <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">
         <div className="mb-8 flex flex-col justify-between gap-6 sm:mb-11 sm:flex-row sm:items-end">
           <div className="max-w-[760px]">
-            <p className="mb-[15px] flex items-center gap-[10px] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087fa5]">
-              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+            <p className="mb-[15px] flex items-center gap-[10px] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
+              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
               <span>{copy.eyebrow}</span>
             </p>
             <h2
@@ -53,7 +53,7 @@ export default function BlogSection() {
           </div>
 
           <Link
-            href={`/${locale}/blog`}
+            href={`/${locale}/journal`}
             className="hidden min-h-[48px] shrink-0 items-center justify-center gap-3 self-start rounded-full border border-[#b5d5e0] bg-white/50 px-6 py-3 text-[15px] font-bold text-[#076b8b] transition hover:bg-white sm:inline-flex sm:self-auto"
           >
             <span>{copy.readAll}</span>
@@ -121,7 +121,7 @@ export default function BlogSection() {
 
         <div className="mt-8 sm:hidden">
           <Link
-            href={`/${locale}/blog`}
+            href={`/${locale}/journal`}
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#b5d5e0] bg-white/50 px-7 py-3.5 text-[15px] font-bold text-[#076b8b] transition hover:bg-white"
           >
             <span>{copy.readAll}</span>

@@ -12,18 +12,18 @@ export default function TransferGridSection() {
   };
 
   return (
-    <section id="inquiry" className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-24">
+    <section id="inquiry" className="w-full bg-[#f1fafb] py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
-            <span className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#E8B34A] mb-2 sm:mb-3">
+            <span className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#087ea5] mb-2 sm:mb-3">
               Transfers
             </span>
-            <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#013E51] tracking-wide leading-tight mb-2 sm:mb-3">
+            <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#102c4c] tracking-wide leading-tight mb-2 sm:mb-3">
               Comfortable Airport &amp; Private Transfers
             </h2>
-            <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#013E51] font-normal max-w-xl">
+            <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#102c4c] font-normal max-w-xl">
               Arrive relaxed. Licensed drivers, modern air-conditioned vehicles
               and fixed prices from airport pickups to inter-city rides.
             </p>
@@ -32,7 +32,7 @@ export default function TransferGridSection() {
           <button
             type="button"
             onClick={handleInquiryService}
-            className="self-start sm:self-auto border border-[#013E51] text-[#013E51] hover:bg-[#013E51] hover:text-[#F7EDE1] rounded-full px-7 py-3 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer group"
+            className="self-start sm:self-auto border border-[#102c4c] text-[#102c4c] hover:bg-[#102c4c] hover:text-[#f1fafb] rounded-full px-7 py-3 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer group"
           >
             Inquiry Service
           </button>

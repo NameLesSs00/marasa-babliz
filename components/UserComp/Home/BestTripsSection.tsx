@@ -100,12 +100,12 @@ export default function BestTripsSection() {
       <LuAnchor
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087da5]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087ea5]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
       />
       <LuShell
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -right-4 -bottom-4 z-0 hidden h-32 w-32 rotate-12 select-none text-[#087da5]/12 sm:right-8 sm:bottom-2 sm:block sm:h-40 sm:w-40"
+        className="pointer-events-none absolute -right-4 -bottom-4 z-0 hidden h-32 w-32 rotate-12 select-none text-[#087ea5]/12 sm:right-8 sm:bottom-2 sm:block sm:h-40 sm:w-40"
       />
 
       <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">
@@ -118,8 +118,8 @@ export default function BestTripsSection() {
           className="mb-8 flex flex-col justify-between gap-6 sm:mb-10 sm:flex-row sm:items-end"
         >
           <div className="max-w-[760px]">
-            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087fa5]">
-              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
+              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
               <span>{t.eyebrow}</span>
             </p>
             <h2 className="font-[family-name:var(--font-lato)] text-[35px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#102c4c] sm:text-[42px] lg:text-[49px]">
@@ -152,8 +152,8 @@ export default function BestTripsSection() {
               onClick={() => setActiveFilter("all")}
               className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border px-[22px] py-2.5 font-[family-name:var(--font-lato)] text-sm font-semibold leading-none whitespace-nowrap transition ${
                 activeFilter === "all"
-                  ? "border-[#087da5] bg-[#087da5] text-white shadow-xs"
-                  : "border-[#cedcdb] bg-white text-[#35545b] hover:border-[#087da5] hover:text-[#087da5]"
+                  ? "border-[#087ea5] bg-[#087ea5] text-white shadow-xs"
+                  : "border-[#cedcdb] bg-white text-[#35545b] hover:border-[#087ea5] hover:text-[#087ea5]"
               }`}
             >
               {t.allTrips}
@@ -167,8 +167,8 @@ export default function BestTripsSection() {
                 onClick={() => setActiveFilter(option)}
                 className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border px-[22px] py-2.5 font-[family-name:var(--font-lato)] text-sm font-semibold leading-none whitespace-nowrap transition ${
                   activeFilter === option
-                    ? "border-[#087da5] bg-[#087da5] text-white shadow-xs"
-                    : "border-[#cedcdb] bg-white text-[#35545b] hover:border-[#087da5] hover:text-[#087da5]"
+                    ? "border-[#087ea5] bg-[#087ea5] text-white shadow-xs"
+                    : "border-[#cedcdb] bg-white text-[#35545b] hover:border-[#087ea5] hover:text-[#087ea5]"
                 }`}
               >
                 {option}

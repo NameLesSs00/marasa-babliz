@@ -26,7 +26,7 @@ export default function TransferHeroBanner() {
       {/* Dark Ocean Gradient Overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#01232e]/85 via-[#013547]/50 to-[#013547]/10"
+        className="absolute inset-0 bg-gradient-to-r from-[#09395a]/85 via-[#09395a]/50 to-[#09395a]/10"
       />
 
       {/* Hero Content Area */}
@@ -38,7 +38,7 @@ export default function TransferHeroBanner() {
           className="max-w-2xl"
         >
           {/* Eyebrow */}
-          <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.22em] text-[#E8B34A] uppercase block mb-1.5 sm:mb-2">
+          <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.22em] text-[#087ea5] uppercase block mb-1.5 sm:mb-2">
             {t.eyebrow}
           </span>
 

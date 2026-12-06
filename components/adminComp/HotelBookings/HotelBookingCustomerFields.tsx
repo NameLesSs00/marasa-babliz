@@ -47,7 +47,7 @@ export default function HotelBookingCustomerFields({
     <div className="space-y-4 font-[family-name:var(--font-lato)]">
       {/* Property & Stay */}
       <div className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
           Resort & Stay Details
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -59,7 +59,7 @@ export default function HotelBookingCustomerFields({
               required
               value={hotelId || ""}
               onChange={(e) => setHotelId(Number(e.target.value))}
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c] bg-white cursor-pointer"
             >
               <option value="">Choose a property...</option>
               {hotels.map((h) => (
@@ -80,7 +80,7 @@ export default function HotelBookingCustomerFields({
               min={tomorrowStr}
               value={bookingDate}
               onChange={(e) => setBookingDate(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c] bg-white cursor-pointer"
             />
           </div>
 
@@ -94,7 +94,7 @@ export default function HotelBookingCustomerFields({
               required
               value={nightsCount}
               onChange={(e) => setNightsCount(Math.max(1, Number(e.target.value) || 1))}
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c] bg-white"
             />
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function HotelBookingCustomerFields({
 
       {/* Guest Information */}
       <div className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
           Guest Information
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -116,7 +116,7 @@ export default function HotelBookingCustomerFields({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. John Doe"
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c]"
             />
           </div>
 
@@ -130,7 +130,7 @@ export default function HotelBookingCustomerFields({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="guest@example.com"
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c]"
             />
           </div>
 
@@ -144,7 +144,7 @@ export default function HotelBookingCustomerFields({
               value={whatsApp}
               onChange={(e) => setWhatsApp(e.target.value.replace(/\s+/g, ""))}
               placeholder="+20123456789"
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c]"
             />
           </div>
 
@@ -158,18 +158,18 @@ export default function HotelBookingCustomerFields({
               value={nationality}
               onChange={(e) => setNationality(e.target.value)}
               placeholder="e.g. Swiss, German, Egyptian"
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#102c4c]"
             />
           </div>
         </div>
       </div>
 
       {/* Auto-Calculated Guest Totals Banner */}
-      <div className="bg-[#FAF7F2] p-3 rounded-xl border border-[#013E51]/10 text-xs text-[#013E51] flex items-center justify-between">
+      <div className="bg-[#f7fcfd] p-3 rounded-xl border border-[#102c4c]/10 text-xs text-[#102c4c] flex items-center justify-between">
         <span className="font-semibold text-gray-600">
           Total Guests (Auto-calculated from rooms):
         </span>
-        <span className="font-extrabold text-[#013E51]">
+        <span className="font-extrabold text-[#102c4c]">
           {totalAdults} Adults &bull; {totalChildren} Children &bull; {totalInfants} Infants
         </span>
       </div>

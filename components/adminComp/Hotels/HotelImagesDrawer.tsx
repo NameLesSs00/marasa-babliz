@@ -134,12 +134,12 @@ export default function HotelImagesDrawer({
       footer={
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs text-gray-500 font-medium">
-            Total Photos: <strong className="text-[#013E51]">{images.length}</strong>
+            Total Photos: <strong className="text-[#102c4c]">{images.length}</strong>
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#087ea5] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
           >
             Done
           </button>
@@ -148,13 +148,13 @@ export default function HotelImagesDrawer({
     >
       <div className="space-y-6">
         {/* Instant Upload Bar */}
-        <div className="p-4 sm:p-5 rounded-2xl border border-dashed border-[#013E51]/25 bg-[#FAF7F2]/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 rounded-2xl border border-dashed border-[#102c4c]/25 bg-[#f7fcfd]/60 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51] text-[#E8B34A] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#102c4c] text-[#e1f6fa] flex items-center justify-center shrink-0">
               <FiImage className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-bold text-[#013E51]">
+              <h4 className="text-xs sm:text-sm font-bold text-[#102c4c]">
                 Upload Resort Photos
               </h4>
               <p className="text-[11px] text-gray-500 mt-0.5">
@@ -175,18 +175,18 @@ export default function HotelImagesDrawer({
             />
             <label
               htmlFor="hotel-gallery-upload-input"
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102c4c] hover:bg-[#087ea5] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer ${
                 isUploading ? "opacity-60 cursor-not-allowed pointer-events-none" : ""
               }`}
             >
               {isUploading ? (
                 <>
-                  <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                  <FiLoader className="w-4 h-4 animate-spin text-[#087ea5]" />
                   <span>Uploading...</span>
                 </>
               ) : (
                 <>
-                  <FiUploadCloud className="w-4 h-4 text-[#E8B34A]" />
+                  <FiUploadCloud className="w-4 h-4 text-[#087ea5]" />
                   <span>Add Photos</span>
                 </>
               )}
@@ -197,8 +197,8 @@ export default function HotelImagesDrawer({
         {/* Gallery Grid */}
         {imagesQuery.isLoading ? (
           <div className="py-20 text-center">
-            <FiLoader className="w-6 h-6 animate-spin text-[#013E51] mx-auto mb-2" />
-            <span className="text-xs font-semibold text-[#013E51]">
+            <FiLoader className="w-6 h-6 animate-spin text-[#102c4c] mx-auto mb-2" />
+            <span className="text-xs font-semibold text-[#102c4c]">
               Loading resort photos...
             </span>
           </div>
@@ -207,7 +207,7 @@ export default function HotelImagesDrawer({
             <div className="w-12 h-12 rounded-2xl bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-2">
               <FiImage className="w-6 h-6" />
             </div>
-            <p className="text-xs sm:text-sm font-bold text-[#013E51]">
+            <p className="text-xs sm:text-sm font-bold text-[#102c4c]">
               No Photos Added Yet
             </p>
             <p className="text-[11px] text-gray-400 mt-1">

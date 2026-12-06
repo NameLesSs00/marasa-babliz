@@ -84,7 +84,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${lato.variable}`}>
-      <body className="font-sans antialiased min-h-screen text-[#013E51] bg-white">
+      <body className="font-sans antialiased min-h-screen text-[#102c4c] bg-white">
         <QueryProvider>
           <ScrollToTop />
           {children}

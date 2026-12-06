@@ -33,7 +33,7 @@ export default function DivingCoursesPage() {
   }, [data]);
 
   return (
-    <div className="w-full min-h-screen bg-[#F7EDE1] text-[#013E51] font-[family-name:var(--font-lato)]">
+    <div className="w-full min-h-screen bg-[#f1fafb] text-[#102c4c] font-[family-name:var(--font-lato)]">
       {/* 1. Hero Banner */}
       <DivingHeroBanner />
 
@@ -48,20 +48,20 @@ export default function DivingCoursesPage() {
             transition={{ duration: 0.42, ease: BRAND_EASE }}
             className="text-center mb-10 sm:mb-14"
           >
-            <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.25em] text-[#888888] uppercase block mb-3">
+            <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.25em] text-[#4c6577] uppercase block mb-3">
               {g.eyebrow}
             </span>
             <div className="flex items-center justify-center gap-4 sm:gap-6">
               <span
                 aria-hidden="true"
-                className="h-px w-12 sm:w-24 bg-[#E8B34A]"
+                className="h-px w-12 sm:w-24 bg-[#e1f6fa]"
               />
-              <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-normal text-[#013E51]">
+              <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-normal text-[#102c4c]">
                 {g.heading}
               </h2>
               <span
                 aria-hidden="true"
-                className="h-px w-12 sm:w-24 bg-[#E8B34A]"
+                className="h-px w-12 sm:w-24 bg-[#e1f6fa]"
               />
             </div>
           </motion.div>
@@ -84,17 +84,17 @@ export default function DivingCoursesPage() {
               <div className="w-12 h-12 rounded-full bg-red-50 text-red-500 mx-auto flex items-center justify-center mb-4">
                 <FiAlertCircle className="w-6 h-6" />
               </div>
-              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51] mb-2">
+              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c] mb-2">
                 {g.errorTitle}
               </h3>
-              <p className="text-sm text-[#888888] mb-6">
+              <p className="text-sm text-[#4c6577] mb-6">
                 {g.errorDesc}
               </p>
               <button
                 type="button"
                 onClick={() => refetch()}
                 disabled={isFetching}
-                className="inline-flex items-center gap-2 bg-[#013E51] text-white px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-[#024f67] transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-2 bg-[#102c4c] text-white px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-[#0c5675] transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
               >
                 <FiRefreshCw
                   className={`w-3.5 h-3.5 ${isFetching ? "animate-spin" : ""}`}
@@ -115,12 +115,12 @@ export default function DivingCoursesPage() {
               initial={shouldReduce ? undefined : { opacity: 0, scale: 0.96 }}
               animate={shouldReduce ? undefined : { opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, ease: BRAND_EASE }}
-              className="text-center py-16 bg-white rounded-3xl border border-[#888888]/20 shadow-sm p-8 max-w-xl mx-auto"
+              className="text-center py-16 bg-white rounded-3xl border border-[#4c6577]/20 shadow-sm p-8 max-w-xl mx-auto"
             >
-              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51] mb-2">
+              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c] mb-2">
                 {g.emptyTitle}
               </h3>
-              <p className="text-sm text-[#888888]">
+              <p className="text-sm text-[#4c6577]">
                 {g.emptyDesc}
               </p>
             </motion.div>

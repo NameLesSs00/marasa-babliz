@@ -78,9 +78,9 @@ export default function CartPromoCodeSection({
 
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs font-bold text-[#013E51]">
+      <label className="block text-xs font-bold text-[#102c4c]">
         <span className="flex items-center gap-1.5">
-          <FiTag className="text-[#E8B34A]" />
+          <FiTag className="text-[#087ea5]" />
           {t?.promoCode || "Promo Code"}
         </span>
       </label>
@@ -96,13 +96,13 @@ export default function CartPromoCodeSection({
             }
           }}
           placeholder={t?.enterPromoCode || "Enter promo code"}
-          className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-[#F8F9FA] text-xs text-slate-800 placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#013E51] focus:border-[#013E51] transition-all"
+          className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-[#F8F9FA] text-xs text-slate-800 placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#102c4c] focus:border-[#102c4c] transition-all"
         />
         <button
           type="button"
           onClick={() => handleApply()}
           disabled={!code.trim() || isLoading}
-          className="px-4 py-2 rounded-xl bg-[#013E51] hover:bg-[#024f67] disabled:opacity-40 text-white font-bold text-xs transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] disabled:opacity-40 text-white font-bold text-xs transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
         >
           {isLoading ? (
             <FiLoader className="w-3.5 h-3.5 animate-spin" />

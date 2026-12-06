@@ -20,14 +20,16 @@ export async function getTripTypes(
     "EN";
 
   const fetchPage = async (pageNumber?: number, pageSize?: number) => {
-    const queryParams: Record<string, number> = {};
+    const queryParams: Record<string, number | boolean> = {
+      isDeleted: params?.isDeleted ?? false,
+    };
     if (pageNumber) queryParams.PageNumber = pageNumber;
     if (pageSize) queryParams.PageSize = pageSize;
 
     const response = await apiClient.get<ApiResponse<TripTypeItem[]>>(
       "/api/TripTypes",
       {
-        params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+        params: queryParams,
         headers: {
           "Accept-Language": language,
         },
@@ -179,4 +181,8 @@ export async function updateTripType(
 
 export async function deleteTripType(id: number): Promise<void> {
   await apiClient.delete<ApiResponse<string>>(`/api/TripTypes/${id}`);
+}
+
+export async function restoreTripType(id: number): Promise<void> {
+  await apiClient.put<ApiResponse<string>>(`/api/TripTypes/${id}/restore`);
 }

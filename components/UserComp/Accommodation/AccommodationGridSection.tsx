@@ -55,26 +55,26 @@ export default function AccommodationGridSection() {
   });
 
   return (
-    <section id="inquiry" className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-24">
+    <section id="inquiry" className="w-full bg-[#f1fafb] py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
             <motion.span
               {...sectionHeaderVariant(0)}
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#013E51] mb-2 sm:mb-3"
+              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#102c4c] mb-2 sm:mb-3"
             >
               {dict.accommodation.grid.eyebrow}
             </motion.span>
             <motion.h2
               {...sectionHeaderVariant(0.1)}
-              className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#013E51] tracking-wide leading-tight mb-2 sm:mb-3"
+              className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#102c4c] tracking-wide leading-tight mb-2 sm:mb-3"
             >
               {dict.accommodation.grid.heading}
             </motion.h2>
             <motion.p
               {...sectionHeaderVariant(0.2)}
-              className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#013E51]/80 font-normal max-w-xl"
+              className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#102c4c]/80 font-normal max-w-xl"
             >
               {dict.accommodation.grid.description}
             </motion.p>
@@ -82,16 +82,16 @@ export default function AccommodationGridSection() {
 
           {/* Active Filter Pill Badge */}
           {hasActiveFilters && (
-            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-[#013E51]/20 shadow-xs text-xs font-semibold text-[#013E51]">
+            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-[#102c4c]/20 shadow-xs text-xs font-semibold text-[#102c4c]">
               <span>Filter:</span>
-              {qParam && <span className="bg-[#FAF7F2] px-2 py-0.5 rounded-md">&quot;{qParam}&quot;</span>}
+              {qParam && <span className="bg-[#f7fcfd] px-2 py-0.5 rounded-md">&quot;{qParam}&quot;</span>}
               {rateParam !== undefined && (
-                <span className="bg-[#FAF7F2] px-2 py-0.5 rounded-md">{rateParam} Stars</span>
+                <span className="bg-[#f7fcfd] px-2 py-0.5 rounded-md">{rateParam} Stars</span>
               )}
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="text-[#013E51]/60 hover:text-[#013E51] ml-1 cursor-pointer flex items-center gap-1"
+                className="text-[#102c4c]/60 hover:text-[#102c4c] ml-1 cursor-pointer flex items-center gap-1"
               >
                 <FiX className="w-3.5 h-3.5" />
                 <span>Clear</span>

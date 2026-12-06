@@ -99,7 +99,7 @@ export function EmptyState({ dict, locale }: EmptyStateProps) {
       {...containerVariant}
       className="rounded-[22px] border border-[#dbe8ed] bg-white p-12 text-center shadow-sm sm:p-16"
     >
-      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e6f9fb] text-[#087da5]">
+      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e6f9fb] text-[#087ea5]">
         <FiHelpCircle className="h-8 w-8" />
       </div>
       <h2 className="font-[family-name:var(--font-lato)] text-2xl font-bold text-[#102c4c] sm:text-3xl">
@@ -109,8 +109,8 @@ export function EmptyState({ dict, locale }: EmptyStateProps) {
         {dict.emptyDescription}
       </p>
       <Link
-        href={`/${locale}/contact`}
-        className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#087da5] px-7 py-3 font-[family-name:var(--font-lato)] text-sm font-bold text-white transition hover:brightness-95"
+        href={`/${locale}/get-in-touch`}
+        className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#087ea5] px-7 py-3 font-[family-name:var(--font-lato)] text-sm font-bold text-white transition hover:brightness-95"
       >
         {dict.contactSupport}
       </Link>
@@ -132,7 +132,7 @@ export function NoResultsState({ dict }: NoResultsStateProps) {
       {...containerVariant}
       className="rounded-[22px] border border-[#dbe8ed] bg-white p-10 text-center shadow-sm sm:p-12"
     >
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fff6e8] text-[#e8910c]">
+      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f1fafb] text-[#087ea5]">
         <FiSearch className="h-7 w-7" />
       </div>
       <h3 className="font-[family-name:var(--font-lato)] text-xl font-bold text-[#102c4c] sm:text-2xl">

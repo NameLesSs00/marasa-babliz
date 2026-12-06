@@ -30,7 +30,7 @@ export default function TripRatingBadge({ tripId }: TripRatingBadgeProps) {
 
   if (count === 0) {
     return (
-      <span className="inline-flex items-center text-xs text-[#888888] font-medium whitespace-nowrap shrink-0">
+      <span className="inline-flex items-center text-xs text-[#4c6577] font-medium whitespace-nowrap shrink-0">
         {noReviewsText}
       </span>
     );
@@ -38,8 +38,8 @@ export default function TripRatingBadge({ tripId }: TripRatingBadgeProps) {
 
   return (
     <span className="flex items-center gap-1 sm:gap-1.5 font-[family-name:var(--font-lato)] whitespace-nowrap shrink-0">
-      <FaStar className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#E8B34A] shrink-0" />
-      <span className="font-bold text-[#013E51] text-sm sm:text-base leading-none">
+      <FaStar className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#087ea5] shrink-0" />
+      <span className="font-bold text-[#102c4c] text-sm sm:text-base leading-none">
         {rating}
       </span>
       <span className="text-[#666666] text-xs sm:text-sm font-medium leading-none whitespace-nowrap">

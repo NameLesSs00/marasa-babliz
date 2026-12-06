@@ -48,17 +48,17 @@ export default function FlightTripConfigStep({
   ];
 
   return (
-    <section className="bg-white rounded-[24px] p-6 sm:p-8 shadow-sm border border-[#E5DDD0]">
+    <section className="bg-white rounded-[24px] p-6 sm:p-8 shadow-sm border border-[#dbe8ed]">
       {/* Step Header */}
       <div className="flex items-start gap-3.5 mb-6">
-        <span className="w-7 h-7 rounded-full bg-[#013E51] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+        <span className="w-7 h-7 rounded-full bg-[#102c4c] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
           1
         </span>
         <div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-tight">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#102c4c] leading-tight">
             {t.step1Title}
           </h2>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/65 mt-0.5">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#102c4c]/65 mt-0.5">
             {t.step1Subtitle}
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function FlightTripConfigStep({
 
       {/* Flight Service Type */}
       <div className="mb-6">
-        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#013E51]/70 mb-3">
+        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#102c4c]/70 mb-3">
           {t.serviceTypeLabel}
         </span>
 
@@ -81,15 +81,15 @@ export default function FlightTripConfigStep({
                 onClick={() => onBookingTypeChange(opt.value)}
                 className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col gap-2.5 ${
                   isSelected
-                    ? "bg-[#013E51] border-[#013E51] text-white shadow-md"
-                    : "bg-[#FAF7F2]/60 border-[#E5DDD0] text-[#013E51] hover:border-[#013E51]/40"
+                    ? "bg-[#102c4c] border-[#102c4c] text-white shadow-md"
+                    : "bg-[#f7fcfd]/60 border-[#dbe8ed] text-[#102c4c] hover:border-[#102c4c]/40"
                 }`}
               >
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center ${
                     isSelected
-                      ? "bg-[#E8B34A] text-[#013E51]"
-                      : "bg-white border border-[#E5DDD0] text-[#013E51]"
+                      ? "bg-[#e1f6fa] text-[#102c4c]"
+                      : "bg-white border border-[#dbe8ed] text-[#102c4c]"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -100,7 +100,7 @@ export default function FlightTripConfigStep({
                   </p>
                   <p
                     className={`text-xs mt-0.5 ${
-                      isSelected ? "text-white/75" : "text-[#013E51]/60"
+                      isSelected ? "text-white/75" : "text-[#102c4c]/60"
                     }`}
                   >
                     {opt.desc}
@@ -114,18 +114,18 @@ export default function FlightTripConfigStep({
 
       {/* Journey Type Pill Switch */}
       <div>
-        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#013E51]/70 mb-2.5">
+        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#102c4c]/70 mb-2.5">
           {t.journeyTypeLabel}
         </span>
 
-        <div className="inline-flex items-center p-1 rounded-full bg-[#FAF7F2] border border-[#E5DDD0]">
+        <div className="inline-flex items-center p-1 rounded-full bg-[#f7fcfd] border border-[#dbe8ed]">
           <button
             type="button"
             onClick={() => onTripTypeChange(FlightTripTypeEnum.RoundTrip)}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
               tripType === FlightTripTypeEnum.RoundTrip
-                ? "bg-[#E8B34A] text-[#013E51] shadow-xs"
-                : "text-[#013E51]/70 hover:text-[#013E51]"
+                ? "bg-[#e1f6fa] text-[#102c4c] shadow-xs"
+                : "text-[#102c4c]/70 hover:text-[#102c4c]"
             }`}
           >
             <FiRepeat className="w-3.5 h-3.5" />
@@ -136,8 +136,8 @@ export default function FlightTripConfigStep({
             onClick={() => onTripTypeChange(FlightTripTypeEnum.OneWay)}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
               tripType === FlightTripTypeEnum.OneWay
-                ? "bg-[#E8B34A] text-[#013E51] shadow-xs"
-                : "text-[#013E51]/70 hover:text-[#013E51]"
+                ? "bg-[#e1f6fa] text-[#102c4c] shadow-xs"
+                : "text-[#102c4c]/70 hover:text-[#102c4c]"
             }`}
           >
             <FiArrowRight className="w-3.5 h-3.5" />

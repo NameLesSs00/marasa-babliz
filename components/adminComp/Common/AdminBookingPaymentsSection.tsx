@@ -43,7 +43,7 @@ function CopyButton({ text }: { text: string }) {
       type="button"
       onClick={handleCopy}
       title="Copy to clipboard"
-      className="inline-flex items-center gap-1 text-[11px] text-gray-400 hover:text-[#013E51] transition cursor-pointer"
+      className="inline-flex items-center gap-1 text-[11px] text-gray-400 hover:text-[#102c4c] transition cursor-pointer"
     >
       {copied ? (
         <>
@@ -86,8 +86,8 @@ export default function AdminBookingPaymentsSection({
     <div className="space-y-4 font-[family-name:var(--font-lato)]">
       {/* Section Header */}
       <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-1.5">
-          <FiCreditCard className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <h4 className="text-xs font-bold uppercase tracking-wider text-[#102c4c] flex items-center gap-1.5">
+          <FiCreditCard className="w-3.5 h-3.5 text-[#087ea5]" />
           <span>PayPal Online Payments ({bookingType === "diving" ? "Diving Course" : "Trip"})</span>
         </h4>
 
@@ -97,9 +97,9 @@ export default function AdminBookingPaymentsSection({
             onClick={onRefresh}
             disabled={isLoading}
             title="Refresh payment records"
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-500 hover:text-[#013E51] transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-500 hover:text-[#102c4c] transition cursor-pointer disabled:opacity-50"
           >
-            <FiRefreshCw className={`w-3 h-3 ${isLoading ? "animate-spin text-[#E8B34A]" : ""}`} />
+            <FiRefreshCw className={`w-3 h-3 ${isLoading ? "animate-spin text-[#087ea5]" : ""}`} />
             <span>Refresh</span>
           </button>
         )}
@@ -111,16 +111,16 @@ export default function AdminBookingPaymentsSection({
           <span className="text-[10px] uppercase font-bold text-gray-400 block tracking-wider">
             Total Booking
           </span>
-          <span className="font-extrabold text-[#013E51] text-sm mt-1 block">
+          <span className="font-extrabold text-[#102c4c] text-sm mt-1 block">
             {symbol}{Number(totalPrice || 0).toFixed(2)}
           </span>
         </div>
 
-        <div className="p-3 rounded-2xl bg-[#FAF7F2] border border-[#E8B34A]/30">
-          <span className="text-[10px] uppercase font-bold text-[#E8B34A] block tracking-wider">
+        <div className="p-3 rounded-2xl bg-[#f7fcfd] border border-[#e1f6fa]/30">
+          <span className="text-[10px] uppercase font-bold text-[#087ea5] block tracking-wider">
             Deposit ({depositPercentage}%)
           </span>
-          <span className="font-extrabold text-[#013E51] text-sm mt-1 block">
+          <span className="font-extrabold text-[#102c4c] text-sm mt-1 block">
             {symbol}{Number(calcDeposit || 0).toFixed(2)}
           </span>
         </div>
@@ -151,7 +151,7 @@ export default function AdminBookingPaymentsSection({
             Payment History ({payments.length})
           </span>
           {paymentStatus && (
-            <span className="text-[10px] font-bold text-[#013E51] bg-[#FAF7F2] px-2.5 py-0.5 rounded-full border border-[#013E51]/10 uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-[#102c4c] bg-[#f7fcfd] px-2.5 py-0.5 rounded-full border border-[#102c4c]/10 uppercase tracking-wider">
               Status: {paymentStatus}
             </span>
           )}
@@ -192,7 +192,7 @@ export default function AdminBookingPaymentsSection({
                         <FaPaypal className="w-3 h-3 text-[#0079C1]" />
                         <span>PayPal</span>
                       </span>
-                      <span className="font-mono text-xs font-bold text-[#013E51]">
+                      <span className="font-mono text-xs font-bold text-[#102c4c]">
                         Payment #{p.paymentId}
                       </span>
                       <span
@@ -212,7 +212,7 @@ export default function AdminBookingPaymentsSection({
                       <span className="text-[10px] text-gray-400 block font-semibold uppercase tracking-wider">
                         Collected Deposit
                       </span>
-                      <span className="font-extrabold text-sm sm:text-base text-[#013E51]">
+                      <span className="font-extrabold text-sm sm:text-base text-[#102c4c]">
                         {symbol}{Number(displayDeposit || 0).toFixed(2)}
                       </span>
                     </div>
@@ -225,7 +225,7 @@ export default function AdminBookingPaymentsSection({
                         PayPal Capture ID
                       </span>
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-mono text-xs font-semibold text-[#013E51] break-all">
+                        <span className="font-mono text-xs font-semibold text-[#102c4c] break-all">
                           {p.payPalCaptureId || "—"}
                         </span>
                         {p.payPalCaptureId && <CopyButton text={p.payPalCaptureId} />}
@@ -237,7 +237,7 @@ export default function AdminBookingPaymentsSection({
                         PayPal Order ID
                       </span>
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-mono text-xs font-semibold text-[#013E51] break-all">
+                        <span className="font-mono text-xs font-semibold text-[#102c4c] break-all">
                           {p.payPalOrderId || "—"}
                         </span>
                         {p.payPalOrderId && <CopyButton text={p.payPalOrderId} />}
@@ -265,7 +265,7 @@ export default function AdminBookingPaymentsSection({
                         Payment Method
                       </span>
                       <div className="flex items-center gap-1.5 text-gray-700 font-medium">
-                        <FiShield className="w-3 h-3 text-[#E8B34A] shrink-0" />
+                        <FiShield className="w-3 h-3 text-[#087ea5] shrink-0" />
                         <span>Direct Card via PayPal</span>
                       </div>
                     </div>

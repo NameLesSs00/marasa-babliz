@@ -58,7 +58,7 @@ export default function SingleDivingCoursePage({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAF7F2]">
+      <div className="min-h-screen bg-[#f7fcfd]">
         <DivingCourseSkeleton />
       </div>
     );
@@ -66,17 +66,17 @@ export default function SingleDivingCoursePage({
 
   if (isError || !course) {
     return (
-      <div className="min-h-screen bg-[#FAF7F2] py-20 px-4">
-        <div className="max-w-md mx-auto text-center bg-white p-8 rounded-[28px] shadow-sm border border-[#E5DDD0]">
-          <h1 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mb-2">
+      <div className="min-h-screen bg-[#f7fcfd] py-20 px-4">
+        <div className="max-w-md mx-auto text-center bg-white p-8 rounded-[28px] shadow-sm border border-[#dbe8ed]">
+          <h1 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] mb-2">
             {d.notFoundTitle}
           </h1>
-          <p className="font-[family-name:var(--font-lato)] text-sm text-[#013E51]/70 mb-6">
+          <p className="font-[family-name:var(--font-lato)] text-sm text-[#102c4c]/70 mb-6">
             {d.notFoundDesc}
           </p>
           <Link
             href={`/${locale}/diving-courses`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E8B34A] text-[#013E51] font-semibold text-sm hover:bg-[#d99f33] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e1f6fa] text-[#102c4c] font-semibold text-sm hover:bg-[#c2e8ee] transition-colors"
           >
             <FiArrowLeft className="w-4 h-4" />
             <span>{d.backToCourses}</span>
@@ -90,25 +90,25 @@ export default function SingleDivingCoursePage({
   const courseThumb = firstImg ? resolveApiImageUrl(firstImg) : undefined;
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#013E51] font-[family-name:var(--font-lato)] py-6 sm:py-10">
+    <div className="min-h-screen bg-[#f7fcfd] text-[#102c4c] font-[family-name:var(--font-lato)] py-6 sm:py-10">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs sm:text-sm text-[#013E51]/60 overflow-x-auto whitespace-nowrap"
+          className="flex items-center gap-2 text-xs sm:text-sm text-[#102c4c]/60 overflow-x-auto whitespace-nowrap"
         >
           <Link
             href={`/${locale}/diving-courses`}
-            className="hover:text-[#013E51] transition-colors"
+            className="hover:text-[#102c4c] transition-colors"
           >
             {d.breadcrumbCourses}
           </Link>
           <FiChevronRight className="w-3.5 h-3.5 shrink-0" />
-          <span className="text-[#013E51]/60">
+          <span className="text-[#102c4c]/60">
             {d.breadcrumbAcademy}
           </span>
           <FiChevronRight className="w-3.5 h-3.5 shrink-0" />
-          <span className="text-[#013E51] font-bold truncate max-w-[200px] sm:max-w-md">
+          <span className="text-[#102c4c] font-bold truncate max-w-[200px] sm:max-w-md">
             {course.name}
           </span>
         </nav>
@@ -140,11 +140,11 @@ export default function SingleDivingCoursePage({
 
             {/* Course Overview / About Card */}
             {course.description && (
-              <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-sm border border-[#E5DDD0]">
-                <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mb-4">
+              <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-sm border border-[#dbe8ed]">
+                <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] mb-4">
                   {d.aboutHeading}
                 </h2>
-                <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#013E51]/80 leading-relaxed whitespace-pre-line">
+                <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#102c4c]/80 leading-relaxed whitespace-pre-line">
                   {course.description}
                 </p>
               </div>

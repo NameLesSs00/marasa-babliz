@@ -55,13 +55,13 @@ export default function GalleryPhotoCard({
         delay: shouldReduceMotion ? 0 : index * 0.07,
         ease: EASE,
       }}
-      className={`group w-full bg-[#fffdf6] text-[#123953] ${frameStyle} ${className}`}
+      className={`group w-full bg-[#f7fcfd] text-[#123953] ${frameStyle} ${className}`}
     >
       <button
         type="button"
         onClick={onClick}
         aria-label={`${label.replace("{{number}}", String(index + 1))}: ${caption}`}
-        className={`relative block w-full overflow-hidden rounded-[3px] text-left outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#087da5] ${imageHeight}`}
+        className={`relative block w-full overflow-hidden rounded-[3px] text-left outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#087ea5] ${imageHeight}`}
       >
         <SafeImage
           src={photo.src}
@@ -85,7 +85,7 @@ export default function GalleryPhotoCard({
       >
         {isFeature ? (
           <>
-            <p className="text-xs font-bold uppercase tracking-[0.13em] text-[#087da5]">
+            <p className="text-xs font-bold uppercase tracking-[0.13em] text-[#087ea5]">
               {kicker}
             </p>
             <h3
@@ -97,7 +97,7 @@ export default function GalleryPhotoCard({
           </>
         ) : (
           <>
-            <span className="font-bold text-[#087da5]">{photoNumber}</span>
+            <span className="font-bold text-[#087ea5]">{photoNumber}</span>
             <span>{caption}</span>
           </>
         )}

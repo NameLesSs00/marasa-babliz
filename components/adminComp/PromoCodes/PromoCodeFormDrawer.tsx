@@ -83,19 +83,19 @@ export default function PromoCodeFormDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex justify-end bg-[#013E51]/40 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#102c4c]/40 backdrop-blur-xs transition-opacity"
     >
       <div className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/10 flex items-center justify-center text-[#013E51]">
+            <div className="w-10 h-10 rounded-xl bg-[#102c4c]/10 flex items-center justify-center text-[#102c4c]">
               <FiTag className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#013E51]">
+              <h2 className="text-base font-bold text-[#102c4c]">
                 Generate Promo Code
               </h2>
-              <p className="text-xs text-[#888888]">
+              <p className="text-xs text-[#4c6577]">
                 Backend automatically assigns a 6-digit numeric coupon code.
               </p>
             </div>
@@ -105,7 +105,7 @@ export default function PromoCodeFormDrawer({
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Close drawer"
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#102c4c] hover:bg-gray-100 transition cursor-pointer"
           >
             <FiX className="w-5 h-5" />
           </button>
@@ -115,7 +115,7 @@ export default function PromoCodeFormDrawer({
           <div className="flex-1 overflow-y-auto p-5 space-y-5">
             {/* Discount Mode Selection */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#102c4c] block">
                 Discount Type *
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -124,8 +124,8 @@ export default function PromoCodeFormDrawer({
                   onClick={() => setDiscountMode("percent")}
                   className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                     discountMode === "percent"
-                      ? "bg-[#013E51] text-[#E8B34A] border-[#013E51] shadow-xs"
-                      : "bg-white text-gray-600 border-gray-200 hover:bg-[#FAF7F2]"
+                      ? "bg-[#102c4c] text-[#e1f6fa] border-[#102c4c] shadow-xs"
+                      : "bg-white text-gray-600 border-gray-200 hover:bg-[#f7fcfd]"
                   }`}
                 >
                   <FiPercent className="w-4 h-4" />
@@ -136,8 +136,8 @@ export default function PromoCodeFormDrawer({
                   onClick={() => setDiscountMode("euro")}
                   className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                     discountMode === "euro"
-                      ? "bg-[#013E51] text-[#E8B34A] border-[#013E51] shadow-xs"
-                      : "bg-white text-gray-600 border-gray-200 hover:bg-[#FAF7F2]"
+                      ? "bg-[#102c4c] text-[#e1f6fa] border-[#102c4c] shadow-xs"
+                      : "bg-white text-gray-600 border-gray-200 hover:bg-[#f7fcfd]"
                   }`}
                 >
                   <span className="font-mono text-sm">&euro;</span>
@@ -148,7 +148,7 @@ export default function PromoCodeFormDrawer({
 
             {/* Discount Value */}
             <div>
-              <label className="text-xs font-bold text-[#013E51] block mb-1">
+              <label className="text-xs font-bold text-[#102c4c] block mb-1">
                 {discountMode === "percent"
                   ? "Discount Percentage (%) *"
                   : "Discount Amount (EUR / €) *"}
@@ -162,13 +162,13 @@ export default function PromoCodeFormDrawer({
                 value={discountValue}
                 onChange={(e) => setDiscountValue(e.target.value)}
                 placeholder={discountMode === "percent" ? "e.g. 20" : "e.g. 15"}
-                className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#102c4c]"
               />
             </div>
 
             {/* Redemption Limit */}
             <div>
-              <label className="text-xs font-bold text-[#013E51] block mb-1">
+              <label className="text-xs font-bold text-[#102c4c] block mb-1">
                 Redemption Limit (Usage Count) *
               </label>
               <input
@@ -178,7 +178,7 @@ export default function PromoCodeFormDrawer({
                 value={limited}
                 onChange={(e) => setLimited(parseInt(e.target.value) || 1)}
                 placeholder="e.g. 20"
-                className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#102c4c]"
               />
               <span className="block text-[11px] text-gray-400 mt-1">
                 The voucher will expire once redeemed this many times.
@@ -187,7 +187,7 @@ export default function PromoCodeFormDrawer({
 
             {/* Scope Selection */}
             <div className="space-y-2 pt-2 border-t border-gray-100">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#102c4c] block">
                 Target Excursion Scope *
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -199,8 +199,8 @@ export default function PromoCodeFormDrawer({
                   }}
                   className={`py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
                     scopeMode === "general"
-                      ? "bg-[#013E51] text-[#E8B34A] border-[#013E51]"
-                      : "bg-white text-gray-600 border-gray-200 hover:bg-[#FAF7F2]"
+                      ? "bg-[#102c4c] text-[#e1f6fa] border-[#102c4c]"
+                      : "bg-white text-gray-600 border-gray-200 hover:bg-[#f7fcfd]"
                   }`}
                 >
                   General (All Trips)
@@ -210,8 +210,8 @@ export default function PromoCodeFormDrawer({
                   onClick={() => setScopeMode("trip")}
                   className={`py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
                     scopeMode === "trip"
-                      ? "bg-[#013E51] text-[#E8B34A] border-[#013E51]"
-                      : "bg-white text-gray-600 border-gray-200 hover:bg-[#FAF7F2]"
+                      ? "bg-[#102c4c] text-[#e1f6fa] border-[#102c4c]"
+                      : "bg-white text-gray-600 border-gray-200 hover:bg-[#f7fcfd]"
                   }`}
                 >
                   Specific Trip
@@ -227,7 +227,7 @@ export default function PromoCodeFormDrawer({
             </div>
           </div>
 
-          <div className="p-4 border-t border-gray-100 bg-[#FAF7F2] flex items-center justify-end gap-2 shrink-0">
+          <div className="p-4 border-t border-gray-100 bg-[#f7fcfd] flex items-center justify-end gap-2 shrink-0">
             <button
               type="button"
               onClick={onClose}
@@ -239,12 +239,12 @@ export default function PromoCodeFormDrawer({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#013E51]/90 transition cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#102c4c] text-white text-xs font-bold hover:bg-[#102c4c]/90 transition cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <FiLoader className="w-3.5 h-3.5 animate-spin" />
               ) : (
-                <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiCheck className="w-3.5 h-3.5 text-[#087ea5]" />
               )}
               <span>Generate Code</span>
             </button>

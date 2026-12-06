@@ -76,6 +76,7 @@ export interface TripTypesQueryParams {
   PageNumber?: number;
   PageSize?: number;
   language?: BackendLanguageCode;
+  isDeleted?: boolean;
 }
 
 export interface CreateTripTypePayload {

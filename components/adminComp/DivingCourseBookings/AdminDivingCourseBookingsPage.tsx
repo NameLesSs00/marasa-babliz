@@ -117,9 +117,9 @@ export default function AdminDivingCourseBookingsPage() {
       //   <button
       //     type="button"
       //     onClick={() => setIsCreateOpen(true)}
-      //     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#013E51] text-white text-xs sm:text-sm font-semibold hover:bg-[#024f67] transition-colors shadow-xs cursor-pointer"
+      //     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102c4c] text-white text-xs sm:text-sm font-semibold hover:bg-[#0c5675] transition-colors shadow-xs cursor-pointer"
       //   >
-      //     <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+      //     <FiPlus className="w-4 h-4 text-[#087ea5]" />
       //     <span>New Course Booking</span>
       //   </button>
       // }
@@ -127,21 +127,21 @@ export default function AdminDivingCourseBookingsPage() {
       <div className="space-y-6 font-[family-name:var(--font-lato)]">
         {/* Top Metric Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-          <div className="bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center shrink-0">
-              <FiCalendar className="w-5 h-5 text-[#E8B34A]" />
+          <div className="bg-white rounded-2xl p-4 border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#102c4c]/5 text-[#102c4c] flex items-center justify-center shrink-0">
+              <FiCalendar className="w-5 h-5 text-[#087ea5]" />
             </div>
             <div>
               <span className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
                 Total
               </span>
-              <span className="text-xl font-extrabold text-[#013E51]">
+              <span className="text-xl font-extrabold text-[#102c4c]">
                 {metrics.total}
               </span>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
+          <div className="bg-white rounded-2xl p-4 border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
               <FiClock className="w-5 h-5 text-amber-600" />
             </div>
@@ -155,21 +155,21 @@ export default function AdminDivingCourseBookingsPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center shrink-0">
-              <span className="text-lg font-black text-[#E8B34A] leading-none">&euro;</span>
+          <div className="bg-white rounded-2xl p-4 border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#102c4c]/5 text-[#102c4c] flex items-center justify-center shrink-0">
+              <span className="text-lg font-black text-[#087ea5] leading-none">&euro;</span>
             </div>
             <div>
               <span className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
                 Revenue (EUR)
               </span>
-              <span className="text-xl font-extrabold text-[#013E51]">
+              <span className="text-xl font-extrabold text-[#102c4c]">
                 {formatPriceEur(metrics.totalRevenue)}
               </span>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
+          <div className="bg-white rounded-2xl p-4 border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
               <span className="text-lg font-black text-emerald-600 leading-none">&euro;</span>
             </div>
@@ -183,7 +183,7 @@ export default function AdminDivingCourseBookingsPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3 col-span-2 sm:col-span-1">
+          <div className="bg-white rounded-2xl p-4 border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3 col-span-2 sm:col-span-1">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
               <span className="text-lg font-black text-amber-600 leading-none">&euro;</span>
             </div>
@@ -223,7 +223,7 @@ export default function AdminDivingCourseBookingsPage() {
 
         {/* Pagination Controls */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-between bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] text-xs text-gray-600">
+          <div className="flex items-center justify-between bg-white rounded-2xl p-4 border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] text-xs text-gray-600">
             <span>
               Showing Page <strong>{pageNumber}</strong> of{" "}
               <strong>{totalPages}</strong> ({totalCount} total)

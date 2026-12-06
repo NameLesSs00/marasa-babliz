@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import BlogPage from "@/components/UserComp/Blog/BlogPage";
+import PublicFaqPage from "@/components/UserComp/Faq/PublicFaqPage";
 import { getLocalizedRouteMetadata } from "@/shared/utils/seo";
 
 export async function generateMetadata({
@@ -8,9 +8,9 @@ export async function generateMetadata({
   params: Promise<{ local: string }>;
 }): Promise<Metadata> {
   const { local } = await params;
-  return getLocalizedRouteMetadata(local, "blog", "/blog");
+  return getLocalizedRouteMetadata(local, "faq", "/faqs");
 }
 
-export default function BlogRoute() {
-  return <BlogPage />;
+export default function FaqsRoute() {
+  return <PublicFaqPage />;
 }

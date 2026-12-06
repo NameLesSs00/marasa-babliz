@@ -4,16 +4,14 @@ export type SiteSettings = Record<string, string>;
 
 /**
  * Server-side fetch for site settings.
- * Uses Next.js built-in `fetch` cache so the result is fetched once
- * per server boot and reused for every request (force-cache).
- * To revalidate, restart the server or change `revalidate` to a number of seconds.
+ * Next.js reuses the result across requests and revalidates it every five minutes.
  */
 export async function fetchSiteSettings(): Promise<SiteSettings> {
   try {
     const url = `${API_BASE_URL}/api/Setting/GetAll?PageNumber=1&PageSize=100`;
 
     const res = await fetch(url, {
-      next: { revalidate: 60 },
+      next: { revalidate: 300 },
     });
 
     if (!res.ok) return {};

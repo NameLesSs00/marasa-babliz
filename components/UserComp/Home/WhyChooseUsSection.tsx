@@ -42,13 +42,13 @@ export default function WhyChooseUsSection() {
   return (
     <section
       id="why"
-      className="relative w-full py-[100px] overflow-hidden"
+      className="relative w-full overflow-hidden py-12 sm:py-16 lg:py-[100px]"
       style={{
         background: "linear-gradient(135deg, #e0f6fa, #f4fbfc)",
       }}
     >
-      <div className="mx-auto w-[calc(100%-112px)] max-w-[1240px]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[85px] items-center">
+      <div className="mx-auto w-[calc(100%-32px)] max-w-[1240px] sm:w-[calc(100%-48px)] lg:w-[calc(100%-112px)]">
+        <div className="grid grid-cols-1 items-center gap-12 sm:gap-16 lg:grid-cols-2 lg:gap-[85px]">
           
           {/* Left Column: Image */}
           <motion.div
@@ -56,21 +56,19 @@ export default function WhyChooseUsSection() {
             whileInView={shouldReduce ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: BRAND_EASE }}
-            className="relative h-[570px] pr-[32px] pb-[35px] pt-[14px]"
+            className="relative mx-auto h-[420px] w-full max-w-[330px] pr-4 pb-[18px] pt-2 sm:h-[480px] sm:max-w-[400px] sm:pr-6 sm:pb-7 sm:pt-3 lg:mx-0 lg:h-[570px] lg:max-w-none lg:pr-[32px] lg:pb-[35px] lg:pt-[14px]"
           >
             {/* Dashed border container */}
             <div
-              className="absolute border-2 border-dashed border-[#27a6b2] pointer-events-none"
+              className="pointer-events-none absolute inset-[0_6px_8px_8px] rotate-[-5deg] border-2 border-dashed border-[#27a6b2] sm:inset-[0_3px_12px_18px]"
               style={{
-                inset: "0 3px 12px 18px",
                 borderRadius: "46% 42% 35% 47%",
-                transform: "rotate(-5deg)",
               }}
             />
 
             {/* Fish doodle decoration */}
             <div
-              className="absolute bottom-0 left-[-36px] w-[160px] h-[160px] opacity-65 pointer-events-none"
+              className="pointer-events-none absolute bottom-[-10px] left-[-6px] h-[100px] w-[100px] opacity-65 sm:bottom-0 sm:left-[-36px] sm:h-[160px] sm:w-[160px]"
               style={{ transform: "rotate(-12deg)" }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 115" className="w-full h-full text-[#27a6b2]">
@@ -134,8 +132,7 @@ export default function WhyChooseUsSection() {
                 alt="Professional diver underwater"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover scale-125"
-                style={{ objectPosition: "15% center" }}
+                className="object-cover object-[15%_center] sm:scale-110 lg:scale-125"
                 priority
               />
             </div>
@@ -146,17 +143,12 @@ export default function WhyChooseUsSection() {
               whileInView={shouldReduce ? undefined : { opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3, ease: BRAND_EASE }}
-              className="absolute z-[2] flex items-center gap-[14px] px-[25px] py-[19px] bg-[#fff6e4] border-2 border-white rounded-[12px] shadow-[0_8px_30px_rgba(22,75,74,0.1)]"
-              style={{
-                bottom: "32px",
-                right: "8px",
-                transform: "rotate(-3deg)",
-              }}
+              className="absolute right-0 bottom-4 z-[2] flex rotate-0 items-center gap-2.5 rounded-xl border-2 border-white bg-[#f1fafb] px-4 py-3 shadow-[0_8px_30px_rgba(22,75,74,0.1)] sm:right-2 sm:bottom-8 sm:rotate-[-3deg] sm:gap-[14px] sm:rounded-[12px] sm:px-[25px] sm:py-[19px]"
             >
               <svg className="w-[31px] h-[31px] text-[#08717a]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
               </svg>
-              <div className="font-[family-name:var(--font-lato)] font-extrabold text-[14px] text-[#102d38]">
+              <div className="font-[family-name:var(--font-lato)] font-extrabold text-[14px] text-[#102c4c]">
                 Explore with<br />confidence.
               </div>
             </motion.div>
@@ -177,7 +169,7 @@ export default function WhyChooseUsSection() {
                   WHY CHOOSE US
                 </span>
               </div>
-              <h2 className="font-[family-name:var(--font-lato)] text-[35px] sm:text-[42px] lg:text-[49px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#102d38]">
+              <h2 className="font-[family-name:var(--font-lato)] text-[35px] sm:text-[42px] lg:text-[49px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#102c4c]">
                 Good dives.<br />
                 Even better memories.
               </h2>
@@ -204,7 +196,7 @@ export default function WhyChooseUsSection() {
                   <div className="row-span-2 w-[44px] h-[44px] bg-white rounded-[13px] p-[9px] flex items-center justify-center">
                     <item.icon className="w-full h-full text-[#0a80a5]" strokeWidth={2} />
                   </div>
-                  <h3 className="font-[family-name:var(--font-lato)] text-[19px] font-extrabold text-[#102d38] leading-[1.12] tracking-[-0.045em]">
+                  <h3 className="font-[family-name:var(--font-lato)] text-[19px] font-extrabold text-[#102c4c] leading-[1.12] tracking-[-0.045em]">
                     {item.title}
                   </h3>
                   <p className="font-[family-name:var(--font-lato)] text-[14px] text-[#566c73] leading-relaxed mt-[7px]">

@@ -30,19 +30,19 @@ export default function ReviewRatingCard({
               <FiStar
                 key={index}
                 aria-hidden="true"
-                className="h-[18px] w-[18px] fill-[#ffad3d] text-[#ffad3d]"
+                className="h-[18px] w-[18px] fill-[#087ea5] text-[#087ea5]"
               />
             ))}
           </div>
         )}
         <div>
           {averageRating > 0 && (
-            <strong className="block text-2xl font-extrabold leading-none text-[#102d38]">
+            <strong className="block text-2xl font-extrabold leading-none text-[#102c4c]">
               {averageRating.toFixed(1)}
             </strong>
           )}
           <span className="mt-1 block text-xs text-[#708087]">
-            <strong className="mr-1 text-sm text-[#102d38]">
+            <strong className="mr-1 text-sm text-[#102c4c]">
               {totalReviews}
             </strong>
             {" "}

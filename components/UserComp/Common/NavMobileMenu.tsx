@@ -62,7 +62,7 @@ export default function NavMobileMenu({
                   href={link.href}
                   onClick={onClose}
                   className={`flex items-center justify-between border-b border-white/10 px-2 py-4 text-sm font-bold ${
-                    isLinkActive(link.href) ? "text-[#FFAD3D]" : "text-white"
+                    isLinkActive(link.href) ? "text-[#087ea5]" : "text-white"
                   }`}
                 >
                   <span>{link.label}</span>
@@ -72,7 +72,7 @@ export default function NavMobileMenu({
               <Link
                 href={`/${locale}/trips`}
                 onClick={onClose}
-                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#FFAD3D] px-5 py-2.5 text-sm font-bold text-[#122E43]"
+                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#e1f6fa] px-5 py-2.5 text-sm font-bold text-[#122E43]"
               >
                 <span>{bookNowLabel}</span>
                 <FiArrowRight className="h-4 w-4" />

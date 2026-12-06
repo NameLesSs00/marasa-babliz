@@ -19,7 +19,7 @@ export default function PasswordCriteriaChecklist({
 }: PasswordCriteriaChecklistProps) {
   return (
     <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-[11px] space-y-1 text-gray-600">
-      <span className="font-bold text-[#013E51] block mb-1">
+      <span className="font-bold text-[#102c4c] block mb-1">
         Security Criteria
       </span>
       <div className="grid grid-cols-2 gap-1">

@@ -105,7 +105,7 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
   const bookingTitle = hotelName || courseName || tripTitle || vehicleName || "";
 
   return (
-    <main className="min-h-screen bg-[#FBF8F3] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#f7fcfd] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[1080px] mx-auto space-y-10">
         {/* Header with Checkmark */}
         <BookingSuccessHeader
