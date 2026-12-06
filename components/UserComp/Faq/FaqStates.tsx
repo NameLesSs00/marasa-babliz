@@ -43,14 +43,14 @@ export function LoadingState({ count = 6 }: LoadingStateProps) {
         <motion.div
           key={i}
           {...skeletonVariant(i)}
-          className="bg-white rounded-[22px] sm:rounded-[26px] p-6 sm:p-7 shadow-[0px_4px_16px_0px_rgba(1,62,81,0.06)] border border-[#013E51]/6"
+          className="rounded-[20px] border border-[#dbe8ed] bg-white p-5 sm:p-6"
         >
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 space-y-3">
-              <div className="h-6 bg-gray-200 rounded-lg animate-pulse w-3/4" />
-              <div className="h-4 bg-gray-100 rounded-lg animate-pulse w-1/2" />
+              <div className="h-5 w-3/4 animate-pulse rounded-lg bg-[#e5f6fb]" />
+              <div className="h-4 w-1/2 animate-pulse rounded-lg bg-[#f0f7fa]" />
             </div>
-            <div className="w-8 h-8 rounded-full bg-gray-100 animate-pulse shrink-0" />
+            <div className="h-9 w-9 shrink-0 animate-pulse rounded-full bg-[#e5f6fb]" />
           </div>
         </motion.div>
       ))}
@@ -62,26 +62,23 @@ export function ErrorState({ dict }: ErrorStateProps) {
   const reduced = useReducedMotion();
 
   const containerVariant = {
-    initial: { opacity: 0, y: reduced ? 0 : 22 },
+    initial: { opacity: 0, y: reduced ? 0 : 20 },
     animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: reduced ? 0.15 : 0.5,
-      ease: EASE,
-    },
+    transition: { duration: reduced ? 0.15 : 0.45, ease: EASE },
   };
 
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 text-center border border-red-100 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)]"
+      className="rounded-[22px] border border-red-100 bg-white p-10 text-center shadow-sm sm:p-14"
     >
-      <div className="w-16 h-16 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
-        <FiAlertCircle className="w-8 h-8" />
+      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+        <FiAlertCircle className="h-8 w-8" />
       </div>
-      <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mb-2">
+      <h2 className="font-[family-name:var(--font-lato)] text-2xl font-bold text-[#102c4c] sm:text-3xl">
         {dict.errorTitle}
       </h2>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mx-auto">
+      <p className="mx-auto mt-2 max-w-md font-[family-name:var(--font-lato)] text-sm text-[#4c6577]">
         {dict.errorDescription}
       </p>
     </motion.div>
@@ -92,31 +89,28 @@ export function EmptyState({ dict, locale }: EmptyStateProps) {
   const reduced = useReducedMotion();
 
   const containerVariant = {
-    initial: { opacity: 0, y: reduced ? 0 : 22 },
+    initial: { opacity: 0, y: reduced ? 0 : 20 },
     animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: reduced ? 0.15 : 0.5,
-      ease: EASE,
-    },
+    transition: { duration: reduced ? 0.15 : 0.45, ease: EASE },
   };
 
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-[28px] p-12 sm:p-16 text-center border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]"
+      className="rounded-[22px] border border-[#dbe8ed] bg-white p-12 text-center shadow-sm sm:p-16"
     >
-      <div className="w-16 h-16 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-4">
-        <FiHelpCircle className="w-8 h-8" />
+      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e6f9fb] text-[#087da5]">
+        <FiHelpCircle className="h-8 w-8" />
       </div>
-      <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mb-2">
+      <h2 className="font-[family-name:var(--font-lato)] text-2xl font-bold text-[#102c4c] sm:text-3xl">
         {dict.emptyTitle}
       </h2>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mx-auto mb-6">
+      <p className="mx-auto mt-2 mb-6 max-w-md font-[family-name:var(--font-lato)] text-sm text-[#4c6577]">
         {dict.emptyDescription}
       </p>
       <Link
         href={`/${locale}/contact`}
-        className="inline-flex items-center justify-center px-7 py-3 rounded-xl bg-[#013E51] text-white font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider hover:bg-[#025670] transition"
+        className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#087da5] px-7 py-3 font-[family-name:var(--font-lato)] text-sm font-bold text-white transition hover:brightness-95"
       >
         {dict.contactSupport}
       </Link>
@@ -130,24 +124,21 @@ export function NoResultsState({ dict }: NoResultsStateProps) {
   const containerVariant = {
     initial: { opacity: 0, y: reduced ? 0 : 18 },
     animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: reduced ? 0.15 : 0.4,
-      ease: EASE,
-    },
+    transition: { duration: reduced ? 0.15 : 0.4, ease: EASE },
   };
 
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-[24px] p-10 sm:p-12 text-center border border-[#E8B34A]/20 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.04)]"
+      className="rounded-[22px] border border-[#dbe8ed] bg-white p-10 text-center shadow-sm sm:p-12"
     >
-      <div className="w-14 h-14 rounded-xl bg-[#E8B34A]/10 text-[#E8B34A] flex items-center justify-center mx-auto mb-4">
-        <FiSearch className="w-7 h-7" />
+      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fff6e8] text-[#e8910c]">
+        <FiSearch className="h-7 w-7" />
       </div>
-      <h3 className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] mb-2">
+      <h3 className="font-[family-name:var(--font-lato)] text-xl font-bold text-[#102c4c] sm:text-2xl">
         {dict.noResultsTitle}
       </h3>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mx-auto">
+      <p className="mx-auto mt-2 max-w-md font-[family-name:var(--font-lato)] text-sm text-[#4c6577]">
         {dict.noResultsDescription}
       </p>
     </motion.div>

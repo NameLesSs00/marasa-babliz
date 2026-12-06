@@ -3,8 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FaMapMarkerAlt } from "react-icons/fa";
-import { FiShoppingCart } from "react-icons/fi";
+import {
+  FiArrowRight,
+  FiMapPin,
+  FiShoppingCart,
+} from "react-icons/fi";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { TripApiItem } from "@/models/trip";
@@ -22,6 +25,7 @@ export interface BestTripItemData {
   adultPrice: number;
   currencyName: string;
   categoryName?: string;
+  tripTypeName?: string;
   imageUrl: string | null;
   durationValue?: number;
   durationTypeName?: string;
@@ -33,7 +37,17 @@ interface BestTripCardProps {
   rawTrip?: TripApiItem;
   index: number;
   locale: string;
-  dict: any;
+  dict: {
+    homePage: {
+      bestTrips: {
+        fromPerson?: string;
+        bookNow?: string;
+        addToCart?: string;
+        priceOnContact?: string;
+        noImage?: string;
+      };
+    };
+  };
   shouldReduceMotion: boolean | null;
 }
 
@@ -49,6 +63,8 @@ export default function BestTripCard({
   const router = useRouter();
   const addTrip = useCartStore((state) => state.addTrip);
   const detailsPath = buildTripDetailsPath(locale, trip.id, trip.name);
+
+  const badgeLabel = trip.tripTypeName || trip.categoryName;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -67,102 +83,102 @@ export default function BestTripCard({
   };
 
   return (
-    <motion.div
-      className="group w-full h-full bg-white rounded-[28px] overflow-hidden shadow-xl flex flex-col justify-between transition-all duration-300 hover:shadow-2xl"
-      initial={shouldReduceMotion ? undefined : { opacity: 0, y: 30 }}
+    <motion.article
+      className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-[#dbe8ed] bg-white shadow-[0_10px_25px_rgba(21,63,96,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b5d5e0] hover:shadow-[0_18px_38px_rgba(21,63,96,0.11)]"
+      initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-      whileHover={shouldReduceMotion ? undefined : { y: -6 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{
-        duration: 0.5,
-        delay: index * 0.12,
+        duration: 0.45,
+        delay: index * 0.08,
         ease: EASING,
       }}
     >
-      <div>
-        {/* Image & Badge Container - Clickable Link */}
-        <Link
-          href={detailsPath}
-          className="block relative w-full aspect-[16/10] overflow-hidden bg-[#013E51]/10 cursor-pointer"
-        >
-          {trip.categoryName && (
-            <span className="absolute top-4 left-4 z-10 px-4 py-1.5 rounded-full bg-[#013E51]/90 text-white text-xs font-semibold backdrop-blur-md shadow-xs">
-              {trip.categoryName}
+      {/* Photo & Tag */}
+      <Link
+        href={detailsPath}
+        className="relative block h-[200px] w-full shrink-0 overflow-hidden bg-[#e5f6fb] sm:h-[220px]"
+      >
+        {badgeLabel && (
+          <span className="absolute top-4 left-4 z-10 rounded-full bg-[#dff7fc]/95 px-4 py-2 font-[family-name:var(--font-lato)] text-[13px] font-bold tracking-tight text-[#07506e] shadow-sm backdrop-blur-xs sm:text-sm">
+            {badgeLabel}
+          </span>
+        )}
+
+        <SafeImage
+          src={trip.imageUrl}
+          alt={trip.name}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+          placeholderLabel={t.noImage || "No Image"}
+        />
+      </Link>
+
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-3 flex items-center gap-1.5 font-[family-name:var(--font-lato)] text-[13px] font-medium text-[#58717a]">
+          <FiMapPin className="h-4 w-4 shrink-0 text-[#087da5]" />
+          <span className="line-clamp-1">{trip.location}</span>
+          {trip.durationValue && trip.durationTypeName && (
+            <span className="ml-2 px-2 py-0.5 rounded-full border border-[#dbe8ed] text-[11px] font-medium text-[#087da5]">
+              {trip.durationValue} {trip.durationTypeName}
             </span>
           )}
+        </div>
 
-          <SafeImage
-            src={trip.imageUrl}
-            alt={trip.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
-            placeholderLabel={t.noImage || "No Image"}
-          />
+        <Link href={detailsPath} className="block">
+          <h3 className="line-clamp-2 font-[family-name:var(--font-lato)] text-[22px] font-bold leading-[1.15] tracking-[-0.03em] text-[#102c4c] transition-colors group-hover:text-[#087da5] sm:text-[25px]">
+            {trip.name}
+          </h3>
         </Link>
 
-        {/* Card Information */}
-        <div className="p-5 space-y-3">
-          {/* Location & Duration Row */}
-          <div className="flex items-center justify-between text-xs font-[family-name:var(--font-lato)]">
-            <span className="flex items-center gap-1.5 text-[#888888] font-medium">
-              <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#E8B34A]" />
-              <span className="line-clamp-1">{trip.location}</span>
-            </span>
+        {trip.description && (
+          <p className="mt-3 mb-5 line-clamp-2 font-[family-name:var(--font-lato)] text-[15px] leading-[1.6] text-[#4c6577]">
+            {trip.description}
+          </p>
+        )}
 
-            {trip.durationValue && trip.durationTypeName && (
-              <span className="text-[#888888] font-medium shrink-0">
-                {trip.durationValue} {trip.durationTypeName}
-              </span>
-            )}
-          </div>
-
-          {/* Trip Title - Clickable Link */}
-          <Link
-            href={detailsPath}
-            className="block group-hover:text-[#025a75] transition-colors"
-          >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-xl lg:text-[23px] font-bold text-[#013E51] leading-tight line-clamp-3 min-h-[76px] lg:min-h-[84px]">
-              {trip.name}
-            </h3>
-          </Link>
-
-          {/* Price */}
-          <div className="flex items-baseline gap-2 pt-0.5 font-[family-name:var(--font-lato)]">
+        {/* Price & Actions Bar */}
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#dbe8ed] pt-[19px]">
+          <div>
             {Number(trip.adultPrice) <= 0 ? (
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E8B34A]/15 text-[#013E51] font-bold text-xs sm:text-[13px] border border-[#E8B34A]/30">
+              <span className="inline-flex items-center rounded-full bg-[#fff6e8] px-3 py-1 font-[family-name:var(--font-lato)] text-xs font-bold text-[#102c4c]">
                 {t.priceOnContact || "Price available on contact"}
               </span>
             ) : (
               <>
-                <span className="font-bold text-xl lg:text-2xl text-[#013E51]">
-                  {trip.adultPrice.toFixed(2)} {trip.currencyName || "€"}
-                </span>
-                <span className="text-xs text-[#888888]">{t.perPerson}</span>
+                <small className="block font-[family-name:var(--font-lato)] text-xs text-[#4c6577]">
+                  {t.fromPerson || "From / person"}
+                </small>
+                <strong className="font-[family-name:var(--font-lato)] text-[26px] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#0c638b] sm:text-[29px]">
+                  {trip.adultPrice} {trip.currencyName || "€"}
+                </strong>
               </>
             )}
           </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              aria-label={t.addToCart || "Add to Cart"}
+              title={t.addToCart || "Add to Cart"}
+              className="grid h-[46px] w-[46px] shrink-0 cursor-pointer place-items-center rounded-full border border-[#b5d5e0] bg-white text-[#076b8b] transition hover:border-[#087da5] hover:bg-[#e6f9fb]"
+            >
+              <FiShoppingCart className="h-4 w-4" />
+            </button>
+
+            <Link
+              href={detailsPath}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#ffad3d] px-4 py-2.5 font-[family-name:var(--font-lato)] text-sm font-bold whitespace-nowrap text-[#102c4c] transition hover:brightness-95"
+            >
+              <span>{t.bookNow || "Plan trip"}</span>
+              <FiArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
-
-      {/* Action Buttons Row */}
-      <div className="px-5 pb-5 pt-1 grid grid-cols-2 gap-3 font-[family-name:var(--font-lato)]">
-        <Link
-          href={detailsPath}
-          className="w-full py-2.5 px-4 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-sm font-semibold transition-all flex items-center justify-center text-center shadow-xs active:scale-[0.98]"
-        >
-          {t.bookNow}
-        </Link>
-
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          className="w-full py-2.5 px-4 rounded-xl border border-[#013E51] hover:bg-[#013E51]/5 text-[#013E51] text-sm font-semibold transition-all flex items-center justify-center gap-2 text-center active:scale-[0.98] cursor-pointer"
-        >
-          <FiShoppingCart className="w-4 h-4 shrink-0" />
-          <span>{t.addToCart}</span>
-        </button>
-      </div>
-    </motion.div>
+    </motion.article>
   );
 }

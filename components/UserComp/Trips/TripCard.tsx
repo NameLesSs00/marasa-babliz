@@ -45,7 +45,7 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
   const imageUrl = resolveApiImageUrl(primaryImageRaw);
 
   const destinationName =
-    trip.destination || trip.destinationInfo?.name || "Hurghada";
+    trip.destination || trip.destinationInfo?.name || "Marsa Alam, Egypt";
 
   const tripTypeName = trip.tripTypeName || "Trip";
 

@@ -84,8 +84,8 @@
   "contact": {
     "hero": {
       "heading": "Get in Touch Along the Red Sea",
-      "description": "Plan Red Sea excursions, hotel stays, and private transfers with our Hurghada team. Direct local support in five languages every day.",
-      "location": "Hurghada El Kawther, Egypt"
+      "description": "Plan Red Sea excursions, diving trips, and coastal adventures with our Marsa Alam team.",
+      "location": "Marsa Alam, Egypt"
     },
     "cards": {
       "whatsapp": "WhatsApp",
@@ -255,6 +255,7 @@
       "emptyDescription": "Check back soon for new travel stories, itineraries, and diving guides.",
       "errorTitle": "Unable to load blog posts",
       "errorDescription": "Please check your connection and try again.",
+      "retry": "Try again",
       "endOfStoriesTitle": "End of Stories",
       "endOfStoriesDescription": "You have viewed all available articles. Check back regularly for new updates and guides.",
       "loadingMore": "Loading more posts..."
@@ -270,13 +271,18 @@
   },
   "homePage": {
     "hero": {
-      "titlePart1": "Discover the",
-      "titlePart2": "Beauty of",
-      "titleHighlight": "Egypt",
+      "eyebrow": "Egypt · Red Sea · Marsa Alam",
+      "titlePart1": "Life is better",
+      "titlePart2": "",
+      "titleHighlight": "underwater.",
       "subheading": "Your Journey, Beyond Ordinary",
-      "description": "From the timeless wonders of ancient civilizations to the breathtaking beauty of the Red Sea, discover Egypt through exceptional journeys crafted around your dreams.",
-      "exploreTrips": "Explore Trips",
-      "exploreDestinations": "Explore Destinations"
+      "description": "Dive into the extraordinary waters of Marsa Alam. From colorful house reefs to unforgettable adventures out at sea.",
+      "exploreTrips": "Explore our trips",
+      "exploreDestinations": "Discover dive sites",
+      "location": "Marsa Alam, Egypt",
+      "scrollCue": "Scroll to explore",
+      "stampTop": "THE RED SEA",
+      "stampBottom": "23° NORTH"
     },
     "heroSearch": {
       "tabs": {
@@ -344,9 +350,10 @@
       }
     },
     "topDestinations": {
-      "heading": "Top Destinations",
-      "subtitle": "Sea, desert and history in perfect harmony",
-      "viewAll": "View All Destinations",
+      "eyebrow": "Dive sites",
+      "heading": "The Red Sea is calling.",
+      "subtitle": "Explore the places that make Marsa Alam special. Each site offers a different encounter with the Red Sea.",
+      "viewAll": "Explore related trips",
       "noDestinations": "No destinations available at the moment.",
       "trip": "Trip",
       "trips": "Trips"
@@ -403,38 +410,80 @@
       "contactUs": "Contact Us"
     },
     "reviews": {
-      "eyebrow": "TRAVELER STORIES",
-      "heading": "What Our Travelers Say",
-      "divider": "Real experiences from guests who explored the Red Sea, the Nile and beyond with us.",
-      "averageRating": "Average Rating",
-      "basedOn": "Based on {{count}} reviews",
+      "eyebrow": "GUEST STORIES",
+      "heading": "Good times. Great memories.",
+      "divider": "A space for genuine guest experiences, from first-time snorkelers to returning divers.",
+      "totalReviews": "Total reviews",
       "writeReview": "Write a Review",
-      "loading": "Loading traveler reviews...",
-      "noReviews": "No Reviews Submitted Yet",
-      "noReviewsDesc": "Be the first traveler to share your Egypt Travel Swiss journey with the community.",
-      "writeFirstReview": "Write First Review",
+      "noReviews": "No current reviews yet",
+      "noReviewsDesc": "Guest stories will appear here when travelers share their experiences.",
+      "loadError": "We couldn't load reviews right now.",
+      "retry": "Try again",
+      "refreshError": "We couldn't refresh reviews. Previously loaded reviews are still shown.",
       "previousReviews": "Previous reviews",
-      "nextReviews": "Next reviews",
-      "goToSlide": "Go to slide {{number}}"
+      "nextReviews": "Next reviews"
+    },
+    "trust": {
+      "safety": "Safety-led experiences",
+      "knowledge": "Local Red Sea knowledge",
+      "skillLevels": "Adventures for different skill levels"
     },
     "categories": {
-      "heading": "Categories",
-      "subtitle": "Everything for Your Egyptian Adventure",
-      "viewAll": "View All Categories",
-      "exploreTrips": "Explore Trips",
-      "emptyTitle": "No categories available at the moment."
+      "eyebrow": "Our experiences",
+      "heading": "Explore your way.",
+      "subtitle": "Discover the Red Sea and beyond through experiences tailored to your pace and style.",
+      "viewAll": "View all",
+      "exploreTrips": "Explore",
+      "emptyTitle": "No trip types available at the moment."
     },
     "bestTrips": {
-      "titlePart1": "BEST",
-      "titlePart2": "TRIPS",
-      "subtitle": "Our most loved experiences across Egypt, from the Red Sea reefs to the timeless wonders of the Nile.",
-      "bookNow": "Book Now",
+      "eyebrow": "Featured trips",
+      "heading": "Make it an adventure.",
+      "titlePart1": "Make it an",
+      "titlePart2": "adventure.",
+      "subtitle": "Browse individual trips, compare the experience and choose the right day out.",
+      "allTrips": "All trips",
+      "fromPerson": "From / person",
+      "bookNow": "Plan trip",
       "addToCart": "Add to Cart",
-      "viewMore": "View More",
+      "viewMore": "View all trips",
       "perPerson": "/ person",
       "priceOnContact": "Price available on contact",
       "noTrips": "No trips available at the moment.",
       "noImage": "No image"
+    },
+    "gallery": {
+      "eyebrow": "Beneath the surface",
+      "heading": "Postcards from below.",
+      "description": "A visual journey from the shallow reefs to the deep blue. Take a closer look at the Red Sea.",
+      "exploreGallery": "Explore the gallery",
+      "collection": "The Red Sea collection · Illustrative photography",
+      "featuredCardEyebrow": "01 / MARINE ENCOUNTERS",
+      "featuredCardTitle": "In the company of turtles.",
+      "photoCaptions": [
+        "Into the blue",
+        "Life on the reef",
+        "Ocean wanderers"
+      ],
+      "tripCta": "Make your own memories",
+      "loading": "Loading gallery images.",
+      "photoLabel": "Gallery photo {{number}}",
+      "openPhoto": "Open gallery photo {{number}}",
+      "viewer": "Photo viewer",
+      "closeViewer": "Close photo viewer",
+      "previousPhoto": "Previous photo",
+      "nextPhoto": "Next photo",
+      "empty": "Our gallery is being prepared. Please check back soon.",
+      "error": "We couldn't load the gallery right now.",
+      "retry": "Try again"
+    },
+    "blog": {
+      "eyebrow": "THE RED SEA JOURNAL",
+      "heading": "The ocean journal.",
+      "subtitle": "Practical guides and stories to help you get more from your underwater adventure.",
+      "readAll": "Read all articles",
+      "emptyTitle": "No stories published yet",
+      "emptyDescription": "Check back soon for new travel stories, itineraries, and diving guides."
     }
   },
   "faq": {
@@ -464,24 +513,25 @@
   "nav": {
     "home": "Home",
     "trips": "Trips",
-    "destinations": "Destinations",
+    "tripTypes": "Experiences",
+    "destinations": "Dive Sites",
     "divingCourses": "Diving Courses",
     "accommodation": "Accommodation",
     "transfers": "Transfers",
     "flights": "Flights",
     "blog": "Blog",
-    "faq": "FAQ",
-    "about": "About",
-    "aboutUs": "About Us",
-    "contactUs": "Contact Us",
+    "faq": "FAQs",
+    "about": "Our Story",
+    "aboutUs": "Our Story",
+    "contactUs": "Get in Touch",
     "aboutAndInfo": "About & Information",
-    "bookNow": "Book Now",
+    "bookNow": "Book a trip",
     "cartAriaLabel": "View shopping cart",
     "menuOpenAriaLabel": "Open navigation menu",
     "menuCloseAriaLabel": "Close navigation menu"
   },
   "footer": {
-    "tagline": "Exceptional journeys crafted around your dreams, from the Red Sea to the Nile.",
+    "tagline": "Explore the Red Sea, from its shallow house reefs to its offshore dive sites in Marsa Alam.",
     "explore": "Explore",
     "services": "Services",
     "company": "Company",
@@ -491,16 +541,16 @@
     "links": {
       "home": "Home",
       "trips": "Trips",
-      "tripTypes": "Trip Types",
-      "destinations": "Destinations",
+      "tripTypes": "Experiences",
+      "destinations": "Dive Sites",
       "divingCourses": "Diving Courses",
       "accommodation": "Accommodation",
       "transfers": "Transfers",
       "flighting": "Flighting",
-      "blog": "Blog",
-      "aboutUs": "About Us",
-      "faq": "FAQ",
-      "contactUs": "Contact Us"
+      "blog": "Journal",
+      "aboutUs": "Our Story",
+      "faq": "FAQs",
+      "contactUs": "Get in Touch"
     }
   },
   "divingCourses": {
@@ -968,13 +1018,14 @@
     "chooseUs": "Choose Us",
     "description": "From the Red Sea reefs to the temples of the Nile, we plan every detail so you can simply enjoy an authentic, safe and unforgettable Egyptian journey.",
     "safetyTitle": "Safety First Always",
-    "safetySubtitle": "Certified & insured",
+    "safetyDescription": "Certified instructors, maintained equipment, and clear safety briefings on every trip.",
     "exclusiveTitle": "Exclusive Trips",
-    "exclusiveSubtitle": "Curated experiences",
+    "exclusiveDescription": "Curated experiences crafted for authenticity and unforgettable memories.",
     "guidesTitle": "Professional Guides",
-    "guidesSubtitle": "Local experts",
-    "hotelsTitle": "Hand-Picked Hotels",
-    "hotelsSubtitle": "Top-rated stays"
+    "guidesDescription": "Local experts who know the history, culture, and hidden gems of Egypt.",
+    "equipmentTitle": "Hand-Picked Hotels",
+    "equipmentDescription": "Top-rated accommodations selected for comfort, location, and guest reviews.",
+    "badgeText": "15 Years Excellence"
   },
   "flightsPage": {
     "heroEyebrow": "RED SEA & NILE AIR DESK",

@@ -14,7 +14,7 @@ export default function TripOverviewCard({
   trip,
   dict,
 }: TripOverviewCardProps) {
-  const destination = trip.destination || trip.destinationInfo?.name || "Hurghada, Red Sea";
+  const destination = trip.destination || trip.destinationInfo?.name || "Marsa Alam, Egypt";
   const tripType = trip.tripTypeName || "Tour";
 
   // Duration label

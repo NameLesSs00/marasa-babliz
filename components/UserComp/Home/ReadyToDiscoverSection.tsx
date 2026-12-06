@@ -19,21 +19,22 @@ export default function ReadyToDiscoverSection() {
         className="-z-20 object-cover object-center"
       />
       <div className="absolute inset-0 -z-10 bg-[#052A36]/75" />
-      <div className="mx-auto flex w-[calc(100%_-_36px)] max-w-[1320px] flex-col gap-8 lg:w-[calc(100%_-_56px)] lg:flex-row lg:items-end lg:justify-between">
+      <div className="mx-auto flex w-[calc(100%-36px)] max-w-[1240px] flex-col gap-8 md:w-[calc(100%-56px)] lg:flex-row lg:items-center lg:justify-between xl:w-[calc(100%-112px)]">
         <div className="max-w-2xl">
-          <p className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.2em] text-[#FFAD3D]">
-            Your next adventure
+          <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#b9e9e2]">
+            <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+            <span>Your next adventure</span>
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-cormorant)] text-4xl font-bold leading-[0.95] text-white sm:text-5xl lg:text-6xl">
+          <h2 className="font-[family-name:var(--font-lato)] text-[35px] font-extrabold leading-[1.12] tracking-[-0.045em] text-white sm:text-[42px] lg:text-[49px]">
             Ready to discover a different world?
           </h2>
-          <p className="mt-5 max-w-xl font-[family-name:var(--font-lato)] text-sm leading-relaxed text-white/85 sm:text-base">
-            Choose your Egypt experience and start planning your next adventure.
+          <p className="mt-4 max-w-xl font-[family-name:var(--font-lato)] text-[16px] leading-[1.65] text-[#d0e4e3] sm:text-[17px]">
+            Choose your Red Sea experience and start planning your trip.
           </p>
         </div>
         <Link
           href={`/${locale}/trips`}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 self-start rounded-lg bg-[#FFAD3D] px-6 py-3 font-[family-name:var(--font-lato)] text-sm font-bold text-[#102C4C] transition hover:bg-[#F5C978] lg:self-auto"
+          className="inline-flex min-h-[54px] shrink-0 items-center justify-center gap-3 self-start rounded-full bg-[#ffac31] px-[25px] py-[14px] font-[family-name:var(--font-lato)] text-[15px] font-bold text-[#122e43] transition hover:brightness-95 lg:self-auto"
         >
           <span>Find your trip</span>
           <FiArrowRight className="h-4 w-4" />

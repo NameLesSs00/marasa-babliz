@@ -1,9 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { FiArrowUpRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import {
   animate,
   motion,
@@ -11,10 +9,11 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from "framer-motion";
+import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { TbScubaMask } from "react-icons/tb";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useTripTypesQuery } from "@/features/tripTypes/useTripTypes";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
-import CategoriesDecorations from "./CategoriesDecorations";
 import HomeCategoryCard from "./HomeCategoryCard";
 
 const EASING = [0.22, 1, 0.36, 1] as const;
@@ -36,18 +35,17 @@ export default function CategoriesSection() {
     [locale]
   );
 
-  const { data: tripTypes = [], isLoading } = useTripTypesQuery({
-    PageSize: 1000,
+  const { data: rawTripTypes = [], isLoading } = useTripTypesQuery({
+    PageSize: 6,
     language: backendLanguage,
   });
 
-  const syncNavState = useCallback(
-    (currentX: number, limit: number) => {
-      setCanPrev(currentX < -2);
-      setCanNext(limit > 2 && currentX > -limit + 2);
-    },
-    []
-  );
+  const tripTypes = useMemo(() => rawTripTypes.slice(0, 6), [rawTripTypes]);
+
+  const syncNavState = useCallback((currentX: number, limit: number) => {
+    setCanPrev(currentX < -2);
+    setCanNext(limit > 2 && currentX > -limit + 2);
+  }, []);
 
   useMotionValueEvent(x, "change", (latest) => {
     syncNavState(latest, maxDrag);
@@ -74,8 +72,8 @@ export default function CategoriesSection() {
   }, [tripTypes.length, syncNavState, x]);
 
   const handleSlide = (direction: "prev" | "next") => {
-    const viewportWidth = viewportRef.current?.clientWidth ?? 300;
-    const step = Math.max(220, Math.round(viewportWidth * 0.65));
+    const viewportWidth = viewportRef.current?.clientWidth ?? 320;
+    const step = Math.max(280, Math.round(viewportWidth * 0.65));
     const current = x.get();
     const target =
       direction === "next"
@@ -88,94 +86,100 @@ export default function CategoriesSection() {
     });
   };
 
+  const catDict = dict.homePage.categories as {
+    eyebrow?: string;
+    heading?: string;
+    subtitle?: string;
+    viewAll?: string;
+    exploreTrips?: string;
+    emptyTitle?: string;
+  };
+
+  const t = {
+    eyebrow: catDict?.eyebrow || "Our experiences",
+    heading: catDict?.heading || "Explore your way.",
+    subtitle:
+      catDict?.subtitle ||
+      "Discover the Red Sea and beyond through experiences tailored to your pace and style.",
+    viewAll: catDict?.viewAll || "View all",
+    exploreTrips: catDict?.exploreTrips || "Explore",
+    emptyTitle: catDict?.emptyTitle || "No trip types available at the moment.",
+  };
+
   return (
-    <section className="relative overflow-hidden w-full pt-24 pb-28 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-16 bg-[#F7EDE1]">
-      <CategoriesDecorations />
-      <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-12 lg:px-20 xl:px-24">
-        {/* Section Title with Decorative SVG Lines */}
-        <div className="text-center mb-2">
-          <div className="inline-flex flex-nowrap items-center justify-center gap-3 sm:gap-5 lg:gap-6">
-            <motion.div
-              aria-hidden="true"
-              className="shrink-0"
-              style={{ transformOrigin: "right" }}
-              initial={shouldReduceMotion ? undefined : { opacity: 0, scaleX: 0 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, scaleX: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, ease: EASING }}
-            >
-              <Image
-                src="/triptypes/shape.svg"
-                alt=""
-                width={140}
-                height={15}
-                draggable={false}
-                className="w-16 sm:w-28 lg:w-[140px] h-auto select-none pointer-events-none"
-              />
-            </motion.div>
+    <section
+      id="experiences"
+      className="relative w-full overflow-hidden py-16 sm:py-[100px]"
+      style={{
+        background:
+          "radial-gradient(ellipse at 95% 5%, #e6f9fb 0%, transparent 35%), #ffffff",
+      }}
+    >
+      {/* Background Canvas Icons */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 120"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="pointer-events-none absolute top-4 right-4 z-0 h-24 w-24 -rotate-6 select-none text-[#087da5]/20 sm:top-8 sm:right-12 sm:h-32 sm:w-32"
+      >
+        <circle cx="42" cy="24" r="4" />
+        <circle cx="58" cy="14" r="2.5" />
+        <circle cx="66" cy="28" r="3" />
+        <path d="M14 52c10-10 20-10 30 0s20 10 30 0 20-10 32 0" />
+        <path d="M10 72c11-11 22-11 33 0s22 11 33 0 22-11 34 0" />
+        <path d="M16 92c10-10 20-10 30 0s20 10 30 0 20-10 30 0" />
+      </svg>
+      <TbScubaMask
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-44 w-44 -rotate-12 select-none text-[#087da5]/15 sm:bottom-2 sm:left-6 sm:h-56 sm:w-56"
+      />
 
-            <motion.h2
-              className="whitespace-nowrap font-[family-name:var(--font-cormorant)] text-2xl sm:text-4xl lg:text-[50px] font-bold tracking-[0.04em] text-[#013E51] uppercase leading-none"
-              initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, ease: EASING }}
-            >
-              {dict.homePage.categories.heading}
-            </motion.h2>
-
-            <motion.div
-              aria-hidden="true"
-              className="shrink-0"
-              style={{ transformOrigin: "left" }}
-              initial={shouldReduceMotion ? undefined : { opacity: 0, scaleX: 0 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, scaleX: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, ease: EASING }}
-            >
-              <Image
-                src="/triptypes/shape.svg"
-                alt=""
-                width={140}
-                height={15}
-                draggable={false}
-                className="w-16 sm:w-28 lg:w-[140px] h-auto select-none pointer-events-none"
-              />
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Subtitle & View All Header */}
+      <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">
+        {/* Section Header */}
         <motion.div
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-12 text-center sm:text-left"
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 15 }}
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.1, ease: EASING }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55, ease: EASING }}
+          className="mb-8 flex flex-col justify-between gap-6 sm:mb-11 sm:flex-row sm:items-end"
         >
-          <p className="font-[family-name:var(--font-lato)] text-base sm:text-xl lg:text-[22px] text-[#888888] font-normal mx-auto sm:mx-0">
-            {dict.homePage.categories.subtitle}
-          </p>
+          <div className="max-w-[760px]">
+            <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087fa5]">
+              <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#ff9c20]" />
+              <span>{t.eyebrow}</span>
+            </p>
+            <h2 className="font-[family-name:var(--font-lato)] text-[35px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#102c4c] sm:text-[42px] lg:text-[49px]">
+              {t.heading}
+            </h2>
+            <p className="mt-[15px] max-w-[650px] font-[family-name:var(--font-lato)] text-[16px] leading-[1.65] text-[#51697c] sm:text-[17px]">
+              {t.subtitle}
+            </p>
+          </div>
 
           <Link
-            href={`/${locale}/categories`}
-            className="hidden sm:inline-flex items-center gap-1.5 font-[family-name:var(--font-lato)] text-base font-semibold text-[#013E51] hover:text-[#E8B34A] transition-colors group self-start sm:self-auto"
+            href={`/${locale}/trip-types`}
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-3 self-start rounded-full border border-[#b5d5e0] px-6 py-3 font-[family-name:var(--font-lato)] text-[15px] font-bold text-[#076b8b] transition hover:bg-[#e6f9fb]/60 sm:self-auto"
           >
-            <span>{dict.homePage.categories.viewAll}</span>
-            <FiArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>{t.viewAll}</span>
+            <FiArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>
 
         {/* Loading Skeleton */}
         {isLoading && (
-          <div className="flex overflow-hidden gap-4 sm:gap-6 lg:gap-7 pb-3">
-            {[1, 2, 3, 4, 5].map((idx) => (
+          <div className="flex gap-6 overflow-hidden py-2">
+            {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="flex flex-col items-center w-[170px] sm:w-[220px] lg:w-[240px] xl:w-[260px] 2xl:w-[280px] shrink-0 animate-pulse"
+                className="w-[280px] shrink-0 animate-pulse rounded-[24px] border border-[#d6e7ed] bg-white p-4 pb-6 sm:w-[330px] lg:w-[365px]"
               >
-                <div className="w-full aspect-[1/1.7] rounded-[200px] bg-[#013E51]/10 border-[4px] border-[#E8B34A]/30" />
-                <div className="h-4 bg-gray-300 rounded w-24 mt-4" />
+                <div className="h-[230px] w-full rounded-[16px] bg-[#e5f6fb] sm:h-[255px]" />
+                <div className="mt-5 h-6 w-2/3 rounded bg-[#dbe8ed]" />
+                <div className="mt-5 h-4 w-1/2 rounded bg-[#dbe8ed]" />
               </div>
             ))}
           </div>
@@ -183,46 +187,43 @@ export default function CategoriesSection() {
 
         {/* Empty State */}
         {!isLoading && tripTypes.length === 0 && (
-          <motion.div
-            className="text-center py-12"
-            initial={shouldReduceMotion ? undefined : { opacity: 0 }}
-            whileInView={shouldReduceMotion ? undefined : { opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: EASING }}
-          >
-            <p className="font-[family-name:var(--font-lato)] text-base text-[#013E51]/70">
-              {dict.homePage.categories.emptyTitle}
+          <div className="rounded-[24px] border border-[#d6e7ed] bg-white px-6 py-12 text-center">
+            <p className="font-[family-name:var(--font-lato)] text-base text-[#51697c]">
+              {t.emptyTitle}
             </p>
-          </motion.div>
+          </div>
         )}
 
-        {/* Draggable Categories Carousel with Left/Right Buttons */}
+        {/* Draggable Horizontal Trip Types Carousel */}
         {!isLoading && tripTypes.length > 0 && (
           <div className="relative">
             {maxDrag > 0 && (
               <>
                 <button
                   type="button"
-                  aria-label="Previous categories"
+                  aria-label="Previous trip types"
                   disabled={!canPrev}
                   onClick={() => handleSlide("prev")}
-                  className="absolute -left-2 sm:-left-4 top-[42%] -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 border border-[#E8B34A] text-[#013E51] shadow-md flex items-center justify-center transition-all hover:bg-[#013E51] hover:text-white disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                  className="absolute top-1/2 -left-3 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white/95 text-[#087da5] shadow-md transition hover:border-[#087da5] hover:bg-[#087da5] hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:grid lg:-left-5"
                 >
-                  <FiChevronLeft className="w-5 h-5" />
+                  <FiChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   type="button"
-                  aria-label="Next categories"
+                  aria-label="Next trip types"
                   disabled={!canNext}
                   onClick={() => handleSlide("next")}
-                  className="absolute -right-2 sm:-right-4 top-[42%] -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 border border-[#E8B34A] text-[#013E51] shadow-md flex items-center justify-center transition-all hover:bg-[#013E51] hover:text-white disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                  className="absolute top-1/2 -right-3 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[#c9e4ed] bg-white/95 text-[#087da5] shadow-md transition hover:border-[#087da5] hover:bg-[#087da5] hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:grid lg:-right-5"
                 >
-                  <FiChevronRight className="w-5 h-5" />
+                  <FiChevronRight className="h-5 w-5" />
                 </button>
               </>
             )}
 
-            <div ref={viewportRef} className="overflow-hidden px-1 py-2">
+            <div
+              ref={viewportRef}
+              className="overflow-x-clip overflow-y-visible px-2 py-8 -my-5"
+            >
               <motion.div
                 ref={trackRef}
                 style={{ x }}
@@ -243,14 +244,14 @@ export default function CategoriesSection() {
                     isDraggingRef.current = false;
                   }, 60);
                 }}
-                className="flex items-stretch gap-4 sm:gap-6 lg:gap-7 w-max min-w-full cursor-grab active:cursor-grabbing select-none will-change-transform"
+                className="flex w-max min-w-full cursor-grab items-stretch gap-6 select-none will-change-transform active:cursor-grabbing"
               >
                 {tripTypes.map((type) => (
                   <HomeCategoryCard
                     key={type.id}
                     type={type}
                     locale={locale}
-                    exploreLabel={dict.homePage.categories.exploreTrips}
+                    exploreLabel={t.exploreTrips}
                     onCardClick={(e) => {
                       if (isDraggingRef.current) {
                         e.preventDefault();
@@ -262,22 +263,6 @@ export default function CategoriesSection() {
             </div>
           </div>
         )}
-
-        {/* Mobile View All Button */}
-        <motion.div
-          className="mt-8 sm:hidden flex justify-center w-full"
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 15 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2, ease: EASING }}
-        >
-          <Link
-            href={`/${locale}/categories`}
-            className="w-full max-w-sm h-[50px] rounded-full border-2 border-[#013E51] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-sm flex items-center justify-center hover:bg-[#013E51] hover:text-white transition-colors"
-          >
-            {dict.homePage.categories.viewAll}
-          </Link>
-        </motion.div>
       </div>
     </section>
   );

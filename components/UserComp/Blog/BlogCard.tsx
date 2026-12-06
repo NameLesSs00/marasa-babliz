@@ -18,47 +18,11 @@ interface BlogCardProps {
   onRead?: (post: BlogApiItem) => void;
 }
 
-function getBlogTag(post: BlogApiItem, tags: Record<string, string>): string {
-  const text = `${post.title || ""} ${post.content || ""}`.toLowerCase();
-  
-  if (
-    text.includes("dive") ||
-    text.includes("scuba") ||
-    text.includes("reef") ||
-    text.includes("snorkeling")
-  ) {
-    return tags.diving;
-  } else if (
-    text.includes("cairo") ||
-    text.includes("pyramid") ||
-    text.includes("culture") ||
-    text.includes("museum") ||
-    text.includes("temple") ||
-    text.includes("luxor")
-  ) {
-    return tags.culture;
-  } else if (
-    text.includes("time") ||
-    text.includes("when") ||
-    text.includes("season") ||
-    text.includes("tip") ||
-    text.includes("weather")
-  ) {
-    return tags.tips;
-  }
-  
-  return tags.travel;
-}
-
-function getReadTime(post: BlogApiItem): number {
-  const wordCount = (post.content || "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(3, Math.min(10, Math.ceil(wordCount / 200) || 5));
-}
-
-export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
+export default function BlogCard({
+  post,
+  index = 0,
+  onRead,
+}: BlogCardProps) {
   const { locale, dictionary: dict } = useLocale();
   const router = useRouter();
   const reduced = useReducedMotion();
@@ -68,8 +32,6 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
     : "";
 
   const detailsPath = buildBlogDetailsPath(locale, post.id, post.title);
-  const tag = getBlogTag(post, dict.blog.card.tags);
-  const readTime = getReadTime(post);
 
   const cardVariant = {
     initial: { opacity: 0, y: reduced ? 0 : 24 },
@@ -118,15 +80,6 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
 
         {/* Content Body */}
         <div className="p-6 sm:p-7">
-          {/* Eyebrow: TAG · X MIN READ */}
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#888888] tracking-wider uppercase mb-2.5 font-[family-name:var(--font-lato)]">
-            <span>{tag}</span>
-            <span className="text-[#888888]/60">·</span>
-            <span>
-              {readTime} {dict.blog.card.minRead}
-            </span>
-          </div>
-
           {/* Title */}
           <Link
             href={detailsPath}

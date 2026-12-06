@@ -40,6 +40,33 @@ export async function getReviewsProject(
   return response.data;
 }
 
+export async function getAllReviewsProject(): Promise<ReviewProjectItem[]> {
+  const pageSize = 10;
+  const reviews: ReviewProjectItem[] = [];
+  const seenIds = new Set<number>();
+
+  for (let pageNumber = 1; ; pageNumber += 1) {
+    const response = await getReviewsProject({ pageNumber, pageSize });
+    if (!response.success) {
+      throw new Error(
+        extractApiMessage(response, "Failed to fetch traveler reviews.")
+      );
+    }
+
+    if (!Array.isArray(response.data)) {
+      throw new Error("Review API returned an invalid review list.");
+    }
+
+    const page = response.data;
+    if (page.some((review) => seenIds.has(review.id))) {
+      throw new Error("Review pagination returned duplicate records.");
+    }
+    page.forEach((review) => seenIds.add(review.id));
+    reviews.push(...page);
+    if (page.length < pageSize) return reviews;
+  }
+}
+
 export async function getReviewProjectById(
   id: number
 ): Promise<ApiResponse<ReviewProjectItem>> {

@@ -116,7 +116,7 @@ export default function NotFoundPage() {
 
       {/* Brand Footer Strip */}
       <footer className="w-full py-6 text-center text-xs text-[#888888] border-t border-[#888888]/15 bg-white">
-        <p>© 2026 Egypt Travel Swiss. All rights reserved.</p>
+        <p>© 2026 Marsa Babliz. All rights reserved.</p>
       </footer>
     </div>
   );

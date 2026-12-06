@@ -42,7 +42,7 @@ export default function ContactLocationMap() {
         {mapsEmbedUrl && (
           <div className="relative w-full aspect-1044/833 max-h-[460px] min-h-[360px] rounded-[22px] overflow-hidden border-[1px] border-[#E8B34A] bg-[#EBF4F7]">
             <iframe
-              title="Hurghada Marina Location on Google Maps"
+              title="Marsa Alam, Egypt Location on Google Maps"
               src={mapsEmbedUrl}
               className="w-full h-full min-h-[360px] border-0 rounded-[22px]"
               loading="lazy"

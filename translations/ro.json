@@ -255,6 +255,7 @@
       "emptyDescription": "Verificati din nou curand pentru noi povesti de calatorie, itinerarii si ghiduri de scufundari.",
       "errorTitle": "Nu se pot incarca articolele de blog",
       "errorDescription": "Va rugam sa verificati conexiunea si incercati din nou.",
+      "retry": "Încearcă din nou",
       "endOfStoriesTitle": "Sfarsitul Povestilor",
       "endOfStoriesDescription": "Ati vizualizat toate articolele disponibile. Verificati regulat pentru noi actualizari si ghiduri.",
       "loadingMore": "Se incarca mai multe articole..."
@@ -406,16 +407,15 @@
       "eyebrow": "POVEȘTI DE CĂLĂTORI",
       "heading": "Ce Spun Călătorii Noștri",
       "divider": "Experiențe reale ale oaspeților care au explorat Marea Roșie, Nilul și multe altele împreună cu noi.",
-      "averageRating": "Rating Mediu",
-      "basedOn": "Bazat pe {{count}} recenzii",
+      "totalReviews": "Recenzii în total",
       "writeReview": "Scrie o Recenzie",
-      "loading": "Se încarcă recenziile călătorilor...",
-      "noReviews": "Nicio Recenzie Trimisă Încă",
+      "noReviews": "Momentan nu există recenzii",
       "noReviewsDesc": "Fii primul călător care îți împărtășește experiența Egypt Travel Swiss cu comunitatea.",
-      "writeFirstReview": "Scrie Prima Recenzie",
+      "loadError": "Recenziile nu pot fi încărcate momentan.",
+      "retry": "Încearcă din nou",
+      "refreshError": "Recenziile nu au putut fi actualizate. Cele încărcate anterior sunt afișate în continuare.",
       "previousReviews": "Recenzii anterioare",
-      "nextReviews": "Recenzii următoare",
-      "goToSlide": "Mergi la diapozitivul {{number}}"
+      "nextReviews": "Recenzii următoare"
     },
     "categories": {
       "heading": "Categorii",
@@ -435,6 +435,14 @@
       "priceOnContact": "Preț disponibil la contact",
       "noTrips": "Nu există excursii disponibile momentan.",
       "noImage": "Fără imagine"
+    },
+    "blog": {
+      "eyebrow": "JURNALUL MĂRII ROȘII",
+      "heading": "Jurnalul oceanului.",
+      "subtitle": "Ghiduri practice și povești care te ajută să te bucuri mai mult de aventura ta subacvatică.",
+      "readAll": "Citește toate articolele",
+      "emptyTitle": "Nu există articole publicate momentan",
+      "emptyDescription": "Revino în curând pentru povești noi de călătorie, itinerarii și ghiduri de scufundări."
     }
   },
   "faq": {

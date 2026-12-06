@@ -4,8 +4,7 @@ import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage"
 
 /**
  * Server-side fetch for homepage hero images.
- * Uses Next.js built-in `fetch` cache (`force-cache`) so the result is fetched
- * once per locale and reused across requests.
+ * Revalidates every 60 seconds so admin updates appear promptly without stale cache.
  */
 export async function fetchHeroImages(locale?: string): Promise<HeroImageItem[]> {
   try {
@@ -13,7 +12,7 @@ export async function fetchHeroImages(locale?: string): Promise<HeroImageItem[]>
     const url = `${API_BASE_URL}/api/HeroImage/GetAll?PageNumber=1&PageSize=20`;
 
     const res = await fetch(url, {
-      cache: "force-cache",
+      next: { revalidate: 60 },
       headers: {
         "Accept-Language": language.toLowerCase(),
       },

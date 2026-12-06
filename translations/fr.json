@@ -255,6 +255,7 @@
       "emptyDescription": "Revenez bientot pour de nouvelles histoires de voyage, des itineraires et des guides de plongee.",
       "errorTitle": "Impossible de charger les articles",
       "errorDescription": "Veuillez verifier votre connexion et reessayer.",
+      "retry": "Réessayer",
       "endOfStoriesTitle": "Fin des Histoires",
       "endOfStoriesDescription": "Vous avez consulte tous les articles disponibles. Revenez regulierement pour de nouvelles mises a jour et guides.",
       "loadingMore": "Chargement d'autres articles..."
@@ -406,16 +407,15 @@
       "eyebrow": "TÉMOIGNAGES DE VOYAGEURS",
       "heading": "Ce Que Disent Nos Voyageurs",
       "divider": "Expériences réelles d'invités qui ont exploré la Mer Rouge, le Nil et au-delà avec nous.",
-      "averageRating": "Note Moyenne",
-      "basedOn": "Basé sur {{count}} avis",
+      "totalReviews": "Avis au total",
       "writeReview": "Écrire un Avis",
-      "loading": "Chargement des avis des voyageurs...",
-      "noReviews": "Aucun Avis Soumis",
+      "noReviews": "Aucun avis pour le moment",
       "noReviewsDesc": "Soyez le premier voyageur à partager votre expérience Egypt Travel Swiss avec la communauté.",
-      "writeFirstReview": "Écrire le Premier Avis",
+      "loadError": "Impossible de charger les avis pour le moment.",
+      "retry": "Réessayer",
+      "refreshError": "Impossible d'actualiser les avis. Les avis déjà chargés restent affichés.",
       "previousReviews": "Avis précédents",
-      "nextReviews": "Avis suivants",
-      "goToSlide": "Aller à la diapositive {{number}}"
+      "nextReviews": "Avis suivants"
     },
     "categories": {
       "heading": "Catégories",
@@ -435,6 +435,14 @@
       "priceOnContact": "Prix disponible sur contact",
       "noTrips": "Aucun voyage disponible pour le moment.",
       "noImage": "Pas d'image"
+    },
+    "blog": {
+      "eyebrow": "LE JOURNAL DE LA MER ROUGE",
+      "heading": "Le journal de l'océan.",
+      "subtitle": "Des guides pratiques et des récits pour profiter pleinement de votre aventure sous-marine.",
+      "readAll": "Lire tous les articles",
+      "emptyTitle": "Aucun article publié pour le moment",
+      "emptyDescription": "Revenez bientôt pour découvrir de nouveaux récits de voyage, itinéraires et guides de plongée."
     }
   },
   "faq": {

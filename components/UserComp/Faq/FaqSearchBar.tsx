@@ -23,38 +23,31 @@ export default function FaqSearchBar({
     animate: { opacity: 1, scale: 1 },
     transition: {
       duration: reduced ? 0.15 : 0.5,
-      delay: reduced ? 0 : 0.4,
+      delay: reduced ? 0 : 0.3,
       ease: EASE,
     },
   };
 
-  const handleClear = () => {
-    onChange("");
-  };
-
   return (
-    <motion.div
-      {...searchBarVariant}
-      className="max-w-xl mx-auto relative"
-    >
+    <motion.div {...searchBarVariant} className="relative mx-auto max-w-xl">
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label="Search FAQ questions"
-        className="w-full px-5 py-3.5 pl-12 pr-12 rounded-full bg-white text-[#013E51] text-sm sm:text-base placeholder-gray-400 shadow-lg focus:outline-none focus:ring-2 focus:ring-[#E8B34A] transition-shadow"
+        className="w-full rounded-full border border-white/20 bg-white py-4 pr-12 pl-12 font-[family-name:var(--font-lato)] text-sm text-[#102c4c] placeholder-[#6a7b80] shadow-[0_14px_34px_rgba(3,28,44,0.28)] transition-shadow focus:outline-none focus:ring-2 focus:ring-[#ffad3d] sm:text-base"
       />
-      <FiSearch className="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-      
+      <FiSearch className="pointer-events-none absolute top-1/2 left-4.5 h-5 w-5 -translate-y-1/2 text-[#087da5]" />
+
       {value && (
         <button
           type="button"
-          onClick={handleClear}
+          onClick={() => onChange("")}
           aria-label="Clear search"
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+          className="absolute top-1/2 right-4 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#e6f9fb] text-[#087da5] transition-colors hover:bg-[#d0f0f5]"
         >
-          <FiX className="w-4 h-4 text-gray-600" />
+          <FiX className="h-4 w-4" />
         </button>
       )}
     </motion.div>

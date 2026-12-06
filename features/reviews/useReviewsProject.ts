@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
+  getAllReviewsProject,
   getReviewsProject,
   createReviewProject,
   deleteReviewProject,
@@ -19,6 +20,16 @@ export function useReviewsProjectList(params?: ReviewsProjectQueryParams) {
   return useQuery({
     queryKey: REVIEWS_PROJECT_QUERY_KEYS.list(params),
     queryFn: () => getReviewsProject(params),
+    staleTime: 1000 * 60 * 3,
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+}
+
+export function useAllReviewsProject() {
+  return useQuery({
+    queryKey: ["reviewsProject", "all"],
+    queryFn: getAllReviewsProject,
     staleTime: 1000 * 60 * 3,
     refetchOnWindowFocus: false,
     retry: 1,

@@ -255,6 +255,7 @@
       "emptyDescription": "Controlla presto per nuove storie di viaggio, itinerari e guide per immersioni.",
       "errorTitle": "Impossibile caricare gli articoli del blog",
       "errorDescription": "Controlla la tua connessione e riprova.",
+      "retry": "Riprova",
       "endOfStoriesTitle": "Fine delle Storie",
       "endOfStoriesDescription": "Hai visualizzato tutti gli articoli disponibili. Controlla regolarmente per nuovi aggiornamenti e guide.",
       "loadingMore": "Caricamento di altri articoli..."
@@ -406,16 +407,15 @@
       "eyebrow": "STORIE DI VIAGGIATORI",
       "heading": "Cosa Dicono i Nostri Viaggiatori",
       "divider": "Esperienze reali degli ospiti che hanno esplorato il Mar Rosso, il Nilo e oltre con noi.",
-      "averageRating": "Valutazione Media",
-      "basedOn": "Basato su {{count}} recensioni",
+      "totalReviews": "Recensioni totali",
       "writeReview": "Scrivi una Recensione",
-      "loading": "Caricamento recensioni viaggiatori...",
-      "noReviews": "Nessuna Recensione Ancora",
+      "noReviews": "Nessuna recensione al momento",
       "noReviewsDesc": "Sii il primo viaggiatore a condividere la tua esperienza Egypt Travel Swiss con la comunità.",
-      "writeFirstReview": "Scrivi la Prima Recensione",
+      "loadError": "Impossibile caricare le recensioni in questo momento.",
+      "retry": "Riprova",
+      "refreshError": "Impossibile aggiornare le recensioni. Sono ancora visibili quelle già caricate.",
       "previousReviews": "Recensioni precedenti",
-      "nextReviews": "Recensioni successive",
-      "goToSlide": "Vai alla diapositiva {{number}}"
+      "nextReviews": "Recensioni successive"
     },
     "categories": {
       "heading": "Categorie",
@@ -435,6 +435,14 @@
       "priceOnContact": "Prezzo disponibile su contatto",
       "noTrips": "Nessun viaggio disponibile al momento.",
       "noImage": "Nessuna immagine"
+    },
+    "blog": {
+      "eyebrow": "IL DIARIO DEL MAR ROSSO",
+      "heading": "Il diario dell'oceano.",
+      "subtitle": "Guide pratiche e racconti per vivere al meglio la tua avventura subacquea.",
+      "readAll": "Leggi tutti gli articoli",
+      "emptyTitle": "Nessuna storia pubblicata",
+      "emptyDescription": "Torna presto per nuove storie di viaggio, itinerari e guide alle immersioni."
     }
   },
   "faq": {

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiArrowRight, FiMenu, FiX } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useModalDismiss } from "@/shared/utils/useModalDismiss";
@@ -19,33 +19,63 @@ export default function Navbar() {
   const pathname = usePathname();
   const { locale, dictionary } = useLocale();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const normalizedPath = pathname.replace(/\/+$/, "");
+  const isHomePage = normalizedPath === `/${locale}` || normalizedPath === "";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navDict = dictionary.nav as typeof dictionary.nav & { tripTypes?: string };
   const navLinks: NavigationLink[] = [
-    { key: "trips", label: dictionary.nav.trips, href: `/${locale}/trips` },
-    { key: "destinations", label: dictionary.nav.destinations, href: `/${locale}/destinations` },
-    { key: "about", label: dictionary.nav.aboutUs, href: `/${locale}/about` },
-    { key: "contact", label: dictionary.nav.contactUs, href: `/${locale}/contact` },
+    { key: "home", label: navDict.home, href: `/${locale}` },
+    { key: "trips", label: navDict.trips, href: `/${locale}/trips` },
+    { key: "trip-types", label: navDict.tripTypes || "Experiences", href: `/${locale}/trip-types` },
+    { key: "destinations", label: navDict.destinations, href: `/${locale}/destinations` },
+    { key: "about", label: navDict.aboutUs, href: `/${locale}/about` },
+    { key: "contact", label: navDict.contactUs, href: `/${locale}/contact` },
   ];
+
+  const isLinkActive = (href: string) =>
+    href === `/${locale}`
+      ? normalizedPath === href || normalizedPath === ""
+      : normalizedPath === href || normalizedPath.startsWith(`${href}/`);
 
   useModalDismiss({ isOpen: isMenuOpen, onClose: () => setIsMenuOpen(false) });
 
+  const headerClasses = isHomePage
+    ? `fixed top-0 left-0 right-0 z-50 w-full text-white transition-colors duration-300 ${
+        isScrolled
+          ? "bg-[#09395A]/95 shadow-lg backdrop-blur-md"
+          : "bg-transparent"
+      }`
+    : "sticky top-0 z-50 w-full bg-[#09395A] text-white shadow-lg";
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#09395A] text-white shadow-lg">
-      <div className="mx-auto flex h-[76px] w-[calc(100%_-_36px)] max-w-[1320px] items-center justify-between gap-5 border-b border-white/20 lg:h-[92px] lg:w-[calc(100%_-_56px)]">
+    <header className={headerClasses}>
+      <div className="mx-auto flex h-[76px] w-[calc(100%_-_36px)] max-w-[1240px] items-center justify-between gap-5 border-b border-white/20 md:w-[calc(100%_-_56px)] lg:h-[92px] xl:w-[calc(100%_-_112px)]">
         <Link href={`/${locale}`} aria-label="Egypt Travel Swiss home" className="shrink-0">
           <Image src="/logo.png" alt="Egypt Travel Swiss" width={128} height={72} priority className="h-11 w-auto object-contain lg:h-14" />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 font-[family-name:var(--font-lato)] text-[13px] font-bold lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 font-[family-name:var(--font-lato)] text-[14px] font-semibold lg:flex">
           {navLinks.map((link) => (
-            <Link key={link.key} href={link.href} className={`transition-colors hover:text-[#FFAD3D] ${pathname.startsWith(link.href) ? "text-[#FFAD3D]" : "text-white"}`}>
+            <Link key={link.key} href={link.href} className={`whitespace-nowrap transition-colors hover:text-[#FFAD3D] ${isLinkActive(link.href) ? "text-[#FFAD3D]" : "text-white"}`}>
               {link.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href={`/${locale}/trips`} className="hidden min-h-11 items-center gap-2 rounded-lg bg-[#FFAD3D] px-4 py-2 text-sm font-bold text-[#102C4C] transition hover:bg-[#F5C978] sm:inline-flex">
-            <span>Book a Trip</span>
+          <Link href={`/${locale}/trips`} className="hidden min-h-11 items-center gap-2 rounded-full bg-[#FFAD3D] px-5 py-2.5 text-sm font-bold whitespace-nowrap text-[#122E43] transition hover:bg-[#F5C978] sm:inline-flex">
+            <span>{navDict.bookNow || "Book a trip"}</span>
             <FiArrowRight className="h-4 w-4" />
           </Link>
           <button type="button" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen} className="grid h-11 w-11 place-items-center rounded-lg text-white transition hover:bg-white/10 lg:hidden">
@@ -53,7 +83,7 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-      <NavMobileMenu isOpen={isMenuOpen} locale={locale} pathname={pathname} navLinks={navLinks} onClose={() => setIsMenuOpen(false)} />
+      <NavMobileMenu isOpen={isMenuOpen} locale={locale} pathname={normalizedPath} navLinks={navLinks} bookNowLabel={navDict.bookNow || "Book a trip"} onClose={() => setIsMenuOpen(false)} />
     </header>
   );
 }

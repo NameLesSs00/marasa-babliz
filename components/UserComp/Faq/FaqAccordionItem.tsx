@@ -27,7 +27,7 @@ export default function FaqAccordionItem({
     viewport: { once: true, margin: "-48px" },
     transition: {
       duration: reduced ? 0.1 : 0.4,
-      delay: reduced ? 0 : index * 0.06,
+      delay: reduced ? 0 : Math.min(index, 6) * 0.05,
       ease: EASE,
     },
   };
@@ -37,7 +37,7 @@ export default function FaqAccordionItem({
       opacity: 0,
       height: 0,
       transition: {
-        duration: reduced ? 0.1 : 0.3,
+        duration: reduced ? 0.1 : 0.42,
         ease: EASE,
       },
     },
@@ -45,7 +45,7 @@ export default function FaqAccordionItem({
       opacity: 1,
       height: "auto",
       transition: {
-        duration: reduced ? 0.1 : 0.4,
+        duration: reduced ? 0.1 : 0.48,
         ease: EASE,
       },
     },
@@ -54,27 +54,35 @@ export default function FaqAccordionItem({
   return (
     <motion.div
       {...itemVariant}
-      className="bg-white rounded-[22px] sm:rounded-[26px] overflow-hidden shadow-[0px_4px_16px_0px_rgba(1,62,81,0.06)] border border-[#013E51]/6 transition-all duration-300 hover:shadow-[0px_6px_20px_0px_rgba(1,62,81,0.09)]"
+      className={`overflow-hidden rounded-[20px] border bg-white transition-all duration-300 ${
+        isOpen
+          ? "border-[#9cd5e5] shadow-[0_12px_30px_rgba(8,125,165,0.08)]"
+          : "border-[#dbe8ed] shadow-[0_4px_14px_rgba(16,44,76,0.04)] hover:border-[#b5d5e0]"
+      }`}
     >
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 cursor-pointer group"
+        className="group flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left sm:p-6"
       >
-        <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] leading-snug group-hover:text-[#E8B34A] transition-colors">
+        <span className="font-[family-name:var(--font-lato)] text-[17px] font-bold leading-snug text-[#102c4c] transition-colors group-hover:text-[#087da5] sm:text-[19px]">
           {item.text}
         </span>
 
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: reduced ? 0.1 : 0.3, ease: EASE }}
-          className="shrink-0 w-8 h-8 rounded-full bg-[#FAF7F2] flex items-center justify-center transition-colors group-hover:bg-[#E8B34A]/20"
+          transition={{ duration: reduced ? 0.1 : 0.4, ease: EASE }}
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
+            isOpen
+              ? "border-[#087da5] bg-[#087da5] text-white"
+              : "border-[#c9e4ed] bg-[#f2fafd] text-[#087da5] group-hover:border-[#087da5]"
+          }`}
         >
           {isOpen ? (
-            <FiMinus className="text-[#E07A5F] text-lg" />
+            <FiMinus className="h-4 w-4" />
           ) : (
-            <FiPlus className="text-[#013E51] text-lg" />
+            <FiPlus className="h-4 w-4" />
           )}
         </motion.span>
       </button>
@@ -89,8 +97,8 @@ export default function FaqAccordionItem({
             exit="hidden"
             className="overflow-hidden"
           >
-            <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-0 border-t border-gray-100">
-              <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/80 leading-relaxed pt-4">
+            <div className="border-t border-[#e8f1f5] px-5 pt-4 pb-6 sm:px-6">
+              <p className="font-[family-name:var(--font-lato)] text-[15px] leading-[1.7] text-[#4c6577]">
                 {item.answer}
               </p>
             </div>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { LuShieldCheck, LuStar, LuUser, LuHotel } from "react-icons/lu";
+import { LuMapPin, LuShield, LuUsers, LuHeart } from "react-icons/lu";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -12,134 +12,213 @@ export default function WhyChooseUsSection() {
   const shouldReduce = useReducedMotion();
   const w = dictionary.whyChooseUs;
 
-  const promiseItems = [
+  const featureItems = [
     {
-      id: "safety",
-      number: "1",
-      title: w.safetyTitle,
-      subtitle: w.safetySubtitle,
-      icon: LuShieldCheck,
+      id: "localExpertise",
+      title: "Local expertise",
+      description: "Discover the Red Sea with guides who understand its complexities.",
+      icon: LuMapPin,
     },
     {
-      id: "exclusive",
-      number: "2",
-      title: w.exclusiveTitle,
-      subtitle: w.exclusiveSubtitle,
-      icon: LuStar,
+      id: "safetyFirst",
+      title: "Safety first",
+      description: "Clear briefings and attention to equipment and dive planning.",
+      icon: LuShield,
     },
     {
-      id: "guides",
-      number: "3",
-      title: w.guidesTitle,
-      subtitle: w.guidesSubtitle,
-      icon: LuUser,
+      id: "personalApproach",
+      title: "Personal approach",
+      description: "Experiences matched to comfort and skill level.",
+      icon: LuUsers,
     },
     {
-      id: "hotels",
-      number: "4",
-      title: w.hotelsTitle,
-      subtitle: w.hotelsSubtitle,
-      icon: LuHotel,
+      id: "respectForSea",
+      title: "Respect for the sea",
+      description: "Responsible encounters with reefs and marine life.",
+      icon: LuHeart,
     },
   ];
 
   return (
     <section
-      id="why-choose-us"
-      className="relative w-full py-4 sm:py-6 lg:py-8 bg-white overflow-hidden font-[family-name:var(--font-lato)]"
+      id="why"
+      className="relative w-full py-[100px] overflow-hidden"
+      style={{
+        background: "linear-gradient(135deg, #e0f6fa, #f4fbfc)",
+      }}
     >
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center">
-          {/* Left Column: Heading, Description, and 2x2 Value Cards */}
-          <div className="order-1 lg:order-none lg:col-span-6 xl:col-span-5 flex flex-col justify-center">
-            {/* Header Content */}
-            <motion.div
-              initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
-              whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.42, ease: BRAND_EASE }}
-              className="text-center lg:text-left mb-6 sm:mb-8"
+      <div className="mx-auto w-[calc(100%-112px)] max-w-[1240px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[85px] items-center">
+          
+          {/* Left Column: Image */}
+          <motion.div
+            initial={shouldReduce ? undefined : { opacity: 0, x: -20 }}
+            whileInView={shouldReduce ? undefined : { opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: BRAND_EASE }}
+            className="relative h-[570px] pr-[32px] pb-[35px] pt-[14px]"
+          >
+            {/* Dashed border container */}
+            <div
+              className="absolute border-2 border-dashed border-[#27a6b2] pointer-events-none"
+              style={{
+                inset: "0 3px 12px 18px",
+                borderRadius: "46% 42% 35% 47%",
+                transform: "rotate(-5deg)",
+              }}
+            />
+
+            {/* Fish doodle decoration */}
+            <div
+              className="absolute bottom-0 left-[-36px] w-[160px] h-[160px] opacity-65 pointer-events-none"
+              style={{ transform: "rotate(-12deg)" }}
             >
-              <span className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-[#E8B34A] mb-2 sm:mb-3">
-                {w.eyebrow}
-              </span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 115" className="w-full h-full text-[#27a6b2]">
+                <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M 33 43 C 34 26 44 19 64 19 C 86 19 102 27 104 42 C 105 49 100 54 96 55 C 83 39 58 34 33 43 Z" strokeWidth="3.2" />
+                  <path d="M 60 83 C 66 93 80 96 90 92 C 96 89 98 81 94 75 C 83 80 71 83 60 83 Z" strokeWidth="3" />
+                  <path d="M 35 78 C 36 88 43 96 50 96 C 53 96 54 91 50 86 C 47 82 43 79 39 78 Z" strokeWidth="2.8" />
+                  <path d="M 97 56 C 103 45 109 38 114 39 C 119 40 123 50 122 61 C 121 71 114 78 109 78 C 104 78 100 72 97 65 Z" strokeWidth="3" />
+                  <path d="M 14 60 C 17 58 21 56 24 51 C 32 40 46 34 64 34 C 82 34 94 44 100 59 C 94 74 79 84 56 84 C 36 84 22 77 16 68 C 13 64 12 61 14 60 Z" strokeWidth="3.2" />
+                  <path d="M 48 56 L 62 52 C 64 56 64 64 61 68 L 47 69 C 46 65 46 60 48 56 Z" strokeWidth="2.8" />
+                </g>
+                <path d="M 31 44 C 36 53 36 66 30 76" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                <circle cx="24.5" cy="59" r="2.6" fill="currentColor" />
+                <g fill="none" stroke="currentColor" strokeLinecap="round">
+                  <g strokeWidth="1.6">
+                    <line x1="38" y1="36" x2="43" y2="26" />
+                    <line x1="44" y1="35" x2="50" y2="23" />
+                    <line x1="51" y1="34" x2="57" y2="21" />
+                    <line x1="58" y1="34" x2="64" y2="20" />
+                    <line x1="65" y1="35" x2="71" y2="21" />
+                    <line x1="72" y1="36" x2="78" y2="22" />
+                    <line x1="79" y1="38" x2="85" y2="24" />
+                    <line x1="85" y1="41" x2="91" y2="28" />
+                    <line x1="90" y1="45" x2="97" y2="33" />
+                    <line x1="94" y1="49" x2="101" y2="39" />
+                  </g>
+                  <g strokeWidth="1.6">
+                    <line x1="101" y1="56" x2="113" y2="45" />
+                    <line x1="102" y1="59" x2="117" y2="52" />
+                    <line x1="102" y1="62" x2="118" y2="60" />
+                    <line x1="101" y1="65" x2="116" y2="68" />
+                    <line x1="100" y1="67" x2="111" y2="73" />
+                  </g>
+                  <g strokeWidth="1.6">
+                    <line x1="48" y1="60" x2="61" y2="57" />
+                    <line x1="48" y1="63.5" x2="61" y2="61.5" />
+                    <line x1="48" y1="66.5" x2="60" y2="65.5" />
+                  </g>
+                  <g strokeWidth="1.6">
+                    <line x1="67" y1="83" x2="71" y2="90" />
+                    <line x1="73" y1="82" x2="77" y2="91" />
+                    <line x1="79" y1="81" x2="83" y2="91" />
+                    <line x1="85" y1="79" x2="89" y2="89" />
+                    <line x1="90" y1="77" x2="93" y2="85" />
+                  </g>
+                  <path d="M 41 81 C 43 86 46 90 49 92" strokeWidth="2" />
+                </g>
+              </svg>
+            </div>
 
-              <h2 className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-bold leading-[1.1] mb-3 sm:mb-4 tracking-tight">
-                <span className="italic font-normal text-[#E8B34A]">{w.why}</span>
-                <span className="text-[#013E51]"> {w.chooseUs}</span>
-              </h2>
+            {/* Main image */}
+            <div
+              className="relative w-full h-full overflow-hidden"
+              style={{
+                borderRadius: "46% 42% 35% 47%",
+                transform: "rotate(-2deg)",
+              }}
+            >
+              <Image
+                src="/home/WhyChooseUs/diver-underwater.jpg"
+                alt="Professional diver underwater"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover scale-125"
+                style={{ objectPosition: "15% center" }}
+                priority
+              />
+            </div>
 
-              <p className="font-[family-name:var(--font-lato)] text-sm sm:text-[15px] lg:text-base text-[#013E51]/75 font-normal leading-relaxed max-w-lg mx-auto lg:mx-0">
-                {w.description}
-              </p>
+            {/* Badge */}
+            <motion.div
+              initial={shouldReduce ? undefined : { opacity: 0, scale: 0.9 }}
+              whileInView={shouldReduce ? undefined : { opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3, ease: BRAND_EASE }}
+              className="absolute z-[2] flex items-center gap-[14px] px-[25px] py-[19px] bg-[#fff6e4] border-2 border-white rounded-[12px] shadow-[0_8px_30px_rgba(22,75,74,0.1)]"
+              style={{
+                bottom: "32px",
+                right: "8px",
+                transform: "rotate(-3deg)",
+              }}
+            >
+              <svg className="w-[31px] h-[31px] text-[#08717a]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              <div className="font-[family-name:var(--font-lato)] font-extrabold text-[14px] text-[#102d38]">
+                Explore with<br />confidence.
+              </div>
             </motion.div>
+          </motion.div>
 
-            {/* 2x2 Grid of Value Cards with Concentric Number Badges */}
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-5 w-full">
-              {promiseItems.map((item, idx) => (
+          {/* Right Column: Content */}
+          <motion.div
+            initial={shouldReduce ? undefined : { opacity: 0, x: 20 }}
+            whileInView={shouldReduce ? undefined : { opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: BRAND_EASE }}
+          >
+            {/* Section header */}
+            <div className="mb-[42px]">
+              <div className="flex items-center gap-[10px] mb-[15px]">
+                <span className="inline-block w-[24px] h-[2px] bg-[#08717a]" />
+                <span className="font-[family-name:var(--font-lato)] text-[12px] uppercase font-extrabold tracking-[0.15em] text-[#08717a]">
+                  WHY CHOOSE US
+                </span>
+              </div>
+              <h2 className="font-[family-name:var(--font-lato)] text-[35px] sm:text-[42px] lg:text-[49px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#102d38]">
+                Good dives.<br />
+                Even better memories.
+              </h2>
+              <p className="font-[family-name:var(--font-lato)] text-[16px] sm:text-[17px] text-[#566c73] max-w-[650px] leading-[1.65] mt-[15px]">
+                A thoughtful diving experience starts with the right people, the right equipment and respect for the sea.
+              </p>
+            </div>
+
+            {/* Features grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-y-[32px] gap-x-[22px]">
+              {featureItems.map((item, idx) => (
                 <motion.div
                   key={item.id}
                   initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
                   whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.3 }}
                   transition={{
                     duration: 0.4,
                     delay: idx * 0.08,
                     ease: BRAND_EASE,
                   }}
+                  className="grid grid-cols-[48px_1fr] gap-x-[13px] items-start"
                 >
-                  <div className="flex flex-col items-center w-full select-none">
-                    {/* Concentric Number Badge: Outer warm sand/cream ring + inner navy circle */}
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F5ECE1] flex items-center justify-center p-1 sm:p-1.5 shadow-xs mb-2.5">
-                      <div className="w-full h-full rounded-full bg-[#013E51] text-white flex items-center justify-center font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold">
-                        {item.number}
-                      </div>
-                    </div>
-
-                    {/* Card Body: Distinct darker slate-blue gradient matching the design */}
-                    <div className="w-full bg-gradient-to-br from-[#CAD6DD] via-[#D5DFE5] to-[#E8EEF2] rounded-[20px] sm:rounded-[24px] p-3.5 sm:p-4.5 flex items-center gap-3 sm:gap-3.5 shadow-[0_8px_24px_rgba(1,62,81,0.06)] border border-white/80">
-                      {/* Icon inside white container */}
-                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-white flex items-center justify-center shrink-0 shadow-xs border border-white/90 text-[#E0B660]">
-                        <item.icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.8]" />
-                      </div>
-
-                      {/* Text */}
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-[family-name:var(--font-lato)] text-xs sm:text-[14px] font-bold text-[#013E51] leading-tight truncate">
-                          {item.title}
-                        </h3>
-                        <p className="font-[family-name:var(--font-lato)] text-[10px] sm:text-[12px] text-[#5A7382] font-normal mt-0.5 leading-snug truncate">
-                          {item.subtitle}
-                        </p>
-                      </div>
-                    </div>
+                  <div className="row-span-2 w-[44px] h-[44px] bg-white rounded-[13px] p-[9px] flex items-center justify-center">
+                    <item.icon className="w-full h-full text-[#0a80a5]" strokeWidth={2} />
                   </div>
+                  <h3 className="font-[family-name:var(--font-lato)] text-[19px] font-extrabold text-[#102d38] leading-[1.12] tracking-[-0.045em]">
+                    {item.title}
+                  </h3>
+                  <p className="font-[family-name:var(--font-lato)] text-[14px] text-[#566c73] leading-relaxed mt-[7px]">
+                    {item.description}
+                  </p>
                 </motion.div>
               ))}
             </div>
-          </div>
-
-          {/* Right Column: Balanced Watercolor Pyramids Artwork */}
-          <motion.div
-            initial={shouldReduce ? undefined : { opacity: 0, scale: 0.96 }}
-            whileInView={shouldReduce ? undefined : { opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: BRAND_EASE }}
-            className="order-2 lg:order-none lg:col-span-6 xl:col-span-7 flex items-center justify-center lg:justify-end w-full relative"
-          >
-            <div className="relative w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[680px] xl:max-w-[720px] h-[340px] sm:h-[440px] md:h-[500px] lg:h-[560px] xl:h-[620px] flex items-center justify-center lg:justify-end">
-              <Image
-                src="/home/WhyChooseUs/traveler-pyramids.png"
-                alt="Traveler with open arms in front of the Pyramids of Giza"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain object-center lg:object-right select-none drop-shadow-xl"
-              />
-            </div>
           </motion.div>
+
         </div>
       </div>
     </section>
   );
 }
+
+
