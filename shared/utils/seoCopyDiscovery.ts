@@ -1,164 +1,164 @@
 export const SEO_COPY_DISCOVERY = {
   home: {
     en: {
-      title: "Egypt Travel Swiss | Luxury Egypt Tours & Tailor-Made Holidays",
+      title: "Marsa Babliz | Red Sea Diving, Ships & Sea Trips in Marsa Alam",
       description:
-        "Discover Egypt with Egypt Travel Swiss. Curated Nile cruises, Red Sea diving, private airport transfers, luxury hotels, and tailor-made cultural tours.",
+        "Explore Marsa Alam and the Red Sea with Marsa Babliz. Guided house reef & offshore diving, Red Sea ships, PADI courses, snorkeling trips, and coastal stays.",
     },
     fr: {
-      title: "Egypt Travel Swiss | Circuits de Luxe & Voyages sur Mesure en Egypte",
+      title: "Marsa Babliz | Plongee en Mer Rouge & Excursions a Marsa Alam",
       description:
-        "Decouvrez l'Egypte avec Egypt Travel Swiss. Croisieres sur le Nil, plongee en mer Rouge, transferts prives, hotels de luxe et circuits sur mesure.",
+        "Decouvrez Marsa Alam et la mer Rouge avec Marsa Babliz : plongee sur recifs, bateaux, cours PADI, snorkeling et sejours sur la cote.",
     },
     ru: {
-      title: "Egypt Travel Swiss | Индивидуальные туры и отдых в Египте",
+      title: "Marsa Babliz | Дайвинг в Красном море и поездки в Марса-Аламе",
       description:
-        "Откройте Египет с Egypt Travel Swiss. Круизы по Нилу, дайвинг в Красном море, частные трансферы, лучшие отели и авторские экскурсии.",
+        "Откройте Марса-Алам и Красное море с Marsa Babliz: дайвинг на рифах, морские суда, курсы PADI, снорклинг и отдых у моря.",
     },
     ro: {
-      title: "Egypt Travel Swiss | Tururi de Lux si Vacante Personalizate in Egipt",
+      title: "Marsa Babliz | Scufundari la Marea Rosie & Excursii in Marsa Alam",
       description:
-        "Descopera Egiptul cu Egypt Travel Swiss. Croaziere pe Nil, scufundari in Marea Rosie, transferuri private, hoteluri de top si circuite personalizate.",
+        "Exploreaza Marsa Alam si Marea Rosie cu Marsa Babliz: scufundari pe recif, nave maritime, cursuri PADI, snorkeling si cazari pe coasta.",
     },
     it: {
-      title: "Egypt Travel Swiss | Tour di Lusso e Viaggi su Misura in Egitto",
+      title: "Marsa Babliz | Immersioni nel Mar Rosso e Uscite a Marsa Alam",
       description:
-        "Scopri l'Egitto con Egypt Travel Swiss. Crociere sul Nilo, immersioni nel Mar Rosso, trasferimenti privati, hotel selezionati e tour su misura.",
+        "Scopri Marsa Alam e il Mar Rosso con Marsa Babliz: immersioni sulla barriera corallina, imbarcazioni, corsi PADI, snorkeling e soggiorni sul mare.",
     },
   },
   about: {
     en: {
       title: "Our Story | Marsa Babliz",
       description:
-        "Meet Marsa Babliz and discover Red Sea ship trips, diving, coastal experiences, and journeys across Egypt.",
+        "Meet Marsa Babliz and discover Red Sea ship trips, Marsa Alam diving, house reef experiences, and coastal journeys in Egypt.",
     },
     fr: {
       title: "Notre histoire | Marsa Babliz",
       description:
-        "Decouvrez Marsa Babliz : sorties en mer Rouge, plongee, experiences cotieres et voyages en Egypte.",
+        "Decouvrez Marsa Babliz : sorties en mer Rouge, plongee a Marsa Alam, experiences cotieres et voyages en Egypte.",
     },
     ru: {
       title: "Наша история | Marsa Babliz",
       description:
-        "Познакомьтесь с Marsa Babliz: морские поездки по Красному морю, дайвинг, прибрежные впечатления и путешествия по Египту.",
+        "Познакомьтесь с Marsa Babliz: морские поездки по Красному морю, дайвинг в Марса-Аламе и прибрежные впечатления.",
     },
     ro: {
       title: "Povestea noastra | Marsa Babliz",
       description:
-        "Descopera Marsa Babliz: excursii pe Marea Rosie, scufundari, experiente de coasta si calatorii in Egipt.",
+        "Descopera Marsa Babliz: excursii pe Marea Rosie, scufundari in Marsa Alam si experiente de coasta in Egipt.",
     },
     it: {
       title: "La nostra storia | Marsa Babliz",
       description:
-        "Scopri Marsa Babliz: uscite in mare sul Mar Rosso, immersioni, esperienze costiere e viaggi in Egitto.",
+        "Scopri Marsa Babliz: uscite in mare sul Mar Rosso, immersioni a Marsa Alam ed esperienze costiere in Egitto.",
     },
   },
   trips: {
     en: {
-      title: "Egypt Tours & Trips",
+      title: "Red Sea Trips & Diving Excursions in Marsa Alam",
       description:
-        "Browse curated Egypt tours, Pyramids excursions, Luxor and Aswan Nile cruises, desert safaris, and Red Sea day trips.",
+        "Browse curated Marsa Alam boat trips, reef diving excursions, snorkeling outings, and Red Sea adventures with Marsa Babliz.",
     },
     fr: {
-      title: "Circuits & Excursions en Egypte",
+      title: "Excursions en Mer Rouge & Plongee a Marsa Alam",
       description:
-        "Explorez nos circuits en Egypte, visites des Pyramides, croisieres sur le Nil a Louxor et Assouan, safaris dans le desert et excursions en mer Rouge.",
+        "Explorez nos sorties en bateau a Marsa Alam, excursions de plongee, snorkeling et aventures en mer Rouge avec Marsa Babliz.",
     },
     ru: {
-      title: "Туры и экскурсии по Египту",
+      title: "Морские поездки и дайвинг в Марса-Аламе",
       description:
-        "Выбирайте лучшие туры по Египту: пирамиды Гизы, круизы по Нилу в Луксоре и Асуане, сафари в пустыне и морские прогулки.",
+        "Выбирайте морские прогулки, дайвинг-туры, снорклинг и приключения на Красном море в Марса-Аламе с Marsa Babliz.",
     },
     ro: {
-      title: "Tururi si Excursii in Egipt",
+      title: "Excursii la Marea Rosie & Scufundari in Marsa Alam",
       description:
-        "Exploreaza tururi organizate in Egipt, excursii la Piramide, croaziere pe Nil la Luxor si Aswan, safari in desert si aventuri la Marea Rosie.",
+        "Exploreaza excursii cu barca in Marsa Alam, scufundari pe recif, snorkeling si aventuri la Marea Rosie cu Marsa Babliz.",
     },
     it: {
-      title: "Tour ed Escursioni in Egitto",
+      title: "Escursioni sul Mar Rosso & Immersioni a Marsa Alam",
       description:
-        "Esplora i nostri tour in Egitto, visite alle Piramidi, crociere sul Nilo a Luxor e Assuan, safari nel deserto ed escursioni sul Mar Rosso.",
+        "Scopri gite in barca a Marsa Alam, immersioni sulla barriera corallina, snorkeling e avventure sul Mar Rosso con Marsa Babliz.",
     },
   },
   ships: {
     en: {
-      title: "Red Sea Ships | Egypt Travel Swiss",
+      title: "Red Sea Ships & Fleet",
       description:
-        "Discover the ships behind our Red Sea adventures. Explore onboard facilities, photos, and details for each vessel.",
+        "Discover the Marsa Babliz fleet behind our Red Sea adventures. Explore vessel specifications, onboard facilities, and gallery photos.",
     },
     fr: {
-      title: "Bateaux de la mer Rouge | Egypt Travel Swiss",
+      title: "Flotte & Bateaux de la Mer Rouge",
       description:
-        "Découvrez les bateaux de nos aventures en mer Rouge, leurs équipements à bord et les photos de notre flotte.",
+        "Decouvrez les bateaux de Marsa Babliz en mer Rouge, leurs equipements a bord et les photos de notre flotte.",
     },
     ru: {
-      title: "Суда Красного моря | Egypt Travel Swiss",
+      title: "Флот и суда Красного моря",
       description:
-        "Познакомьтесь с судами для путешествий по Красному морю, удобствами на борту и фотографиями флота.",
+        "Познакомьтесь с судами Marsa Babliz для путешествий по Красному морю, удобствами на борту и фотографиями флота.",
     },
     ro: {
-      title: "Navele Mării Roșii | Egypt Travel Swiss",
+      title: "Flota & Navele Marii Rosii",
       description:
-        "Descoperă navele aventurilor noastre la Marea Roșie, facilitățile de la bord și fotografiile flotei.",
+        "Descopera navele Marsa Babliz pentru aventurile la Marea Rosie, facilitatile de la bord si fotografiile flotei.",
     },
     it: {
-      title: "Imbarcazioni del Mar Rosso | Egypt Travel Swiss",
+      title: "Flotta & Imbarcazioni del Mar Rosso",
       description:
-        "Scopri le imbarcazioni delle nostre avventure sul Mar Rosso, i servizi a bordo e le foto della flotta.",
+        "Scopri le imbarcazioni Marsa Babliz per le avventure sul Mar Rosso, i servizi a bordo e le foto della flotta.",
     },
   },
   destinations: {
     en: {
       title: "Dive Sites in Marsa Alam",
       description:
-        "Discover the dive sites of Marsa Alam, from sheltered coral gardens to offshore reefs. Explore the Red Sea and find trips to match each site.",
+        "Discover Marsa Alam dive sites from sheltered coral gardens to offshore Red Sea reefs, and find guided trips for every level.",
     },
     fr: {
-      title: "Sites de plongée à Marsa Alam",
+      title: "Sites de plongee a Marsa Alam",
       description:
-        "Découvrez les sites de plongée de Marsa Alam, des jardins de corail abrités aux récifs du large. Explorez la mer Rouge et trouvez des excursions adaptées à chaque site.",
+        "Decouvrez les sites de plongee de Marsa Alam, des jardins de corail abrites aux recifs du large, et trouvez l'excursion adaptee.",
     },
     ru: {
       title: "Места для дайвинга в Марса-Аламе",
       description:
-        "Откройте места для дайвинга в Марса-Аламе: от защищённых коралловых садов до удалённых рифов. Исследуйте Красное море и выберите поездку для каждого места.",
+        "Откройте места для дайвинга в Марса-Аламе: от защищённых коралловых садов до удалённых рифов Красного моря.",
     },
     ro: {
-      title: "Locuri de scufundare în Marsa Alam",
+      title: "Locuri de scufundare in Marsa Alam",
       description:
-        "Descoperă locurile de scufundare din Marsa Alam, de la grădini de corali adăpostite la recifuri din larg. Explorează Marea Roșie și găsește excursii potrivite pentru fiecare loc.",
+        "Descopera locurile de scufundare din Marsa Alam, de la gradini de corali la recifuri din larg, si alege excursia potrivita.",
     },
     it: {
       title: "Siti d'immersione a Marsa Alam",
       description:
-        "Scopri i siti d'immersione di Marsa Alam, dai giardini di corallo riparati alle barriere al largo. Esplora il Mar Rosso e trova escursioni adatte a ogni sito.",
+        "Scopri i siti d'immersione di Marsa Alam, dai giardini di corallo riparati alle barriere al largo nel Mar Rosso.",
     },
   },
   categories: {
     en: {
-      title: "Tour Categories",
+      title: "Red Sea Experience Categories",
       description:
-        "Find Egypt experiences by category: cultural heritage, sea adventures, desert safaris, family holidays, and private luxury tours.",
+        "Explore Marsa Babliz experiences by category: house reef diving, offshore boat trips, snorkeling adventures, and private sea charters.",
     },
     fr: {
-      title: "Categories de Voyages",
+      title: "Categories d'Experiences en Mer Rouge",
       description:
-        "Trouvez votre experience en Egypte par categorie : patrimoine culturel, aventures en mer, safaris dans le desert et circuits prives.",
+        "Explorez les experiences Marsa Babliz par categorie : plongee, sorties en mer, snorkeling et excursions privees.",
     },
     ru: {
-      title: "Категории туров",
+      title: "Категории морских программ",
       description:
-        "Подберите отдых в Египте по категориям: культурные экскурсии, морские приключения, сафари, семейные туры и VIP-программы.",
+        "Подберите отдых в Марса-Аламе по категориям: дайвинг, морские прогулки, снорклинг и индивидуальные выходы в море.",
     },
     ro: {
-      title: "Categorii de Tururi",
+      title: "Categorii de Experiente",
       description:
-        "Alege experiente in Egipt dupa categorie: patrimoniu cultural, aventuri marine, safari in desert si tururi private de lux.",
+        "Alege experiente Marsa Babliz dupa categorie: scufundari pe recif, croaziere de o zi, snorkeling si excursii private.",
     },
     it: {
-      title: "Categorie di Viaggio",
+      title: "Categorie di Esperienze",
       description:
-        "Trova la tua esperienza in Egitto per categoria: patrimonio culturale, avventure in mare, safari nel deserto e tour privati.",
+        "Esplora le esperienze Marsa Babliz per categoria: immersioni, uscite in barca, snorkeling e tour privati sul Mar Rosso.",
     },
   },
 } as const;

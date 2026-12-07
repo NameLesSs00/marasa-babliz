@@ -56,8 +56,8 @@ export default function GallerySection() {
             fill="#f4fbfc"
           />
         </svg>
-        <TbScubaMask className="absolute top-14 -right-6 h-28 w-28 rotate-12 text-[#a6e3e7]/12 sm:top-20 sm:right-6 sm:h-36 sm:w-36" />
-        <GiSeaTurtle className="absolute -bottom-6 -left-6 h-40 w-40 -rotate-12 text-[#a6e3e7]/12 sm:bottom-4 sm:left-4 sm:h-52 sm:w-52" />
+        <TbScubaMask className="absolute top-14 -right-6 h-16 w-16 rotate-12 text-[#a6e3e7]/12 sm:top-20 sm:right-6 sm:h-24 sm:w-24" />
+        <GiSeaTurtle className="absolute -bottom-6 -left-6 h-24 w-24 -rotate-12 text-[#a6e3e7]/12 sm:bottom-4 sm:left-4 sm:h-32 sm:w-32" />
         <TbScubaMask className="absolute right-[28%] bottom-[14%] hidden h-20 w-20 -rotate-12 text-[#a6e3e7]/10 xl:block" />
       </div>
 

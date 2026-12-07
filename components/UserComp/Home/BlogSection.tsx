@@ -1,14 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowRight, FiBookOpen, FiRefreshCw } from "react-icons/fi";
 import { LuCompass, LuWaves } from "react-icons/lu";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useBlogsQuery } from "@/features/blogs/useBlogs";
 import BlogCard from "@/components/UserComp/Blog/BlogCard";
+import {
+  HOME_TRANSITION,
+  HOME_VIEWPORT,
+  homeStaggerTransition,
+} from "@/shared/utils/homeMotion";
 
 export default function BlogSection() {
   const { locale, dictionary: dict } = useLocale();
+  const shouldReduceMotion = useReducedMotion();
   const copy = dict.homePage.blog;
   const { data: blogs = [], isLoading, isError, refetch } = useBlogsQuery({
     PageNumber: 1,
@@ -26,16 +33,22 @@ export default function BlogSection() {
       <LuWaves
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute top-4 -right-4 z-0 h-24 w-24 -rotate-6 select-none text-[#1692a4]/18 sm:top-8 sm:right-10 sm:h-32 sm:w-32"
+        className="pointer-events-none absolute top-4 -right-4 z-0 h-14 w-14 -rotate-6 select-none text-[#1692a4]/18 sm:top-8 sm:right-10 sm:h-20 sm:w-20"
       />
       <LuCompass
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087ea5]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-24 w-24 -rotate-12 select-none text-[#087ea5]/14 sm:bottom-2 sm:left-6 sm:h-32 sm:w-32"
       />
 
       <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">
-        <div className="mb-8 flex flex-col justify-between gap-6 sm:mb-11 sm:flex-row sm:items-end">
+        <motion.div
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={HOME_VIEWPORT}
+          transition={HOME_TRANSITION}
+          className="mb-8 flex flex-col justify-between gap-6 sm:mb-11 sm:flex-row sm:items-end"
+        >
           <div className="max-w-[760px]">
             <p className="mb-[15px] flex items-center gap-[10px] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
               <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
@@ -59,7 +72,7 @@ export default function BlogSection() {
             <span>{copy.readAll}</span>
             <FiArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </motion.div>
 
         {isLoading ? (
           <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -101,7 +114,17 @@ export default function BlogSection() {
         ) : blogs.length > 0 ? (
           <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
             {blogs.slice(0, 3).map((post, index) => (
-              <BlogCard key={post.id} post={post} index={index} />
+              <motion.div
+                key={post.id}
+                initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
+                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={HOME_VIEWPORT}
+                transition={homeStaggerTransition(index, 0.08)}
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                className="h-full"
+              >
+                <BlogCard post={post} index={index} />
+              </motion.div>
             ))}
           </div>
         ) : (

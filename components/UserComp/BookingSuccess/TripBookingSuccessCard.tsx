@@ -1,8 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { FaCompass, FaCalendarAlt, FaUsers, FaMapPin, FaShieldAlt } from "react-icons/fa";
-import { FiDollarSign } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiCompass,
+  FiCreditCard,
+  FiMapPin,
+  FiShield,
+  FiUsers,
+} from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface TripBookingSuccessCardProps {
@@ -37,104 +43,107 @@ export default function TripBookingSuccessCard({
   const displayTitle =
     numericTripsCount > 1
       ? `${tripTitle} (+${numericTripsCount - 1} more excursion${numericTripsCount > 2 ? "s" : ""})`
-      : tripTitle;
+      : tripTitle || "Red Sea Excursion";
 
   const badgeLabel =
     numericTripsCount > 1
       ? `${numericTripsCount} Excursions Booked`
       : isPrivate
-      ? t.badgePrivate
-      : t.badgeGroup;
+        ? t.badgePrivate
+        : t.badgeGroup;
 
   const numFullTotal = Number(totalAmount || 0);
+  const totalDisplay =
+    numFullTotal > 0
+      ? onContact
+        ? `€${numFullTotal.toFixed(0)} + Contact`
+        : `€${numFullTotal.toFixed(2)}`
+      : onContact
+        ? "On Contact"
+        : "Registered";
 
   return (
     <motion.div
       initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
       animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.15, ease: BRAND_EASE }}
-      className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#102c4c]/10 space-y-6 font-[family-name:var(--font-lato)]"
+      className="space-y-6 rounded-3xl border border-[#d6eaf0] bg-white p-6 font-[family-name:var(--font-lato)] shadow-xs sm:p-8"
     >
       {/* Card Header */}
-      <div className="flex items-center gap-3 pb-4 border-b border-gray-100">
-        <div className="w-12 h-12 rounded-2xl bg-[#102c4c] text-[#e1f6fa] flex items-center justify-center shrink-0 shadow-xs">
-          <FaCompass className="w-5 h-5" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-[#4c6577] uppercase tracking-wider">
-              {t.eyebrow}
-            </span>
-            <span className="px-2 py-0.5 rounded-md bg-[#102c4c] text-[#e1f6fa] text-[10px] font-bold uppercase truncate">
-              {badgeLabel}
-            </span>
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 items-center gap-3.5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#102c4c] text-[#e1f6fa] shadow-xs">
+            <FiCompass className="h-5 w-5" />
           </div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#102c4c] truncate">
-            {displayTitle}
-          </h2>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#4c6577]">
+                {t.eyebrow}
+              </span>
+              <span className="rounded-full bg-[#e1f6fa] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#102c4c]">
+                {badgeLabel}
+              </span>
+            </div>
+            <h2 className="mt-0.5 truncate font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#102c4c] sm:text-3xl">
+              {displayTitle}
+            </h2>
+          </div>
         </div>
+
+        <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#d6eaf0] bg-[#f7fcfd] px-3.5 py-1.5 text-xs font-bold text-[#087ea5] sm:self-auto">
+          <FiCreditCard className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Pay on Arrival</span>
+        </span>
       </div>
 
-      {/* Grid of Key Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaCalendarAlt className="w-4 h-4 text-[#087ea5] mx-auto" />
-          <span className="block text-[10px] font-bold text-gray-500 uppercase">
-            {t.departureDate}
-          </span>
-          <span className="font-bold text-xs sm:text-sm text-[#102c4c] block truncate">
-            {travelDate || t.eyebrow}
-          </span>
+      {/* Key Metrics */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-1 rounded-2xl border border-[#d6eaf0] bg-[#f7fcfd] p-4">
+          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#4c6577]">
+            <FiCalendar className="h-3.5 w-3.5 text-[#087ea5]" />
+            <span>{t.departureDate}</span>
+          </div>
+          <p className="truncate text-sm font-bold text-[#102c4c]">
+            {travelDate || "Confirmed"}
+          </p>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaUsers className="w-4 h-4 text-[#087ea5] mx-auto" />
-          <span className="block text-[10px] font-bold text-gray-500 uppercase">
-            {t.groupSize}
-          </span>
-          <span className="font-bold text-xs sm:text-sm text-[#102c4c] block">
-            {travelersText}
-          </span>
+        <div className="space-y-1 rounded-2xl border border-[#d6eaf0] bg-[#f7fcfd] p-4">
+          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#4c6577]">
+            <FiUsers className="h-3.5 w-3.5 text-[#087ea5]" />
+            <span>{t.groupSize}</span>
+          </div>
+          <p className="text-sm font-bold text-[#102c4c]">{travelersText}</p>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaMapPin className="w-4 h-4 text-[#087ea5] mx-auto" />
-          <span className="block text-[10px] font-bold text-gray-500 uppercase">
-            {t.pickupLocation}
-          </span>
-          <span className="font-bold text-xs sm:text-sm text-[#102c4c] block truncate">
+        <div className="space-y-1 rounded-2xl border border-[#d6eaf0] bg-[#f7fcfd] p-4">
+          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#4c6577]">
+            <FiMapPin className="h-3.5 w-3.5 text-[#087ea5]" />
+            <span>{t.pickupLocation}</span>
+          </div>
+          <p className="truncate text-sm font-bold text-[#102c4c]">
             {pickupLocation || "Hotel Lobby"}
-          </span>
+          </p>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FiDollarSign className="w-4 h-4 text-[#087ea5] mx-auto" />
-          <span className="block text-[10px] font-bold text-gray-500 uppercase">
-            Booking Total
-          </span>
-          <span className="font-bold text-xs sm:text-sm text-[#102c4c] block truncate">
-            {numFullTotal > 0 ? (
-              onContact ? (
-                `€${numFullTotal.toFixed(0)} + Contact`
-              ) : (
-                `€${numFullTotal.toFixed(2)}`
-              )
-            ) : onContact ? (
-              "On Contact"
-            ) : (
-              "Registered"
-            )}
-          </span>
+        <div className="space-y-1 rounded-2xl border border-[#d6eaf0] bg-[#f7fcfd] p-4">
+          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#4c6577]">
+            <FiCreditCard className="h-3.5 w-3.5 text-[#087ea5]" />
+            <span>Total (On Arrival)</span>
+          </div>
+          <p className="truncate text-sm font-bold text-[#102c4c]">
+            {totalDisplay}
+          </p>
         </div>
       </div>
 
-      {/* Day of Trip Instructions */}
-      <div className="p-4 rounded-2xl bg-[#f1fafb]/40 border border-[#e1f6fa]/30 space-y-2">
-        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#102c4c]">
-          <FaShieldAlt className="w-3.5 h-3.5 text-[#087ea5]" />
+      {/* Pickup Instructions */}
+      <div className="space-y-2 rounded-2xl border border-[#d6eaf0] bg-[#f7fcfd] p-4 sm:p-5">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#102c4c]">
+          <FiShield className="h-4 w-4 text-[#087ea5]" />
           <span>{t.hotelPickup}</span>
         </div>
-        <p className="text-xs text-gray-600 leading-relaxed">
+        <p className="text-xs leading-relaxed text-[#4c6577] sm:text-sm">
           {t.note}
         </p>
       </div>

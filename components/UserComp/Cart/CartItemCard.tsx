@@ -9,6 +9,7 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { buildTripDetailsPath } from "@/shared/utils/slugify";
 import SafeImage from "@/shared/components/SafeImage";
 import { calculateTripItemSubtotal } from "@/shared/utils/cartPricing";
+import { hasConfiguredGuestPrice } from "@/shared/utils/tripPricing";
 import { useMatchPrivateVehicleTransfersQuery } from "@/features/privateVehicles/usePrivateVehicleTransfers";
 import { useCartStore } from "@/features/cart/useCartStore";
 import TripDatePicker from "@/components/UserComp/Common/TripDatePicker";
@@ -38,6 +39,15 @@ export default function CartItemCard({
   const updateTransferPricing = useCartStore((s) => s.updateTransferPricing);
 
   const isOnContact = (item.adultPrice || 0) <= 0;
+  const hasChildPrice = hasConfiguredGuestPrice(item.childPrice);
+  const hasInfantPrice = hasConfiguredGuestPrice(item.infPrice);
+  const visibleSteppersCount = 1 + (hasChildPrice ? 1 : 0) + (hasInfantPrice ? 1 : 0);
+  const steppersGridClass =
+    visibleSteppersCount === 3
+      ? "sm:grid-cols-3"
+      : visibleSteppersCount === 2
+        ? "sm:grid-cols-2"
+        : "sm:grid-cols-1 sm:max-w-xs";
   const isPrivate = item.categoryLabel === "Private";
   const totalPersons = Math.max(1, (item.noAdult || 0) + (item.noChild || 0));
 
@@ -128,7 +138,7 @@ export default function CartItemCard({
         </div>
 
         {/* Travelers Steppers */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-gray-100">
+        <div className={`grid grid-cols-1 ${steppersGridClass} gap-3 pt-2 border-t border-gray-100`}>
           {/* Adults */}
           <div className="bg-[#F8F9FA] p-2.5 rounded-xl flex items-center justify-between">
             <div>
@@ -158,60 +168,64 @@ export default function CartItemCard({
           </div>
 
           {/* Children */}
-          <div className="bg-[#F8F9FA] p-2.5 rounded-xl flex items-center justify-between">
-            <div>
-              <span className="text-xs font-semibold text-[#102c4c] block">{t?.children || "Children"}</span>
-              <span className="text-[11px] text-[#4c6577]">{isOnContact ? (t?.onContactShort || "On contact") : `€${item.childPrice} ${t?.each || "each"}`}</span>
+          {hasChildPrice && (
+            <div className="bg-[#F8F9FA] p-2.5 rounded-xl flex items-center justify-between">
+              <div>
+                <span className="text-xs font-semibold text-[#102c4c] block">{t?.children || "Children"}</span>
+                <span className="text-[11px] text-[#4c6577]">{isOnContact ? (t?.onContactShort || "On contact") : `€${item.childPrice} ${t?.each || "each"}`}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onUpdateTravelers({ noChild: Math.max(0, item.noChild - 1) })}
+                  disabled={item.noChild <= 0}
+                  aria-label="Decrease children"
+                  className="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#102c4c] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gray-100 cursor-pointer"
+                >
+                  <FiMinus className="w-3 h-3" />
+                </button>
+                <span className="text-sm font-bold text-[#102c4c] w-4 text-center">{item.noChild}</span>
+                <button
+                  type="button"
+                  onClick={() => onUpdateTravelers({ noChild: item.noChild + 1 })}
+                  aria-label="Increase children"
+                  className="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#102c4c] hover:bg-gray-100 cursor-pointer"
+                >
+                  <FiPlus className="w-3 h-3" />
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => onUpdateTravelers({ noChild: Math.max(0, item.noChild - 1) })}
-                disabled={item.noChild <= 0}
-                aria-label="Decrease children"
-                className="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#102c4c] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gray-100 cursor-pointer"
-              >
-                <FiMinus className="w-3 h-3" />
-              </button>
-              <span className="text-sm font-bold text-[#102c4c] w-4 text-center">{item.noChild}</span>
-              <button
-                type="button"
-                onClick={() => onUpdateTravelers({ noChild: item.noChild + 1 })}
-                aria-label="Increase children"
-                className="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#102c4c] hover:bg-gray-100 cursor-pointer"
-              >
-                <FiPlus className="w-3 h-3" />
-              </button>
-            </div>
-          </div>
+          )}
 
           {/* Infants */}
-          <div className="bg-[#F8F9FA] p-2.5 rounded-xl flex items-center justify-between">
-            <div>
-              <span className="text-xs font-semibold text-[#102c4c] block">{t?.infants || "Infants"}</span>
-              <span className="text-[11px] text-[#4c6577]">{isOnContact ? (t?.onContactShort || "On contact") : `€${item.infPrice} ${t?.each || "each"}`}</span>
+          {hasInfantPrice && (
+            <div className="bg-[#F8F9FA] p-2.5 rounded-xl flex items-center justify-between">
+              <div>
+                <span className="text-xs font-semibold text-[#102c4c] block">{t?.infants || "Infants"}</span>
+                <span className="text-[11px] text-[#4c6577]">{isOnContact ? (t?.onContactShort || "On contact") : `€${item.infPrice} ${t?.each || "each"}`}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onUpdateTravelers({ noInf: Math.max(0, item.noInf - 1) })}
+                  disabled={item.noInf <= 0}
+                  aria-label="Decrease infants"
+                  className="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#102c4c] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gray-100 cursor-pointer"
+                >
+                  <FiMinus className="w-3 h-3" />
+                </button>
+                <span className="text-sm font-bold text-[#102c4c] w-4 text-center">{item.noInf}</span>
+                <button
+                  type="button"
+                  onClick={() => onUpdateTravelers({ noInf: item.noInf + 1 })}
+                  aria-label="Increase infants"
+                  className="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#102c4c] hover:bg-gray-100 cursor-pointer"
+                >
+                  <FiPlus className="w-3 h-3" />
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => onUpdateTravelers({ noInf: Math.max(0, item.noInf - 1) })}
-                disabled={item.noInf <= 0}
-                aria-label="Decrease infants"
-                className="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#102c4c] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gray-100 cursor-pointer"
-              >
-                <FiMinus className="w-3 h-3" />
-              </button>
-              <span className="text-sm font-bold text-[#102c4c] w-4 text-center">{item.noInf}</span>
-              <button
-                type="button"
-                onClick={() => onUpdateTravelers({ noInf: item.noInf + 1 })}
-                aria-label="Increase infants"
-                className="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#102c4c] hover:bg-gray-100 cursor-pointer"
-              >
-                <FiPlus className="w-3 h-3" />
-              </button>
-            </div>
-          </div>
+          )}
         </div>
 
         {/* Selected Services & Private Transfer Inclusions */}

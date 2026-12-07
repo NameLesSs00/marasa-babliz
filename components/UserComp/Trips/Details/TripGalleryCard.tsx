@@ -51,13 +51,6 @@ export default function TripGalleryCard({
           className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
         />
 
-        {/* Category / Featured Ribbon */}
-        <div className="absolute top-4 left-4 z-10">
-          <span className="px-3.5 py-1.5 rounded-full bg-[#e1f6fa] text-[#102c4c] text-xs font-bold shadow-sm uppercase tracking-wider">
-            {categoryLabel}
-          </span>
-        </div>
-
         {/* Counter Badge */}
         {hasImages && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5">

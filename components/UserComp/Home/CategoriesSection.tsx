@@ -14,6 +14,7 @@ import { TbScubaMask } from "react-icons/tb";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useTripTypesQuery } from "@/features/tripTypes/useTripTypes";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
+import { HOME_VIEWPORT, homeStaggerTransition } from "@/shared/utils/homeMotion";
 import HomeCategoryCard from "./HomeCategoryCard";
 
 const EASING = [0.22, 1, 0.36, 1] as const;
@@ -124,7 +125,7 @@ export default function CategoriesSection() {
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="pointer-events-none absolute top-4 right-4 z-0 h-24 w-24 -rotate-6 select-none text-[#087ea5]/20 sm:top-8 sm:right-12 sm:h-32 sm:w-32"
+        className="pointer-events-none absolute top-4 right-4 z-0 h-14 w-14 -rotate-6 select-none text-[#087ea5]/20 sm:top-8 sm:right-12 sm:h-20 sm:w-20"
       >
         <circle cx="42" cy="24" r="4" />
         <circle cx="58" cy="14" r="2.5" />
@@ -135,7 +136,7 @@ export default function CategoriesSection() {
       </svg>
       <TbScubaMask
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-44 w-44 -rotate-12 select-none text-[#087ea5]/15 sm:bottom-2 sm:left-6 sm:h-56 sm:w-56"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-24 w-24 -rotate-12 select-none text-[#087ea5]/15 sm:bottom-2 sm:left-6 sm:h-32 sm:w-32"
       />
 
       <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">
@@ -246,18 +247,26 @@ export default function CategoriesSection() {
                 }}
                 className="flex w-max min-w-full cursor-grab items-stretch gap-6 select-none will-change-transform active:cursor-grabbing"
               >
-                {tripTypes.map((type) => (
-                  <HomeCategoryCard
+                {tripTypes.map((type, index) => (
+                  <motion.div
                     key={type.id}
-                    type={type}
-                    locale={locale}
-                    exploreLabel={t.exploreTrips}
-                    onCardClick={(e) => {
-                      if (isDraggingRef.current) {
-                        e.preventDefault();
-                      }
-                    }}
-                  />
+                    initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
+                    whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                    viewport={HOME_VIEWPORT}
+                    transition={homeStaggerTransition(index, 0.06)}
+                    className="flex shrink-0"
+                  >
+                    <HomeCategoryCard
+                      type={type}
+                      locale={locale}
+                      exploreLabel={t.exploreTrips}
+                      onCardClick={(e) => {
+                        if (isDraggingRef.current) {
+                          e.preventDefault();
+                        }
+                      }}
+                    />
+                  </motion.div>
                 ))}
               </motion.div>
             </div>

@@ -7,6 +7,7 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 interface BookingSuccessHeaderProps {
   guestName?: string;
   bookingType: string;
+  bookingId?: string;
 }
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -41,6 +42,7 @@ const textVariants: Variants = {
 export default function BookingSuccessHeader({
   guestName,
   bookingType,
+  bookingId,
 }: BookingSuccessHeaderProps) {
   const { dictionary: dict } = useLocale();
   const shouldReduce = useReducedMotion();
@@ -66,31 +68,39 @@ export default function BookingSuccessHeader({
     : tHeader.thankYou;
 
   return (
-    <div className="text-center space-y-4 max-w-2xl mx-auto">
+    <div className="mx-auto max-w-2xl space-y-4 text-center font-[family-name:var(--font-lato)]">
       {/* Animated Checkmark Badge */}
       <motion.div
         variants={shouldReduce ? undefined : badgeVariants}
         initial="hidden"
         animate="visible"
-        className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#1692a4]/15 border-2 border-[#1692a4]/40 text-[#1692a4] shadow-xs"
+        className="inline-flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#087ea5]/30 bg-[#e1f6fa] text-[#087ea5] shadow-xs"
       >
-        <FiCheck className="w-10 h-10 stroke-[2.5]" />
+        <FiCheck className="h-9 w-9 stroke-[2.5]" />
       </motion.div>
 
-      {/* Main Heading */}
       <motion.div
         variants={shouldReduce ? undefined : textVariants}
         initial="hidden"
         animate="visible"
-        className="space-y-2"
+        className="space-y-3"
       >
-        <span className="block font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-widest text-[#087ea5]">
-          {getReadableType()}
-        </span>
-        <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102c4c] leading-tight">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087ea5]">
+            {getReadableType()}
+          </span>
+          {bookingId && (
+            <span className="rounded-full border border-[#d6eaf0] bg-white px-3 py-0.5 text-xs font-bold text-[#102c4c]">
+              Ref #{bookingId}
+            </span>
+          )}
+        </div>
+
+        <h1 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold leading-tight text-[#102c4c] sm:text-4xl lg:text-5xl">
           {tHeader.title}
         </h1>
-        <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#4c6577] leading-relaxed">
+
+        <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#4c6577] sm:text-base">
           {greeting} {tHeader.description}
         </p>
       </motion.div>

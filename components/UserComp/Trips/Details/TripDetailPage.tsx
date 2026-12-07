@@ -92,7 +92,7 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
   );
 
   const { data: reviewsResponse, isLoading: isReviewsLoading } =
-    useTripReviewsList(tripId ? { TripId: tripId } : undefined);
+    useTripReviewsList(tripId ? { TripId: tripId, PageSize: 100 } : undefined);
 
   const { data: averageData } = useTripReviewAverage(
     tripId,

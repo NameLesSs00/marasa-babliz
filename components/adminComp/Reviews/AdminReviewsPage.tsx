@@ -97,8 +97,8 @@ export default function AdminReviewsPage() {
         <div className="space-y-6">
           {/* Controls: Search, Trip Filter, Rating Tabs */}
           <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#102c4c]/10 flex flex-col gap-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div className="relative w-full lg:w-80">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="relative w-full sm:max-w-md">
                 <input
                   type="text"
                   value={searchQuery}
@@ -110,8 +110,8 @@ export default function AdminReviewsPage() {
               </div>
 
               {/* Trip Selector */}
-              <div className="flex items-center gap-2 w-full lg:w-auto">
-                <FiFilter className="w-4 h-4 text-[#102c4c]/60 shrink-0" />
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <FiFilter className="w-4 h-4 text-[#087ea5] shrink-0" />
                 <select
                   value={selectedTripId}
                   onChange={(e) => {
@@ -119,7 +119,7 @@ export default function AdminReviewsPage() {
                     setSelectedTripId(val === "all" ? "all" : Number(val));
                     setPage(1);
                   }}
-                  className="w-full lg:w-64 px-3 py-2 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm font-semibold text-[#102c4c] focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20"
+                  className="w-full sm:w-72 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#f7fcfd]/50 text-xs sm:text-sm font-semibold text-[#102c4c] focus:outline-none focus:ring-2 focus:ring-[#102c4c]/20"
                 >
                   <option value="all">All Trips & Excursions</option>
                   {trips.map((trip) => (
@@ -129,24 +129,24 @@ export default function AdminReviewsPage() {
                   ))}
                 </select>
               </div>
+            </div>
 
-              {/* Rating Filter Tabs */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                {filterTabs.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setRatingFilter(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                      ratingFilter === tab.id
-                        ? "bg-[#102c4c] text-white"
-                        : "text-[#102c4c]/70 hover:bg-[#f7fcfd]"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
+            {/* Rating Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+              {filterTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setRatingFilter(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                    ratingFilter === tab.id
+                      ? "bg-[#102c4c] text-white shadow-xs"
+                      : "bg-[#f7fcfd] text-[#102c4c]/80 hover:bg-[#e1f6fa]/60"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
             {/* Trip Average Banner (Active when specific trip selected) */}
@@ -219,7 +219,7 @@ export default function AdminReviewsPage() {
                 </span>
               </div>
 
-              <div className="divide-y divide-[#102c4c]/6">
+              <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-2">
                 {filtered.map((item) => (
                   <TripReviewCard
                     key={item.id}

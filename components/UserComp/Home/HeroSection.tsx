@@ -3,9 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  FiArrowRight,
-} from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { HeroImageItem } from "@/models/heroImage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
@@ -120,7 +118,6 @@ export default function HeroSection({
     exploreDestinations:
       heroDict?.exploreDestinations || "Discover dive sites",
     location: heroDict?.location || "Marsa Alam, Egypt",
-    scrollCue: heroDict?.scrollCue || "Scroll to explore",
     stampTop: heroDict?.stampTop || "THE RED SEA",
     stampBottom: heroDict?.stampBottom || "23° NORTH",
   };
@@ -140,18 +137,12 @@ export default function HeroSection({
 
   const itemVariants = {
     hidden: { opacity: 0, y: shouldReduce ? 0 : 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: BRAND_EASE },
-    },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: BRAND_EASE } },
   };
-
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
     startTimer();
   };
-
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % slides.length);
     startTimer();
@@ -265,31 +256,30 @@ export default function HeroSection({
             {currentSlide.description || t.description}
           </motion.p>
 
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap gap-[14px]"
-          >
-            <Link
-              href={`/${locale}/trips`}
-              className="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-full bg-[#e1f6fa] px-5 py-3 text-sm font-bold whitespace-nowrap text-[#122e43] transition hover:brightness-95 sm:min-h-[54px] sm:px-[25px] sm:py-[14px] sm:text-[15px]"
-            >
-              <span>{t.exploreTrips}</span>
-              <FiArrowRight className="h-[18px] w-[18px]" />
-            </Link>
-
-            <Link
-              href={`/${locale}/dive-sites`}
-              className="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-full border border-white bg-transparent px-5 py-3 text-sm font-bold whitespace-nowrap text-white transition hover:bg-white/10 sm:min-h-[54px] sm:px-[25px] sm:py-[14px] sm:text-[15px]"
-            >
-              <span>{t.exploreDestinations}</span>
-              <FiArrowRight className="h-[18px] w-[18px]" />
-            </Link>
+          <motion.div variants={itemVariants} className="flex flex-wrap gap-[14px]">
+            {[
+              { href: `/${locale}/trips`, label: t.exploreTrips, className: "bg-[#e1f6fa] text-[#122e43] hover:brightness-95" },
+              { href: `/${locale}/dive-sites`, label: t.exploreDestinations, className: "border border-white bg-transparent text-white hover:bg-white/10" },
+            ].map((cta) => (
+              <motion.div
+                key={cta.href}
+                whileHover={shouldReduce ? undefined : { scale: 1.02 }}
+                whileTap={shouldReduce ? undefined : { scale: 0.98 }}
+              >
+                <Link
+                  href={cta.href}
+                  className={`inline-flex min-h-12 items-center justify-center gap-3.5 rounded-full px-5 py-3 text-sm font-bold whitespace-nowrap transition sm:min-h-[54px] sm:px-[25px] sm:py-[14px] sm:text-[15px] ${cta.className}`}
+                >
+                  <span>{cta.label}</span>
+                  <FiArrowRight className="h-[18px] w-[18px]" />
+                </Link>
+              </motion.div>
+            ))}
           </motion.div>
         </motion.div>
 
         <HeroLocationCue
           location={t.location}
-          scrollCue={t.scrollCue}
           stampTop={t.stampTop}
           stampBottom={t.stampBottom}
         />

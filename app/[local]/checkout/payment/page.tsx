@@ -13,7 +13,7 @@ export async function generateMetadata({
     locale: local,
     pathSuffix: "/checkout/payment",
     title: "Payment",
-    description: "Complete payment for your Egypt Travel Swiss reservation.",
+    description: "Complete your Marsa Babliz reservation details.",
     noIndex: true,
   });
 }

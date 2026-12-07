@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
+import { HOME_EASE } from "@/shared/utils/homeMotion";
 import { GalleryImageItem } from "@/models/gallery";
 import SafeImage from "@/shared/components/SafeImage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
@@ -28,6 +30,7 @@ export default function GalleryLightbox({
   labels,
 }: GalleryLightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   const currentImage = images[activeIndex] ?? images[0];
   const currentSrc = resolveApiImageUrl(currentImage?.imageUrl);
 
@@ -90,17 +93,26 @@ export default function GalleryLightbox({
               <FiChevronLeft aria-hidden="true" className="h-6 w-6" />
             </button>
           )}
-          <div className="relative h-full w-full max-w-6xl">
-            <SafeImage
-              src={currentSrc}
-              alt={labels.photo.replace("{{number}}", String(activeIndex + 1))}
-              fill
-              sizes="100vw"
-              className="object-contain"
-              placeholderVariant="dark"
-              placeholderSize="lg"
-            />
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentImage?.id ?? activeIndex}
+              initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
+              animate={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.22, ease: HOME_EASE }}
+              className="relative h-full w-full max-w-6xl"
+            >
+              <SafeImage
+                src={currentSrc}
+                alt={labels.photo.replace("{{number}}", String(activeIndex + 1))}
+                fill
+                sizes="100vw"
+                className="object-contain"
+                placeholderVariant="dark"
+                placeholderSize="lg"
+              />
+            </motion.div>
+          </AnimatePresence>
           {images.length > 1 && (
             <button
               type="button"

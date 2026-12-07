@@ -1,7 +1,12 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
-import { FiCalendar, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiChevronDown,
+  FiChevronLeft,
+  FiChevronRight,
+} from "react-icons/fi";
 import {
   isDateAvailableForTrip,
   getAvailableDaysText,
@@ -142,23 +147,26 @@ export default function TripDatePicker({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] hover:bg-white text-sm text-[#102c4c] focus:outline-hidden focus:ring-2 focus:ring-[#087ea5] focus:border-[#087ea5] transition-all flex items-center justify-between text-left cursor-pointer"
+        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-gray-200 bg-[#F8F9FA] px-4 py-2.5 text-left text-sm text-[#102c4c] transition-all hover:bg-white focus:border-[#087ea5] focus:ring-2 focus:ring-[#087ea5] focus:outline-hidden"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
       >
-        <span className="flex items-center gap-2 truncate">
-          <FiCalendar className="w-4 h-4 text-[#087ea5] shrink-0" />
+        <span className="flex min-w-0 items-center gap-2.5">
+          <FiCalendar className="h-4 w-4 shrink-0 text-[#087ea5]" />
           {value ? (
-            <span className="font-semibold">
+            <span className="truncate font-semibold">
               {value} {selectedDayName ? `(${selectedDayName})` : ""}
             </span>
           ) : (
-            <span className="text-slate-400">{placeholder}</span>
+            <span className="truncate text-slate-400">{placeholder}</span>
           )}
         </span>
-        <span className="text-[11px] font-bold text-[#087ea5] bg-[#e1f6fa]/10 px-2 py-0.5 rounded-md shrink-0">
-          {availableDaysText === "Daily" ? "Daily" : availableDaysText}
-        </span>
+        <FiChevronDown
+          aria-hidden="true"
+          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+            isOpen ? "rotate-180 text-[#087ea5]" : ""
+          }`}
+        />
       </button>
 
       {/* Calendar Dropdown Popover */}

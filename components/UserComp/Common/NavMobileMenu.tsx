@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiArrowRight, FiChevronRight } from "react-icons/fi";
+import { HOME_EASE } from "@/shared/utils/homeMotion";
 
 interface NavigationLink {
   key: string;
@@ -27,6 +28,7 @@ export default function NavMobileMenu({
   bookNowLabel = "Book a trip",
   onClose,
 }: NavMobileMenuProps) {
+  const shouldReduce = useReducedMotion();
   const isLinkActive = (href: string) =>
     href === `/${locale}`
       ? pathname === href || pathname === ""
@@ -56,18 +58,24 @@ export default function NavMobileMenu({
             className="absolute top-[76px] right-[18px] left-[18px] rounded-xl bg-[#07333E] p-5 shadow-2xl"
           >
             <nav className="flex flex-col" aria-label="Mobile navigation">
-              {navLinks.map((link) => (
-                <Link
+              {navLinks.map((link, index) => (
+                <motion.div
                   key={link.key}
-                  href={link.href}
-                  onClick={onClose}
-                  className={`flex items-center justify-between border-b border-white/10 px-2 py-4 text-sm font-bold ${
-                    isLinkActive(link.href) ? "text-[#087ea5]" : "text-white"
-                  }`}
+                  initial={shouldReduce ? undefined : { opacity: 0, x: -8 }}
+                  animate={shouldReduce ? undefined : { opacity: 1, x: 0 }}
+                  transition={{ duration: 0.2, delay: index * 0.035, ease: HOME_EASE }}
                 >
-                  <span>{link.label}</span>
-                  <FiChevronRight className="h-4 w-4" />
-                </Link>
+                  <Link
+                    href={link.href}
+                    onClick={onClose}
+                    className={`flex items-center justify-between border-b border-white/10 px-2 py-4 text-sm font-bold ${
+                      isLinkActive(link.href) ? "text-[#087ea5]" : "text-white"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <FiChevronRight className="h-4 w-4" />
+                  </Link>
+                </motion.div>
               ))}
               <Link
                 href={`/${locale}/trips`}

@@ -1,4 +1,11 @@
-import { FiCalendar, FiCompass, FiMail, FiMapPin, FiStar, FiTag, FiTrash2 } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiCompass,
+  FiMail,
+  FiMapPin,
+  FiStar,
+  FiTrash2,
+} from "react-icons/fi";
 import { TripReviewItem } from "@/models/review";
 
 interface TripReviewCardProps {
@@ -15,96 +22,93 @@ export default function TripReviewCard({
   const formattedDate = item.createdAt
     ? new Date(item.createdAt).toLocaleDateString()
     : "";
+  const initials = [item.firstName?.[0], item.lastName?.[0]]
+    .filter(Boolean)
+    .join("")
+    .toUpperCase();
 
   return (
-    <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-[#f7fcfd]/60 transition-colors">
-      <div className="flex-1 min-w-0">
-        {/* Header row: ID, Name, Stars */}
-        <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="text-[10px] font-bold text-[#4c6577] bg-[#102c4c]/5 px-2 py-0.5 rounded-md">
-            #{item.id}
-          </span>
-          <h3 className="font-[family-name:var(--font-cormorant)] text-lg sm:text-xl font-bold text-[#102c4c]">
-            {item.firstName} {item.lastName}
-          </h3>
-          <div className="flex items-center gap-0.5 ml-1">
-            {Array.from({ length: 5 }).map((_, s) => (
-              <FiStar
-                key={s}
-                className={`w-3.5 h-3.5 ${
-                  s < item.rate
-                    ? "fill-[#087ea5] text-[#087ea5]"
-                    : "text-gray-300"
-                }`}
-              />
-            ))}
+    <article className="flex flex-col justify-between rounded-2xl border border-[#d6eaf0] bg-white p-5 shadow-2xs transition hover:border-[#087ea5]/40 hover:shadow-sm">
+      <div className="space-y-3.5">
+        {/* Top Row: Avatar, Reviewer, Rating & Delete */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#102c4c] text-xs font-bold uppercase text-[#e1f6fa]">
+              {initials || "T"}
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="truncate font-[family-name:var(--font-lato)] text-sm font-bold text-[#102c4c] sm:text-base">
+                  {item.firstName} {item.lastName}
+                </h3>
+                <span className="shrink-0 rounded-md bg-[#102c4c]/5 px-1.5 py-0.5 text-[10px] font-bold text-[#4c6577]">
+                  #{item.id}
+                </span>
+              </div>
+              {item.email && (
+                <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-[#4c6577]">
+                  <FiMail className="h-3 w-3 shrink-0 text-[#087ea5]" />
+                  <span className="truncate">{item.email}</span>
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex items-center gap-0.5 rounded-full border border-[#d6eaf0] bg-[#f7fcfd] px-2.5 py-1">
+              {Array.from({ length: 5 }).map((_, s) => (
+                <FiStar
+                  key={s}
+                  className={`h-3 w-3 ${
+                    s < item.rate
+                      ? "fill-[#087ea5] text-[#087ea5]"
+                      : "text-gray-300"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => onDelete(item)}
+              aria-label={`Delete review from ${item.firstName}`}
+              disabled={isDeleting}
+              className="cursor-pointer rounded-xl p-2 text-[#4c6577] transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+            >
+              <FiTrash2 className="h-4 w-4" />
+            </button>
           </div>
         </div>
 
         {/* Comment */}
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#102c4c]/80 leading-relaxed mb-3">
-          {item.comment}
+        <p className="rounded-xl border border-[#e7f1f5] bg-[#f7fcfd] p-3.5 font-[family-name:var(--font-lato)] text-xs leading-relaxed text-[#102c4c]/85 sm:text-sm">
+          &ldquo;{item.comment}&rdquo;
         </p>
+      </div>
 
-        {/* Trip Association Info Card */}
-        <div className="bg-[#f7fcfd] rounded-xl p-3 border border-[#102c4c]/10 mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+      {/* Footer: Trip & Date */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] text-[#4c6577]">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {item.tripName && (
-            <span className="flex items-center gap-1.5 font-bold text-[#102c4c]">
-              <FiCompass className="w-3.5 h-3.5 text-[#087ea5]" />
-              <span>{item.tripName}</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#e1f6fa]/60 px-2.5 py-0.5 font-semibold text-[#102c4c]">
+              <FiCompass className="h-3 w-3 shrink-0 text-[#087ea5]" />
+              <span className="truncate max-w-[200px]">{item.tripName}</span>
             </span>
           )}
           {item.destination && (
-            <span className="flex items-center gap-1 text-[#102c4c]/70">
-              <FiMapPin className="w-3 h-3 text-[#102c4c]/50" />
+            <span className="inline-flex items-center gap-1 text-[#4c6577]">
+              <FiMapPin className="h-3 w-3 shrink-0 text-[#087ea5]" />
               <span>{item.destination}</span>
             </span>
           )}
-          {item.tripTypeName && (
-            <span className="flex items-center gap-1 text-[#102c4c]/70">
-              <FiTag className="w-3 h-3 text-[#102c4c]/50" />
-              <span>{item.tripTypeName}</span>
-            </span>
-          )}
-          {(item.adultPrice > 0 || item.currencyName) && (
-            <span className="text-[11px] font-semibold text-[#4c6577]">
-              Adult: {item.adultPrice} {item.currencyName || ""} | Child: {item.childPrice} {item.currencyName || ""}
-            </span>
-          )}
-          {item.markerID && (
-            <span className="text-[10px] text-[#4c6577] font-mono">
-              Marker: {item.markerID}
-            </span>
-          )}
         </div>
 
-        {/* Reviewer Meta (Email & Date only, NO phone number) */}
-        <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#4c6577] font-[family-name:var(--font-lato)]">
-          {item.email && (
-            <span className="flex items-center gap-1">
-              <FiMail className="w-3 h-3 text-[#102c4c]/50" />
-              <span>{item.email}</span>
-            </span>
-          )}
-          {formattedDate && (
-            <span className="flex items-center gap-1">
-              <FiCalendar className="w-3 h-3 text-[#102c4c]/50" />
-              <span>{formattedDate}</span>
-            </span>
-          )}
-        </div>
+        {formattedDate && (
+          <span className="inline-flex items-center gap-1 shrink-0">
+            <FiCalendar className="h-3 w-3 text-[#087ea5]" />
+            <span>{formattedDate}</span>
+          </span>
+        )}
       </div>
-
-      {/* Delete Action */}
-      <button
-        type="button"
-        onClick={() => onDelete(item)}
-        aria-label={`Delete review from ${item.firstName}`}
-        disabled={isDeleting}
-        className="p-2 rounded-xl text-[#4c6577] hover:bg-red-50 hover:text-red-600 transition cursor-pointer shrink-0 disabled:opacity-50"
-      >
-        <FiTrash2 className="w-4 h-4" />
-      </button>
-    </div>
+    </article>
   );
 }

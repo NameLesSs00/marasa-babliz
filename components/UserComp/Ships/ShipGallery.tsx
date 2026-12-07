@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -10,6 +11,7 @@ import {
 import { ShipImageApiItem } from "@/models/ship";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { useModalDismiss } from "@/shared/utils/useModalDismiss";
+import { HOME_EASE } from "@/shared/utils/homeMotion";
 import SafeImage from "@/shared/components/SafeImage";
 
 interface ShipGalleryProps {
@@ -27,6 +29,7 @@ export default function ShipGallery({
   images,
   copy,
 }: ShipGalleryProps) {
+  const shouldReduce = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -67,28 +70,39 @@ export default function ShipGallery({
   return (
     <>
       <div className="mb-10">
-        <div className="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden rounded-[24px] border border-[#d6e7ed] bg-[#e5f6fb] shadow-sm">
+        <div className="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden rounded-[24px] border border-[#d6eaf0] bg-[#e1f6fa]/40 shadow-sm">
           <button
             type="button"
             disabled={!hasImages}
             onClick={() => hasImages && setIsLightboxOpen(true)}
             aria-label={hasImages ? `View ${shipName} photo full screen` : undefined}
-            className="group relative block h-full w-full cursor-zoom-in text-left disabled:cursor-default"
+            className="group absolute inset-0 block h-full w-full cursor-zoom-in text-left disabled:cursor-default"
           >
-            <SafeImage
-              src={resolveApiImageUrl(activeImage?.imageUrl)}
-              alt={activeImage ? shipName : ""}
-              fill
-              priority
-              sizes="(max-width: 1240px) 100vw, 1240px"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-              unoptimized
-              placeholderLabel={copy.noPhoto}
-              placeholderVariant="light"
-              placeholderSize="lg"
-            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeImage?.id ?? safeIndex}
+                initial={shouldReduce ? undefined : { opacity: 0.35 }}
+                animate={shouldReduce ? undefined : { opacity: 1 }}
+                exit={shouldReduce ? undefined : { opacity: 0.35 }}
+                transition={{ duration: 0.25, ease: HOME_EASE }}
+                className="absolute inset-0 h-full w-full"
+              >
+                <SafeImage
+                  src={resolveApiImageUrl(activeImage?.imageUrl)}
+                  alt={activeImage ? shipName : ""}
+                  fill
+                  priority
+                  sizes="(max-width: 1240px) 100vw, 1240px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  unoptimized
+                  placeholderLabel={copy.noPhoto}
+                  placeholderVariant="light"
+                  placeholderSize="lg"
+                />
+              </motion.div>
+            </AnimatePresence>
             {hasImages && (
-              <span className="absolute top-4 right-4 grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-[#09395a]/75 text-white backdrop-blur-xs transition group-hover:bg-[#09395a]">
+              <span className="absolute top-4 right-4 grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-[#102c4c]/75 text-white backdrop-blur-xs transition group-hover:bg-[#102c4c]">
                 <FiMaximize2 className="h-4 w-4" aria-hidden="true" />
               </span>
             )}
@@ -100,7 +114,7 @@ export default function ShipGallery({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous photo"
-                className="absolute top-1/2 left-4 z-10 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-[#09395a]/80 text-white backdrop-blur-xs transition hover:bg-[#09395a]"
+                className="absolute top-1/2 left-4 z-10 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-[#102c4c]/80 text-white backdrop-blur-xs transition hover:bg-[#087ea5]"
               >
                 <FiChevronLeft className="h-5 w-5" />
               </button>
@@ -108,11 +122,11 @@ export default function ShipGallery({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next photo"
-                className="absolute top-1/2 right-4 z-10 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-[#09395a]/80 text-white backdrop-blur-xs transition hover:bg-[#09395a]"
+                className="absolute top-1/2 right-4 z-10 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-[#102c4c]/80 text-white backdrop-blur-xs transition hover:bg-[#087ea5]"
               >
                 <FiChevronRight className="h-5 w-5" />
               </button>
-              <span className="pointer-events-none absolute right-4 bottom-4 z-10 rounded-full bg-[#09395a]/85 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-xs">
+              <span className="pointer-events-none absolute right-4 bottom-4 z-10 rounded-full bg-[#102c4c]/85 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-xs">
                 {safeIndex + 1} {copy.photoOf} {images.length}
               </span>
             </>
@@ -128,9 +142,9 @@ export default function ShipGallery({
                 onClick={() => setActiveIndex(index)}
                 aria-label={`${copy.viewPhoto} ${index + 1} ${copy.photoOf} ${images.length}`}
                 aria-pressed={safeIndex === index}
-                className={`relative h-18 w-28 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#e5f6fb] transition ${
+                className={`relative h-18 w-28 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#e1f6fa]/40 transition ${
                   safeIndex === index
-                    ? "border-[#087da5]"
+                    ? "border-[#087ea5]"
                     : "border-transparent opacity-75 hover:opacity-100"
                 }`}
               >
@@ -151,18 +165,27 @@ export default function ShipGallery({
       </div>
 
       {/* Fullscreen Lightbox */}
-      {isLightboxOpen && activeImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${shipName} gallery`}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#052a36]/95 p-4 backdrop-blur-sm sm:p-8"
-          onClick={() => setIsLightboxOpen(false)}
-        >
-          <div
-            className="relative flex w-full max-w-5xl flex-col items-center"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {isLightboxOpen && activeImage && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${shipName} gallery`}
+            initial={shouldReduce ? undefined : { opacity: 0 }}
+            animate={shouldReduce ? undefined : { opacity: 1 }}
+            exit={shouldReduce ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.2, ease: HOME_EASE }}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#102c4c]/95 p-4 backdrop-blur-sm sm:p-8"
+            onClick={() => setIsLightboxOpen(false)}
           >
+            <motion.div
+              initial={shouldReduce ? undefined : { opacity: 0, scale: 0.96 }}
+              animate={shouldReduce ? undefined : { opacity: 1, scale: 1 }}
+              exit={shouldReduce ? undefined : { opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.22, ease: HOME_EASE }}
+              className="relative flex w-full max-w-5xl flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="mb-3 flex w-full items-center justify-between text-white">
               <span className="text-sm font-bold">
                 {shipName} &middot; {safeIndex + 1} {copy.photoOf} {images.length}
@@ -171,13 +194,13 @@ export default function ShipGallery({
                 type="button"
                 onClick={() => setIsLightboxOpen(false)}
                 aria-label="Close photo viewer"
-                className="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-white text-[#09395a] transition hover:bg-[#ffad3d]"
+                className="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-white text-[#102c4c] transition hover:bg-[#e1f6fa]"
               >
                 <FiX className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="relative h-[65vh] w-full overflow-hidden rounded-2xl bg-[#031c24]">
+            <div className="relative h-[65vh] w-full overflow-hidden rounded-2xl bg-[#0a1d33]">
               <SafeImage
                 src={resolveApiImageUrl(activeImage.imageUrl)}
                 alt={shipName}
@@ -192,7 +215,7 @@ export default function ShipGallery({
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous photo"
-                    className="absolute top-1/2 left-3 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-[#09395a] shadow-md transition hover:bg-[#ffad3d]"
+                    className="absolute top-1/2 left-3 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-[#102c4c] shadow-md transition hover:bg-[#e1f6fa]"
                   >
                     <FiChevronLeft className="h-5 w-5" />
                   </button>
@@ -200,7 +223,7 @@ export default function ShipGallery({
                     type="button"
                     onClick={handleNext}
                     aria-label="Next photo"
-                    className="absolute top-1/2 right-3 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-[#09395a] shadow-md transition hover:bg-[#ffad3d]"
+                    className="absolute top-1/2 right-3 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-[#102c4c] shadow-md transition hover:bg-[#e1f6fa]"
                   >
                     <FiChevronRight className="h-5 w-5" />
                   </button>
@@ -218,7 +241,7 @@ export default function ShipGallery({
                     aria-label={`${copy.viewPhoto} ${index + 1} ${copy.photoOf} ${images.length}`}
                     className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition ${
                       safeIndex === index
-                        ? "border-[#ffad3d]"
+                        ? "border-[#087ea5]"
                         : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
@@ -234,9 +257,10 @@ export default function ShipGallery({
                 ))}
               </div>
             )}
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

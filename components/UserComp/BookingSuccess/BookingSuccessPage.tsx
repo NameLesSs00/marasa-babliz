@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { useCartStore } from "@/features/cart/useCartStore";
 import BookingSuccessHeader from "./BookingSuccessHeader";
 import HotelBookingSuccessCard from "./HotelBookingSuccessCard";
-import DivingBookingSuccessCard from "./DivingBookingSuccessCard";
 import TripBookingSuccessCard from "./TripBookingSuccessCard";
 import TransferBookingSuccessCard from "./TransferBookingSuccessCard";
 import FlightBookingSuccessCard from "./FlightBookingSuccessCard";
@@ -16,7 +15,9 @@ interface BookingSuccessPageProps {
   locale: string;
 }
 
-export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPageProps) {
+export default function BookingSuccessPage({
+  locale: _locale,
+}: BookingSuccessPageProps) {
   const searchParams = useSearchParams();
   const clearCart = useCartStore((s) => s.clearCart);
 
@@ -27,7 +28,7 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
     clearCart();
   }, [clearCart]);
 
-  const type = (searchParams.get("type") || "general").toLowerCase();
+  const type = (searchParams.get("type") || "trip").toLowerCase();
   const id = searchParams.get("id") || "";
   const name = searchParams.get("name") || "";
 
@@ -42,41 +43,17 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
   const infants = searchParams.get("infants") || 0;
   const ratePlanName = searchParams.get("plan") || undefined;
 
-  // Diving params (from diving course booking API response)
-  const divingBookingId = searchParams.get("divingId") || id;
-  const divingFullName = searchParams.get("divingName") || name;
-  const divingEmail = searchParams.get("divingEmail") || "";
-  const divingPhone = searchParams.get("divingPhone") || "";
-  const divingRoomNo = searchParams.get("roomNo") || "";
-  const divingHotelName = searchParams.get("divingHotel") || "";
-  const divingTotalPrice = searchParams.get("divingTotal") || "0";
-  const divingDepositAmount = searchParams.get("divingDeposit") || "0";
-  const divingRemainingAmount = searchParams.get("divingRemaining") || "0";
-  const divingCurrency = searchParams.get("divingCurrency") || "EUR";
-  const divingStatus = searchParams.get("divingStatus") || "Pending";
-  const divingPaymentStatus = searchParams.get("divingPaymentStatus") || "Pending";
-  const divingItems = searchParams.get("divingItems") || "[]";
-  
-  let parsedDivingItems = [];
-  try {
-    parsedDivingItems = JSON.parse(divingItems);
-  } catch {
-    parsedDivingItems = [];
-  }
-
   // Trip params
   const tripTitle = searchParams.get("title") || undefined;
   const isPrivate = searchParams.get("isPrivate") === "true";
   const travelDate = searchParams.get("travelDate") || undefined;
-  const travelersCount = searchParams.get("travelers") || 2;
+  const travelersCount = searchParams.get("travelers") || 1;
   const pickupLocation = searchParams.get("pickup") || undefined;
   const tripsCount = searchParams.get("trips") || "1";
   const totalAmount = searchParams.get("total") || undefined;
   const onContact = searchParams.get("onContact") === "1";
-  const paymentStatus = searchParams.get("paymentStatus") || undefined;
-  const captureId = searchParams.get("captureId") || undefined;
 
-  // Transfer params (All mapped from backend TransferBookingApiItem)
+  // Transfer / Flight params
   const fromLocation = searchParams.get("from") || "";
   const toLocation = searchParams.get("to") || "";
   const vehicleName = searchParams.get("vehicle") || "";
@@ -95,19 +72,17 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
   const returnTime = searchParams.get("returnTime") || "";
   const notes = searchParams.get("notes") || "";
 
-  const courseName = searchParams.get("course") || searchParams.get("courseName") || undefined;
-  const bookingTitle = hotelName || courseName || tripTitle || vehicleName || "";
+  const bookingTitle = hotelName || tripTitle || vehicleName || "";
 
   return (
-    <main className="min-h-screen bg-[#f7fcfd] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-[1080px] mx-auto space-y-10">
-        {/* Header with Checkmark */}
+    <main className="min-h-screen bg-[#f7fcfd] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-[920px] space-y-8">
         <BookingSuccessHeader
           guestName={name}
           bookingType={type}
+          bookingId={id}
         />
 
-        {/* Type-Specific Detailed Voucher Card */}
         {type === "hotel" && (
           <HotelBookingSuccessCard
             hotelName={hotelName}
@@ -119,25 +94,6 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
             children={children}
             infants={infants}
             ratePlanName={ratePlanName}
-          />
-        )}
-
-        {type === "diving" && (
-          <DivingBookingSuccessCard
-            id={divingBookingId}
-            fullName={divingFullName}
-            email={divingEmail}
-            phone={divingPhone}
-            roomNo={divingRoomNo}
-            hotelName={divingHotelName}
-            items={parsedDivingItems}
-            totalPrice={divingTotalPrice}
-            depositAmount={divingDepositAmount}
-            remainingAmount={divingRemainingAmount}
-            currency={divingCurrency}
-            status={divingStatus}
-            paymentStatus={paymentStatus || divingPaymentStatus}
-            captureId={captureId}
           />
         )}
 
@@ -189,10 +145,7 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
           />
         )}
 
-        {/* Visual Timeline of What to Expect */}
         <BookingNextStepsTimeline />
-
-        {/* Actions: Primary WhatsApp Channel */}
         <BookingSuccessActions bookingTitle={bookingTitle} />
       </div>
     </main>

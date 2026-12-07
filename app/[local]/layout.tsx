@@ -48,18 +48,40 @@ export default async function LocaleLayout({
     siteSettings.telegram_url,
   ].filter(Boolean);
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    name: SITE_NAME,
-    url: `${SITE_URL}/${locale}`,
-    image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
-    ...(siteSettings.email ? { email: siteSettings.email } : {}),
-    ...(siteSettings.phone_number
-      ? { telephone: siteSettings.phone_number }
-      : {}),
-    ...(sameAs.length > 0 ? { sameAs } : {}),
-  };
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      name: SITE_NAME,
+      description:
+        "Red Sea diving, house reef & offshore excursions, liveaboard & day-boat ships, PADI courses, and coastal stays in Marsa Alam, Egypt.",
+      url: `${SITE_URL}/${locale}`,
+      logo: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Marsa Alam",
+        addressRegion: "Red Sea",
+        addressCountry: "EG",
+      },
+      ...(siteSettings.email ? { email: siteSettings.email } : {}),
+      ...(siteSettings.phone_number
+        ? { telephone: siteSettings.phone_number }
+        : {}),
+      ...(sameAs.length > 0 ? { sameAs } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: `${SITE_URL}/${locale}`,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/${locale}/trips?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ];
 
   return (
     <LocaleProvider>

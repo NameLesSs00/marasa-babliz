@@ -197,11 +197,19 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
       </div>
 
       {/* Date Picker */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs font-bold text-[#102c4c]">
-          <span className="flex items-center gap-1.5"><FiCalendar className="text-[#087ea5]" />{dict.selectDate}</span>
-          <span className="text-[11px] text-[#102c4c] font-semibold bg-[#e1f6fa]/20 px-2.5 py-0.5 rounded-full">
-            {availableDaysText === "Daily" ? dict.availableDaily : availableDaysText}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#102c4c]">
+          <span className="flex items-center gap-1.5">
+            <FiCalendar className="text-[#087ea5]" />
+            {dict.selectDate}
+          </span>
+          <span className="rounded-full bg-[#e1f6fa]/60 px-2.5 py-0.5 text-[11px] font-semibold text-[#087ea5]">
+            {availableDaysText === "Daily"
+              ? dict.availableDaily
+              : availableDaysText
+                  .split(",")
+                  .map((d) => d.trim().slice(0, 3))
+                  .join(" · ")}
           </span>
         </div>
         <TripDatePicker

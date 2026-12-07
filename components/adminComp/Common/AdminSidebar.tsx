@@ -126,14 +126,14 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
             <Link href="/admin/dashboard" className="flex items-center gap-3 group">
               <Image
                 src="/logo-dark.png"
-                alt="Egypt Travel Swiss"
+                alt="Marsa Babliz"
                 width={52}
                 height={48}
                 className="h-11 w-auto object-contain shrink-0"
               />
               <div className="flex flex-col leading-tight">
                 <span className="font-[family-name:var(--font-lato)] text-sm font-bold tracking-[0.08em] text-[#102c4c] uppercase">
-                  Egypt Travel Swiss
+                  Marsa Babliz
                 </span>
                 <span className="font-[family-name:var(--font-lato)] text-[9px] font-semibold tracking-[0.26em] text-[#087ea5] uppercase mt-0.5">
                   Admin Portal

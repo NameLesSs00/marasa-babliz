@@ -5,7 +5,6 @@ import Link from "next/link";
 import { FiTrash2, FiShoppingBag, FiInfo, FiArrowRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { CartPricingSummary } from "@/models/cart";
-import { formatPriceAmount } from "@/shared/utils/cartPricing";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
@@ -118,21 +117,16 @@ export default function CartOrderSummary({
           </span>
         </div>
 
-        {/* 50% Deposit & 50% On Arrival Notice */}
+        {/* Payment on Arrival Notice */}
         {!summary.hasOnContactTrip && summary.finalTotal > 0 && (
-          <div className="pt-3 border-t border-gray-100 space-y-2 bg-[#f7fcfd] p-3 rounded-xl border border-[#102c4c]/10 text-xs">
-            <div className="flex items-center justify-between text-[#102c4c]">
-              <span className="font-semibold">Deposit Due Online (50%):</span>
-              <span className="font-bold text-[#087ea5] text-sm">
-                &euro;{formatPriceAmount(summary.finalTotal * 0.5)}
-              </span>
+          <div className="rounded-xl border border-[#d6eaf0] bg-[#f7fcfd] p-3 text-xs text-[#102c4c]">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">Payment Method:</span>
+              <span className="font-bold text-[#087ea5]">Pay on Arrival</span>
             </div>
-            <div className="flex items-center justify-between text-gray-500">
-              <span>Remaining on Arrival (50%):</span>
-              <span className="font-semibold text-gray-700">
-                &euro;{formatPriceAmount(summary.finalTotal * 0.5)}
-              </span>
-            </div>
+            <p className="mt-1 text-[11px] text-[#4c6577]">
+              No online payment or deposit required. Pay in full on the day of your trip.
+            </p>
           </div>
         )}
       </div>

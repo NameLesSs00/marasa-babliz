@@ -75,12 +75,12 @@ export default function TopDestinationsSection() {
       {/* Subtle Offset Corner Watermarks */}
       <IoCompassOutline
         aria-hidden="true"
-        className="pointer-events-none absolute -top-2 -right-4 z-0 h-28 w-28 rotate-12 select-none text-[#087ea5]/18 sm:top-8 sm:right-10 sm:h-36 sm:w-36"
+        className="pointer-events-none absolute -top-2 -right-4 z-0 h-16 w-16 rotate-12 select-none text-[#087ea5]/18 sm:top-8 sm:right-10 sm:h-24 sm:w-24"
       />
       <LuWaves
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#1692a4]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-24 w-24 -rotate-12 select-none text-[#1692a4]/14 sm:bottom-2 sm:left-6 sm:h-32 sm:w-32"
       />
 
       <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">

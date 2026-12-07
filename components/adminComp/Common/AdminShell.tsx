@@ -65,7 +65,7 @@ export default function AdminShell({
           <FiMenu className="w-5 h-5" />
         </button>
         <span className="font-[family-name:var(--font-cormorant)] text-lg font-bold text-[#102c4c] uppercase tracking-wider">
-          Egypt Travel Swiss Admin
+          Marsa Babliz Admin
         </span>
         <div className="w-9" />
       </header>

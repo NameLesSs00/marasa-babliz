@@ -186,6 +186,7 @@ export default function WhyChooseUsSection() {
                   initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
                   whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
+                  whileHover={shouldReduce ? undefined : { x: 3 }}
                   transition={{
                     duration: 0.4,
                     delay: idx * 0.08,

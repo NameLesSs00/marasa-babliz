@@ -31,38 +31,42 @@ const lato = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Luxury Egypt Tours & Tailor-Made Holidays`,
+    default: `${SITE_NAME} | Red Sea Diving, Ships & Sea Trips in Marsa Alam`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Discover Egypt with Egypt Travel Swiss. Curated Nile cruises, Red Sea diving, private airport transfers, luxury hotels, and tailor-made cultural tours.",
+    "Explore Marsa Alam and the Red Sea with Marsa Babliz. Guided house reef & offshore diving, day boats & liveaboard ships, PADI courses, snorkeling trips, and coastal stays.",
   keywords: [
-    "Egypt Travel Swiss",
-    "Egypt tours",
-    "Luxury Egypt holidays",
-    "Nile cruise",
-    "Red Sea diving",
-    "Cairo Pyramids tour",
-    "Luxor Aswan",
-    "Hurghada transfers",
-    "Sharm El Sheikh",
+    "Marsa Babliz",
+    "Marsa Alam diving",
+    "Red Sea dive sites",
+    "Marsa Alam sea trips",
+    "Red Sea ships",
+    "Red Sea liveaboard",
+    "PADI diving courses Marsa Alam",
+    "Marsa Alam snorkeling",
+    "Red Sea diving center",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | Luxury Egypt Tours & Tailor-Made Holidays`,
+    title: `${SITE_NAME} | Red Sea Diving, Ships & Sea Trips in Marsa Alam`,
     description:
-      "Discover Egypt with Egypt Travel Swiss. Curated Nile cruises, Red Sea diving, private airport transfers, luxury hotels, and tailor-made cultural tours.",
-    images: [{ url: DEFAULT_OG_IMAGE, alt: SITE_NAME }],
+      "Explore Marsa Alam and the Red Sea with Marsa Babliz. Guided house reef & offshore diving, day boats & liveaboard ships, PADI courses, snorkeling trips, and coastal stays.",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | Luxury Egypt Tours & Tailor-Made Holidays`,
+    title: `${SITE_NAME} | Red Sea Diving, Ships & Sea Trips in Marsa Alam`,
     description:
-      "Discover Egypt with Egypt Travel Swiss. Curated Nile cruises, Red Sea diving, private airport transfers, and tailor-made cultural tours.",
+      "Explore Marsa Alam and the Red Sea with Marsa Babliz. Guided diving, Red Sea ships, PADI courses, and coastal adventures.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

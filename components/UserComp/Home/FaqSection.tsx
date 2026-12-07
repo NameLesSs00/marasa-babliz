@@ -33,12 +33,12 @@ export default function FaqSection() {
       <FiHelpCircle
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute top-6 -right-4 z-0 h-24 w-24 rotate-12 select-none text-[#1692a4]/16 sm:top-10 sm:right-10 sm:h-32 sm:w-32"
+        className="pointer-events-none absolute top-6 -right-4 z-0 h-14 w-14 rotate-12 select-none text-[#1692a4]/16 sm:top-10 sm:right-10 sm:h-20 sm:w-20"
       />
       <LuWaves
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087ea5]/14 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-24 w-24 -rotate-12 select-none text-[#087ea5]/14 sm:bottom-2 sm:left-6 sm:h-32 sm:w-32"
       />
 
       <div className="relative z-10 mx-auto grid w-[calc(100%-36px)] max-w-[1240px] grid-cols-1 items-start gap-8 md:w-[calc(100%-56px)] lg:grid-cols-[0.7fr_1.3fr] lg:gap-20 xl:w-[calc(100%-112px)]">
@@ -113,7 +113,13 @@ function FaqItem({ question, isOpen, onToggle, index, shouldReduce }: FaqItemPro
         <span className="font-[family-name:var(--font-lato)] text-[17px] font-semibold text-[#102c4c] transition group-hover:text-[#087ea5] sm:text-[18px]">
           {question.text}
         </span>
-        {isOpen ? <FiMinus className="h-6 w-6 shrink-0 text-[#087ea5]" /> : <FiPlus className="h-6 w-6 shrink-0 text-[#087ea5]" />}
+        <motion.span
+          animate={shouldReduce ? undefined : { rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.25, ease: BRAND_EASE }}
+          className="inline-flex shrink-0"
+        >
+          {isOpen ? <FiMinus className="h-6 w-6 shrink-0 text-[#087ea5]" /> : <FiPlus className="h-6 w-6 shrink-0 text-[#087ea5]" />}
+        </motion.span>
       </button>
       <AnimatePresence initial={false}>
         {isOpen && (

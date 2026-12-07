@@ -112,7 +112,7 @@ export default function BestTripCard({
       {/* Photo & Tag */}
       <Link
         href={detailsPath}
-        className="relative block h-[200px] w-full shrink-0 overflow-hidden bg-[#e5f6fb] sm:h-[220px]"
+        className="relative block h-[185px] w-full shrink-0 overflow-hidden bg-[#e5f6fb] sm:h-[200px]"
       >
         {badgeLabel && (
           <span className="absolute top-4 left-4 z-10 rounded-full bg-[#dff7fc]/95 px-4 py-2 font-[family-name:var(--font-lato)] text-[13px] font-bold tracking-tight text-[#07506e] shadow-sm backdrop-blur-xs sm:text-sm">
@@ -131,8 +131,8 @@ export default function BestTripCard({
       </Link>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-5">
-        <div className="mb-3 flex items-center gap-1.5 font-[family-name:var(--font-lato)] text-[13px] font-medium text-[#58717a]">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="mb-2 flex items-center gap-1.5 font-[family-name:var(--font-lato)] text-[13px] font-medium text-[#58717a]">
           <FiMapPin className="h-4 w-4 shrink-0 text-[#087ea5]" />
           <span className="line-clamp-1">{trip.location}</span>
           {trip.durationValue && trip.durationTypeName && (
@@ -149,13 +149,13 @@ export default function BestTripCard({
         </Link>
 
         {trip.description && (
-          <p className="mt-3 mb-5 line-clamp-2 font-[family-name:var(--font-lato)] text-[15px] leading-[1.6] text-[#4c6577]">
+          <p className="mt-2.5 mb-4 line-clamp-2 font-[family-name:var(--font-lato)] text-[14.5px] leading-[1.55] text-[#4c6577]">
             {trip.description}
           </p>
         )}
 
         {/* Price & Actions Bar */}
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#dbe8ed] pt-[19px]">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#dbe8ed] pt-4">
           <div>
             {isPriceOnContact ? (
               <span className="inline-flex items-center rounded-full bg-[#f1fafb] px-3 py-1 font-[family-name:var(--font-lato)] text-xs font-bold text-[#102c4c]">

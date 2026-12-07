@@ -13,7 +13,7 @@ export async function generateMetadata({
     locale: local,
     pathSuffix: "/bookings",
     title: "Bookings",
-    description: "Manage your Egypt Travel Swiss booking.",
+    description: "Manage your Marsa Babliz trip booking.",
     noIndex: true,
   });
 }

@@ -19,6 +19,7 @@ import { LuShell } from "react-icons/lu";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useAllReviewsProject } from "@/features/reviews/useReviewsProject";
 import AddReviewModal from "./AddReviewModal";
+import { HOME_TRANSITION, HOME_VIEWPORT, homeStaggerTransition } from "@/shared/utils/homeMotion";
 import ReviewCard from "./ReviewCard";
 import ReviewRatingCard from "./ReviewRatingCard";
 
@@ -144,16 +145,22 @@ export default function ReviewsSection() {
       <FiMessageSquare
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute top-6 -right-4 z-0 h-24 w-24 rotate-12 select-none text-[#1692a4]/16 sm:top-10 sm:right-10 sm:h-32 sm:w-32"
+        className="pointer-events-none absolute top-6 -right-4 z-0 h-14 w-14 rotate-12 select-none text-[#1692a4]/16 sm:top-10 sm:right-10 sm:h-20 sm:w-20"
       />
       <LuShell
         aria-hidden="true"
         strokeWidth={1.25}
-        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-40 w-40 -rotate-12 select-none text-[#087ea5]/12 sm:bottom-2 sm:left-6 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute -bottom-6 -left-6 z-0 h-24 w-24 -rotate-12 select-none text-[#087ea5]/12 sm:bottom-2 sm:left-6 sm:h-32 sm:w-32"
       />
 
       <div className="relative z-10 mx-auto w-[calc(100%-36px)] max-w-[1240px] md:w-[calc(100%-56px)] xl:w-[calc(100%-112px)]">
-        <div className="mb-10 flex flex-col gap-7 md:mb-12 md:flex-row md:items-end md:justify-between">
+        <motion.div
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={HOME_VIEWPORT}
+          transition={HOME_TRANSITION}
+          className="mb-10 flex flex-col gap-7 md:mb-12 md:flex-row md:items-end md:justify-between"
+        >
           <div className="max-w-[660px]">
             <p className="mb-[15px] flex items-center gap-[10px] font-[family-name:var(--font-lato)] text-xs font-extrabold uppercase tracking-[0.15em] text-[#087ea5]">
               <span className="inline-block h-[3px] w-[28px] rounded-[3px] bg-[#e1f6fa]" />
@@ -203,7 +210,7 @@ export default function ReviewsSection() {
               </div>
             )}
           </div>
-        </div>
+        </motion.div>
 
         {isLoading ? (
           <ReviewCardsSkeleton />
@@ -258,13 +265,21 @@ export default function ReviewsSection() {
                 style={{ x, touchAction: "pan-y" }}
                 className="flex w-max cursor-grab items-stretch gap-[22px] px-2 py-8 active:cursor-grabbing"
               >
-                {reviewItems.map((review) => (
-                  <ReviewCard
+                {reviewItems.map((review, index) => (
+                  <motion.div
                     key={review.id}
-                    review={review}
-                    locale={locale}
-                    widthClassName="w-[calc(100vw-68px)] max-w-[420px] shrink-0 sm:w-[330px] lg:w-[29vw] xl:w-[390px]"
-                  />
+                    initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
+                    whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                    viewport={HOME_VIEWPORT}
+                    transition={homeStaggerTransition(index, 0.07)}
+                    className="flex shrink-0"
+                  >
+                    <ReviewCard
+                      review={review}
+                      locale={locale}
+                      widthClassName="w-[calc(100vw-68px)] max-w-[420px] shrink-0 sm:w-[330px] lg:w-[29vw] xl:w-[390px]"
+                    />
+                  </motion.div>
                 ))}
               </motion.div>
             </div>

@@ -32,7 +32,7 @@ export default function TransferHelpContact() {
         {conciergeDigits && (
           <a
             href={`https://wa.me/${conciergeDigits}?text=${encodeURIComponent(
-              "Hello Egypt Travel Swiss, I have an inquiry about airport transfer."
+              "Hello Marsa Babliz, I have an inquiry about airport transfer."
             )}`}
             target="_blank"
             rel="noopener noreferrer"

@@ -269,7 +269,7 @@ export default function CartCheckoutForm({
         <div className="mt-3 flex items-center justify-center gap-2 text-xs text-[#102c4c]/70">
           <FiCheckCircle className="w-3.5 h-3.5 text-[#087ea5]" />
           <span>
-            No online payment is required. Our team will confirm your booking details.
+            Pay on arrival. No online payment or deposit required.
           </span>
         </div>
       </div>

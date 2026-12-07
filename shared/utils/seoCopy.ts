@@ -30,216 +30,216 @@ export const ROUTE_SEO_COPY: Record<
   ...SEO_COPY_DISCOVERY,
   "trip-types": {
     en: {
-      title: "Trip Types & Experiences",
+      title: "Experiences & Trip Styles",
       description:
-        "Compare Egypt trip styles from private guided tours and Nile cruises to full-day excursions and multi-day itineraries.",
+        "Compare Marsa Babliz sea experiences from full-day boat trips and reef diving outings to private charters in Marsa Alam.",
     },
     fr: {
-      title: "Types de Sejours & Experiences",
+      title: "Experiences & Formats de Sorties",
       description:
-        "Comparez nos styles de voyage en Egypte : visites guidees privees, croisieres sur le Nil, excursions a la journee et circuits complets.",
+        "Comparez les experiences Marsa Babliz : sorties en bateau a la journee, plongee sur recif et excursions privees a Marsa Alam.",
     },
     ru: {
-      title: "Типы туров и форматы отдыха",
+      title: "Форматы морских прогулок",
       description:
-        "Выберите формат путешествия по Египту: индивидуальные туры с гидом, круизы по Нилу, однодневные и многодневные маршруты.",
+        "Сравните форматы отдыха с Marsa Babliz: дневные морские прогулки, дайвинг на рифах и индивидуальные маршруты в Марса-Аламе.",
     },
     ro: {
-      title: "Tipuri de Excursii",
+      title: "Experiente & Stiluri de Excursii",
       description:
-        "Compara stilurile de calatorie in Egipt: tururi private cu ghid, croaziere pe Nil, excursii de o zi si itinerarii complete.",
+        "Compara stilurile de excursii Marsa Babliz: croaziere de o zi, scufundari pe recif si iesiri private in Marsa Alam.",
     },
     it: {
-      title: "Tipi di Viaggio ed Esperienze",
+      title: "Esperienze & Tipi di Uscite",
       description:
-        "Confronta gli stili di viaggio in Egitto: tour privati con guida, crociere sul Nilo, escursioni giornaliere e itinerari completi.",
+        "Confronta le esperienze Marsa Babliz: gite giornaliere in barca, immersioni sulla barriera e charter privati a Marsa Alam.",
     },
   },
   accommodation: {
     en: {
-      title: "Hotels & Resorts in Egypt",
+      title: "Red Sea Stays & Coastal Resorts",
       description:
-        "Book handpicked luxury hotels, beachfront Red Sea resorts, and boutique stays across Egypt with transparent rates.",
+        "Book handpicked Red Sea resorts and coastal accommodations in Marsa Alam and Egypt with Marsa Babliz.",
     },
     fr: {
-      title: "Hotels & Resorts en Egypte",
+      title: "Hebergements & Resorts en Mer Rouge",
       description:
-        "Reservez des hotels de luxe selectionnes, resorts en bord de mer Rouge et sejours boutique partout en Egypte.",
+        "Reservez des resorts et hebergements cotiers selectionnes a Marsa Alam et en mer Rouge avec Marsa Babliz.",
     },
     ru: {
-      title: "Отели и курорты Египта",
+      title: "Отели и курорты Красного моря",
       description:
-        "Бронируйте проверенные отели и пляжные курорты Красного моря в Египте по выгодным тарифам.",
+        "Бронируйте проверенные курорты и прибрежные отели в Марса-Аламе и на Красном море с Marsa Babliz.",
     },
     ro: {
-      title: "Hoteluri si Resorturi in Egipt",
+      title: "Cazari & Resorturi la Marea Rosie",
       description:
-        "Rezerva hoteluri de lux selectate, resorturi pe malul Marii Rosii si cazari boutique in Egipt.",
+        "Rezerva resorturi selectate si cazari pe coasta Marii Rosii in Marsa Alam cu Marsa Babliz.",
     },
     it: {
-      title: "Hotel e Resort in Egitto",
+      title: "Hotel & Resort sul Mar Rosso",
       description:
-        "Prenota hotel di lusso selezionati, resort sul Mar Rosso e soggiorni boutique in tutto l'Egitto.",
+        "Prenota resort selezionati e soggiorni sul Mar Rosso a Marsa Alam e in Egitto con Marsa Babliz.",
     },
   },
   "diving-courses": {
     en: {
-      title: "Red Sea Diving Courses",
+      title: "PADI & Red Sea Diving Courses",
       description:
-        "Train with certified instructors in the Red Sea. Explore beginner, PADI Open Water, Advanced, and specialty diving courses in Egypt.",
+        "Train with certified instructors in Marsa Alam. Explore beginner, Open Water, Advanced, and specialty diving courses with Marsa Babliz.",
     },
     fr: {
-      title: "Cours de Plongee en Mer Rouge",
+      title: "Cours de Plongee PADI en Mer Rouge",
       description:
-        "Formez-vous avec des instructeurs certifies en mer Rouge. Cours debutants, PADI Open Water, Advanced et specialites en Egypte.",
+        "Formez-vous avec des instructeurs certifies a Marsa Alam : cours debutants, Open Water, Advanced et specialites.",
     },
     ru: {
-      title: "Курсы дайвинга в Красном море",
+      title: "Курсы дайвинга PADI в Марса-Аламе",
       description:
-        "Обучение дайвингу с сертифицированными инструкторами на Красном море: программы для новичков, PADI Open Water и Advanced.",
+        "Обучение дайвингу с сертифицированными инструкторами в Марса-Аламе: программы для новичков, Open Water и Advanced.",
     },
     ro: {
-      title: "Cursuri de Scufundari la Marea Rosie",
+      title: "Cursuri de Scufundari PADI la Marea Rosie",
       description:
-        "Antreneaza-te cu instructori certificati in Marea Rosie. Cursuri pentru incepatori, PADI Open Water si Advanced in Egipt.",
+        "Antreneaza-te cu instructori certificati in Marsa Alam: cursuri pentru incepatori, Open Water si Advanced.",
     },
     it: {
-      title: "Corsi di Subacquea nel Mar Rosso",
+      title: "Corsi Sub PADI nel Mar Rosso",
       description:
-        "Impara con istruttori certificati nel Mar Rosso. Corsi per principianti, PADI Open Water, Advanced e specialita in Egitto.",
+        "Impara con istruttori certificati a Marsa Alam: corsi per principianti, Open Water, Advanced e specialita.",
     },
   },
   flights: {
     en: {
-      title: "Domestic & International Flight Inquiries",
+      title: "Flight Inquiries to Marsa Alam & Egypt",
       description:
-        "Request tailored flight bookings between Cairo, Luxor, Aswan, Hurghada, and Sharm El Sheikh with Egypt Travel Swiss.",
+        "Request tailored domestic and international flight arrangements to Marsa Alam, Hurghada, and Cairo with Marsa Babliz.",
     },
     fr: {
-      title: "Demandes de Vols en Egypte",
+      title: "Demandes de Vols vers Marsa Alam & l'Egypte",
       description:
-        "Demandez vos billets d'avion sur mesure entre Le Caire, Louxor, Assouan, Hurghada et Charm el-Cheikh.",
+        "Demandez vos billets d'avion sur mesure vers Marsa Alam, Hurghada et Le Caire avec Marsa Babliz.",
     },
     ru: {
-      title: "Авиабилеты и перелеты по Египту",
+      title: "Авиабилеты в Марса-Алам и по Египту",
       description:
-        "Оформите запрос на внутренние и международные перелеты между Каиром, Луксором, Асуаном, Хургадой и Шарм-эль-Шейхом.",
+        "Оформите запрос на перелеты в Марса-Алам, Хургаду и Каир с командой Marsa Babliz.",
     },
     ro: {
-      title: "Rezervari si Cereri de Zboruri",
+      title: "Cereri de Zboruri spre Marsa Alam & Egipt",
       description:
-        "Solicita oferte personalizate de zboruri intre Cairo, Luxor, Aswan, Hurghada si Sharm El Sheikh.",
+        "Solicita oferte personalizate de zboruri catre Marsa Alam, Hurghada si Cairo cu Marsa Babliz.",
     },
     it: {
-      title: "Richieste Voli in Egitto",
+      title: "Richieste Voli per Marsa Alam & Egitto",
       description:
-        "Richiedi prenotazioni volo su misura tra Il Cairo, Luxor, Assuan, Hurghada e Sharm El Sheikh.",
+        "Richiedi prenotazioni volo su misura per Marsa Alam, Hurghada e Il Cairo con Marsa Babliz.",
     },
   },
   transfers: {
     en: {
-      title: "Private Airport & City Transfers in Egypt",
+      title: "Private Airport & Coastal Transfers",
       description:
-        "Book reliable private airport pickups and intercity transfers across Egypt with modern air-conditioned vehicles and professional drivers.",
+        "Book reliable private pickups from Marsa Alam and Hurghada airports to your resort or marina with Marsa Babliz.",
     },
     fr: {
-      title: "Transferts Prives Aeroport & Villes en Egypte",
+      title: "Transferts Prives Aeroport & Cote",
       description:
-        "Reservez des transferts prives fiables depuis l'aeroport et entre les villes d'Egypte avec chauffeurs professionnels.",
+        "Reservez des transferts prives fiables depuis les aeroports de Marsa Alam et Hurghada avec Marsa Babliz.",
     },
     ru: {
-      title: "Частные трансферы в Египте",
+      title: "Частные трансферы в Марса-Аламе",
       description:
-        "Закажите надежный индивидуальный трансфер из аэропорта и между городами Египта на комфортабельных автомобилях.",
+        "Закажите надежный индивидуальный трансфер из аэропортов Марса-Алама и Хургады с Marsa Babliz.",
     },
     ro: {
-      title: "Transferuri Private Aeroport si Orase",
+      title: "Transferuri Private Aeroport & Coasta",
       description:
-        "Rezerva transferuri private sigure de la aeroport si intre orasele din Egipt cu soferi profesionisti.",
+        "Rezerva transferuri private sigure de la aeroporturile Marsa Alam si Hurghada cu Marsa Babliz.",
     },
     it: {
-      title: "Trasferimenti Privati Aeroporto e Citta",
+      title: "Trasferimenti Privati Aeroporto & Costa",
       description:
-        "Prenota trasferimenti privati affidabili da aeroporto e tra le citta dell'Egitto con autisti professionisti.",
+        "Prenota trasferimenti privati affidabili dagli aeroporti di Marsa Alam e Hurghada con Marsa Babliz.",
     },
   },
   blog: {
     en: {
-      title: "Egypt Travel Blog & Guides",
+      title: "Red Sea Journal & Dive Guides",
       description:
-        "Read insider Egypt travel guides, cultural insights, packing tips, and Red Sea diving stories from our local experts.",
+        "Read Marsa Alam reef guides, marine life stories, diving preparation tips, and Red Sea insights from the Marsa Babliz team.",
     },
     fr: {
-      title: "Blog & Guides de Voyage en Egypte",
+      title: "Journal de la Mer Rouge & Guides Plongee",
       description:
-        "Lisez nos guides pratiques sur l'Egypte, conseils culturels et recits de plongee en mer Rouge rediges par nos experts.",
+        "Lisez nos guides sur les recifs de Marsa Alam, la faune marine et les conseils de plongee de l'equipe Marsa Babliz.",
     },
     ru: {
-      title: "Блог и путеводитель по Египту",
+      title: "Журнал о Красном море и дайвинге",
       description:
-        "Читайте полезные гиды по Египту, советы путешественникам, культурные обзоры и истории о Красном море.",
+        "Читайте гиды по рифам Марса-Алама, советы дайверам и истории о морской жизни от команды Marsa Babliz.",
     },
     ro: {
-      title: "Blog si Ghiduri de Calatorie in Egipt",
+      title: "Jurnalul Marii Rosii & Ghiduri de Scufundari",
       description:
-        "Descopera ghiduri utile de calatorie in Egipt, sfaturi practice si recomandari de la expertii nostri locali.",
+        "Descopera ghiduri despre recifurile din Marsa Alam, viata marina si sfaturi de scufundari de la Marsa Babliz.",
     },
     it: {
-      title: "Blog e Guide di Viaggio in Egitto",
+      title: "Diario del Mar Rosso & Guide Sub",
       description:
-        "Leggi le nostre guide di viaggio in Egitto, consigli culturali e racconti sul Mar Rosso scritti dai nostri esperti locali.",
+        "Leggi le guide sulle barriere di Marsa Alam, la vita marina e i consigli subacquei del team Marsa Babliz.",
     },
   },
   faq: {
     en: {
       title: "Frequently Asked Questions",
       description:
-        "Find answers to common questions about Egypt visas, tour bookings, payments, airport transfers, and travel safety.",
+        "Find answers about Marsa Babliz boat trips, Marsa Alam diving requirements, equipment rental, reservations, and safety.",
     },
     fr: {
       title: "Foire Aux Questions",
       description:
-        "Trouvez les reponses aux questions frequentes sur les visas pour l'Egypte, les reservations, paiements et transferts.",
+        "Trouvez les reponses sur les excursions Marsa Babliz, la plongee a Marsa Alam, l'equipement et les reservations.",
     },
     ru: {
       title: "Часто задаваемые вопросы",
       description:
-        "Ответы на популярные вопросы о визах в Египет, бронировании туров, оплате, трансферах и безопасности.",
+        "Ответы на частые вопросы о морских поездках Marsa Babliz, требованиях к дайвингу, снаряжении и бронировании.",
     },
     ro: {
       title: "Intrebari Frecvente",
       description:
-        "Gaseste raspunsuri la cele mai frecvente intrebari despre vize, rezervari, plati, transferuri si siguranta in Egipt.",
+        "Gaseste raspunsuri despre excursiile Marsa Babliz, cerintele de scufundari in Marsa Alam, echipament si rezervari.",
     },
     it: {
       title: "Domande Frequenti",
       description:
-        "Trova risposte alle domande piu comuni su visti per l'Egitto, prenotazioni, pagamenti, trasferimenti e sicurezza.",
+        "Trova risposte su gite in barca Marsa Babliz, requisiti per immersioni a Marsa Alam, attrezzatura e prenotazioni.",
     },
   },
   contact: {
     en: {
-      title: "Get in Touch | Marsa Babliz",
+      title: "Get in Touch",
       description:
-        "Contact Marsa Babliz to plan Red Sea trips, diving experiences, and coastal adventures in Marsa Alam.",
+        "Contact Marsa Babliz to plan Red Sea trips, Marsa Alam diving experiences, vessel charters, and coastal adventures.",
     },
     fr: {
-      title: "Contact | Marsa Babliz",
+      title: "Contact",
       description:
         "Contactez Marsa Babliz pour organiser vos excursions en mer Rouge, vos plongees et vos aventures a Marsa Alam.",
     },
     ru: {
-      title: "Контакты | Marsa Babliz",
+      title: "Контакты",
       description:
         "Свяжитесь с Marsa Babliz, чтобы спланировать поездки по Красному морю и дайвинг в Марса-Аламе.",
     },
     ro: {
-      title: "Contact | Marsa Babliz",
+      title: "Contact",
       description:
         "Contacteaza Marsa Babliz pentru excursii la Marea Rosie, scufundari si aventuri in Marsa Alam.",
     },
     it: {
-      title: "Contatti | Marsa Babliz",
+      title: "Contatti",
       description:
         "Contatta Marsa Babliz per organizzare escursioni sul Mar Rosso, immersioni e avventure a Marsa Alam.",
     },

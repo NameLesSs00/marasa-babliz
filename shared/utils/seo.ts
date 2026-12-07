@@ -15,11 +15,11 @@ import {
 } from "@/shared/utils/slugify";
 
 const RAW_SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://egypttravelswiss.com";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://marsababliz.com";
 
 export const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
 export const SITE_NAME = "Marsa Babliz";
-export const DEFAULT_OG_IMAGE = "/home/hero/Hero.png";
+export const DEFAULT_OG_IMAGE = "/home/hero/diver-underwater.jpg";
 
 const LOCALE_TO_OG: Record<SupportedLocale, string> = {
   en: "en_US",
@@ -273,5 +273,33 @@ export async function fetchDivingCourseSeo(
       data?.imageUrl ||
       data?.images?.[0]?.imageUrl ||
       data?.images?.[0]?.url,
+  };
+}
+
+export async function fetchShipSeo(
+  slugOrId: string,
+  locale?: string
+): Promise<DetailSeoData | null> {
+  const id = parseUuidFromSlug(slugOrId);
+  if (!id) return null;
+
+  const language = localeToBackendLanguage(locale);
+  const data = await fetchJsonForSeo<{
+    name?: string;
+    description?: string;
+    images?: Array<{ imageUrl?: string; order?: number }>;
+  }>(`/api/Ships/${encodeURIComponent(id)}?language=${language}`, locale);
+
+  if (!data?.name) return null;
+  const sortedImages = [...(data.images || [])].sort(
+    (a, b) => (a.order ?? 0) - (b.order ?? 0)
+  );
+  return {
+    title: data.name,
+    description: cleanSeoDescription(
+      data.description,
+      ROUTE_SEO_COPY.ships[resolveSupportedLocale(locale)].description
+    ),
+    image: sortedImages[0]?.imageUrl,
   };
 }

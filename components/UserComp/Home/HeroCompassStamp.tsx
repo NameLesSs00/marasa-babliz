@@ -1,5 +1,7 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
+
 interface HeroCompassStampProps {
   topLabel?: string;
   bottomLabel?: string;
@@ -9,9 +11,30 @@ export default function HeroCompassStamp({
   topLabel = "THE RED SEA",
   bottomLabel = "23° NORTH",
 }: HeroCompassStampProps) {
+  const shouldReduce = useReducedMotion();
+
   return (
-    <div
+    <motion.div
       aria-hidden="true"
+      initial={shouldReduce ? undefined : { opacity: 0, scale: 0.92 }}
+      animate={
+        shouldReduce
+          ? undefined
+          : {
+              opacity: 1,
+              scale: 1,
+              y: [0, -6, 0],
+            }
+      }
+      transition={
+        shouldReduce
+          ? undefined
+          : {
+              opacity: { duration: 0.6, delay: 0.3 },
+              scale: { duration: 0.6, delay: 0.3 },
+              y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
+            }
+      }
       className="pointer-events-none absolute right-6 bottom-[100px] hidden h-[142px] w-[142px] rotate-[9deg] place-content-center rounded-full border-[1.5px] border-dashed border-white/75 bg-[#07324d]/25 text-center text-[10px] leading-[1.45] tracking-[0.13em] text-white backdrop-blur-[3px] lg:grid"
     >
       <svg
@@ -34,6 +57,6 @@ export default function HeroCompassStamp({
         <br />
         <b className="text-[12px] tracking-[0.1em]">{bottomLabel}</b>
       </span>
-    </div>
+    </motion.div>
   );
 }
