@@ -36,15 +36,15 @@ const emptyNames: TripTypeLocalizedNames = {
 const DRAWER_COPY = {
   create: {
     title: "Create Trip Type",
-    subtitle: "Add a new trip classification across all 5 supported languages.",
+    subtitle: "Add a new trip classification.",
   },
   "edit-image": {
     title: "Update Trip Type Image",
-    subtitle: "Upload a new cover image while preserving existing 5-language translations.",
+    subtitle: "Upload a new cover image while preserving the existing details.",
   },
   "edit-full": {
     title: "Edit Trip Type",
-    subtitle: "Modify translations across all 5 languages or replace the cover photo.",
+    subtitle: "Edit the trip type details or replace the cover photo.",
   },
 } as const;
 
@@ -230,7 +230,7 @@ export default function TripTypeFormModal({
       {isLoadingTranslations ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3 text-sm text-[#102c4c]">
           <FiLoader className="w-6 h-6 animate-spin text-[#087ea5]" />
-          <span>Loading 5-language translations from Touristy server...</span>
+          <span>Loading trip type details...</span>
         </div>
       ) : (
         <form id="triptype-drawer-form" onSubmit={handleSubmit} className="space-y-6">
@@ -267,7 +267,7 @@ export default function TripTypeFormModal({
           <div className="space-y-3 pt-4 border-t border-gray-100">
             <div className="flex items-center justify-between gap-2">
               <label className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
-                {showEditableInputs ? "Names Across 5 Languages" : "Preserved Translations"}
+                {showEditableInputs ? "Trip Type Name" : "Trip Type Details"}
               </label>
               {mode === "edit-image" && (
                 <button

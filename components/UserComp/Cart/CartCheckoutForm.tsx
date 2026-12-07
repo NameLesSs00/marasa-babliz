@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FiLock, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
+import { FiCheckCircle, FiAlertCircle } from "react-icons/fi";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { useCreateBookingMutation } from "@/features/bookings/useBookings";
-import { useInitializePayPalPaymentMutation } from "@/features/payments/usePayments";
-import { savePendingPaymentSession } from "@/features/payments/paymentSessionStorage";
-import { initializeOrRecoverTripPayment } from "@/features/payments/paymentInitHelper";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
 import { CartPricingSummary } from "@/models/cart";
 import {
@@ -17,9 +14,11 @@ import {
   getAvailableDaysText,
   getDayNameForDate,
 } from "@/shared/utils/tripAvailability";
-import { formatPriceAmount } from "@/shared/utils/cartPricing";
 import CartGuestInputFields from "./CartGuestInputFields";
 import CartPromoCodeSection from "./CartPromoCodeSection";
+import OnContactBookingNotice from "./OnContactBookingNotice";
+import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
+import { buildTripWhatsAppUrl } from "@/shared/utils/tripInquiry";
 
 interface CartCheckoutFormProps {
   summary: CartPricingSummary;
@@ -35,8 +34,30 @@ export default function CartCheckoutForm({
   const router = useRouter();
   const { items, promoCode, setPromoCode } = useCartStore();
   const createBookingMutation = useCreateBookingMutation();
-  const initializePaymentMutation = useInitializePayPalPaymentMutation();
   const [isRedirecting, setIsRedirecting] = useState(false);
+  const settings = useSiteSettings();
+  const whatsappDigits = getWhatsAppDigits(settings.whatsapp_number);
+  const whatsappInquiryUrl = useMemo(
+    () =>
+      buildTripWhatsAppUrl(
+        whatsappDigits,
+        items.map((item) => ({
+          name: item.name,
+          category: item.categoryLabel,
+          date: item.leaveDate,
+          guests: {
+            adults: item.noAdult,
+            children: item.noChild,
+            infants: item.noInf,
+          },
+          privateTransfer: item.transferVehicleName,
+          serviceNames: (item.selectedServices || []).map(
+            (service) => service.name
+          ),
+        }))
+      ),
+    [items, whatsappDigits]
+  );
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -56,6 +77,11 @@ export default function CartCheckoutForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (summary.hasOnContactTrip) {
+      return toast.error(
+        "Trips priced on contact must be quoted before a booking can be submitted."
+      );
+    }
     if (items.length === 0) return toast.error("Your cart is empty.");
     if (!formData.firstName.trim() || !formData.lastName.trim()) {
       return toast.error("Please enter your full first and last name.");
@@ -115,13 +141,19 @@ export default function CartCheckoutForm({
 
     try {
       const response = await createBookingMutation.mutateAsync(payload);
-      const bookingId = response?.id || 0;
+      if (!response || !Number.isSafeInteger(response.id) || response.id <= 0) {
+        throw new Error(
+          "The booking was submitted, but the server did not return a valid booking reference. Please contact us before submitting again."
+        );
+      }
+
+      const bookingId = response.id;
       const guestFullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`;
       const primaryTrip = items[0]?.name || "Excursion";
 
       const successParams: Record<string, string> = {
         type: "trip",
-        id: String(bookingId || Date.now()),
+        id: String(bookingId),
         name: guestFullName,
         title: primaryTrip,
         trips: String(items.length),
@@ -132,54 +164,9 @@ export default function CartCheckoutForm({
         onContact: summary.hasOnContactTrip ? "1" : "0",
       };
 
-      const requiresOnlinePayment =
-        !summary.hasOnContactTrip && summary.finalTotal > 0 && bookingId > 0;
-
-      if (requiresOnlinePayment) {
-        const fullTotal = summary.finalTotal;
-        const depositAmount = fullTotal * 0.5;
-        const remainingOnArrival = fullTotal - depositAmount;
-
-        const paymentInit = await initializeOrRecoverTripPayment(
-          bookingId,
-          depositAmount,
-          (p) => initializePaymentMutation.mutateAsync(p)
-        );
-
-        savePendingPaymentSession({
-          bookingType: "trip",
-          bookingId,
-          paymentId: paymentInit.paymentId,
-          payPalOrderId: paymentInit.payPalOrderId,
-          amount: depositAmount,
-          fullTotalAmount: fullTotal,
-          depositPercentage: 50,
-          remainingOnArrival,
-          currency: paymentInit.currency || "EUR",
-          bookingReference: paymentInit.bookingReference || `#${bookingId}`,
-          title:
-            items.length > 1
-              ? `${primaryTrip} (+${items.length - 1})`
-              : primaryTrip,
-          customerName: guestFullName,
-          successParams: {
-            ...successParams,
-            fullTotal: fullTotal.toFixed(0),
-            depositAmount: depositAmount.toFixed(2),
-            remainingAmount: remainingOnArrival.toFixed(2),
-          },
-        });
-        setIsRedirecting(true);
-        onRedirecting?.();
-        router.push(
-          `/${locale}/checkout/payment?type=trip&paymentId=${paymentInit.paymentId}&bookingId=${bookingId}`
-        );
-        return;
-      }
-
       setIsRedirecting(true);
       onRedirecting?.();
-      toast.success("Booking submitted successfully!");
+      toast.success("Trip booking request submitted successfully.");
 
       const searchParams = new URLSearchParams(successParams);
       router.push(`/${locale}/booking-success?${searchParams.toString()}`);
@@ -197,6 +184,17 @@ export default function CartCheckoutForm({
   const hasInvalidDateItem = items.some(
     (item) => !isDateAvailableForTrip(item.leaveDate, item.availableDays)
   );
+
+  if (summary.hasOnContactTrip) {
+    return (
+      <OnContactBookingNotice
+        whatsappUrl={whatsappInquiryUrl}
+        fallbackHref={`/${locale}/get-in-touch`}
+        returnHref={`/${locale}/cart`}
+        contactLabel={t?.inquireWhatsApp || "Contact on WhatsApp for Full Price"}
+      />
+    );
+  }
 
   return (
     <form
@@ -247,49 +245,31 @@ export default function CartCheckoutForm({
           type="submit"
           disabled={
             createBookingMutation.isPending ||
-            initializePaymentMutation.isPending ||
             isRedirecting ||
             items.length === 0 ||
             hasInvalidDateItem
           }
           className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#e1f6fa] to-[#c2e8ee] text-[#102c4c] font-bold text-base shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center justify-center gap-2"
         >
-          {createBookingMutation.isPending ||
-          initializePaymentMutation.isPending ||
-          isRedirecting ? (
+          {createBookingMutation.isPending || isRedirecting ? (
             <>
               <div className="w-5 h-5 border-2 border-[#102c4c] border-t-transparent rounded-full animate-spin" />
-              <span>
-                {summary.hasOnContactTrip
-                  ? "Redirecting to confirmation..."
-                  : "Preparing secure card payment..."}
-              </span>
+              <span>Submitting your booking...</span>
             </>
           ) : (
             <>
               <FiCheckCircle className="w-5 h-5 text-[#102c4c]" />
               <span>
-                {summary.hasOnContactTrip
-                  ? `${t?.confirmAndBook || "Confirm & Book"} (${summary.itemCount} ${summary.itemCount === 1 ? "Trip" : "Trips"})`
-                  : `Pay 50% Deposit (€${formatPriceAmount(summary.finalTotal * 0.5)})`}
+                {`${t?.confirmAndBook || "Confirm & Book"} (${summary.itemCount} ${summary.itemCount === 1 ? "Trip" : "Trips"})`}
               </span>
             </>
           )}
         </button>
 
-        {summary.hasOnContactTrip && (
-          <div className="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 text-center leading-relaxed font-medium">
-            Booking includes excursions with price available on contact. You can complete your booking now, and our concierge team will confirm the full final price with you via WhatsApp.
-          </div>
-        )}
-
         <div className="mt-3 flex items-center justify-center gap-2 text-xs text-[#102c4c]/70">
-          <FiLock className="w-3.5 h-3.5 text-[#087ea5]" />
+          <FiCheckCircle className="w-3.5 h-3.5 text-[#087ea5]" />
           <span>
-            {summary.hasOnContactTrip
-              ? t?.noPrepayment ||
-                "No prepayment required. Secure confirmation via WhatsApp concierge."
-              : "50% deposit paid securely online now. Remaining 50% paid on arrival."}
+            No online payment is required. Our team will confirm your booking details.
           </span>
         </div>
       </div>

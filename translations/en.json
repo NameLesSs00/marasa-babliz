@@ -1219,7 +1219,7 @@
     "totalTravelers": "Total Travelers",
     "estimatedTotal": "Estimated Total",
     "includesOnContact": "Partial price (excludes items on contact)",
-    "onContactAlert": "You can still book directly below! Note that the price shown here is not the full total as some excursions have prices available on contact. Please contact us on WhatsApp so you have the full price.",
+    "onContactAlert": "Trips priced on contact cannot be booked until we confirm their full price. Send us this itinerary on WhatsApp so we can confirm pricing and availability.",
     "inquireWhatsApp": "Contact on WhatsApp for Full Price",
     "addMoreTrips": "Add More Trips",
     "clearCart": "Clear Cart",

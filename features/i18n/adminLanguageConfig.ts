@@ -71,3 +71,16 @@ export function isEnglishOnlyMode(): boolean {
 export function getAdminLanguageMode(): AdminLanguageMode {
   return ADMIN_LANGUAGE_CONFIG.mode;
 }
+
+export function isAdminLanguageEnabled(code: string): boolean {
+  const normalizedCode = code.toUpperCase();
+  return ADMIN_LANGUAGE_CONFIG.availableLanguages.some(
+    (language) => language.code === normalizedCode && language.enabled
+  );
+}
+
+export function filterEnabledAdminLanguages<T extends { code: string }>(
+  languages: readonly T[]
+): T[] {
+  return languages.filter((language) => isAdminLanguageEnabled(language.code));
+}

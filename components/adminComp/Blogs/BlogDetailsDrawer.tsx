@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   FiX,
   FiEdit2,
@@ -16,9 +15,7 @@ import {
   useDeleteBlogSectionImageMutation,
   useUploadBlogImageMutation,
 } from "@/features/blogs/useBlogs";
-import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 import {
-  BLOG_LANGUAGES,
   resolveBlogImageUrl,
   sortBlogSections,
 } from "./blogHelpers";
@@ -37,8 +34,7 @@ export default function BlogDetailsDrawer({
   onEdit,
 }: BlogDetailsDrawerProps) {
   useModalDismiss({ isOpen, onClose });
-  const [previewLang, setPreviewLang] =
-    useState<keyof BlogLocalizedText>("en");
+  const previewLang: keyof BlogLocalizedText = "en";
 
   const { data: freshBlog } = useBlogDetailQuery(
     isOpen && blog?.id ? blog.id : undefined,
@@ -122,30 +118,6 @@ export default function BlogDetailsDrawer({
               >
                 <FiX className="w-5 h-5" />
               </button>
-            </div>
-          </div>
-
-          {/* Language Preview Switcher */}
-          <div className="px-6 py-3 bg-[#F8F9FA] border-b border-gray-200 flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#102c4c]">
-              Preview Language
-            </span>
-            <div className="flex items-center gap-1.5">
-              {BLOG_LANGUAGES.map((lang) => (
-                <button
-                  key={lang.key}
-                  type="button"
-                  onClick={() => setPreviewLang(lang.key)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                    previewLang === lang.key
-                      ? "bg-[#102c4c] text-white"
-                      : "bg-white border border-gray-200 text-[#102c4c] hover:bg-gray-50"
-                  }`}
-                >
-                  <LanguageFlag code={lang.code} size="sm" />
-                  <span>{lang.code}</span>
-                </button>
-              ))}
             </div>
           </div>
 

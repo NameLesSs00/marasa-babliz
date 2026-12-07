@@ -1176,7 +1176,7 @@
     "totalTravelers": "Total Calatori",
     "estimatedTotal": "Total Estimat",
     "includesOnContact": "Pret partial (exclude articolele la cerere)",
-    "onContactAlert": "Puteti rezerva in continuare direct mai jos! Pretul afisat nu reprezinta totalul complet, deoarece unele excursii sunt la cerere. Va rugam sa ne contactati pe WhatsApp pentru a avea pretul complet.",
+    "onContactAlert": "Excursiile cu pret la cerere nu pot fi rezervate pana cand confirmam pretul complet. Trimiteti-ne acest itinerar pe WhatsApp pentru confirmarea pretului si disponibilitatii.",
     "inquireWhatsApp": "Contactati-ne pe WhatsApp pentru pretul complet",
     "addMoreTrips": "Adauga alte excursii",
     "clearCart": "Goleste cosul",

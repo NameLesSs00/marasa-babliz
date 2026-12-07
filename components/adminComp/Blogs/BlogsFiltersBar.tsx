@@ -1,13 +1,10 @@
-import { FiSearch, FiRotateCcw, FiGlobe } from "react-icons/fi";
-import { BLOG_LANGUAGES } from "./blogHelpers";
+import { FiSearch, FiRotateCcw } from "react-icons/fi";
 
 interface BlogsFiltersBarProps {
   searchQuery: string;
   onSearchChange: (val: string) => void;
   hasImageFilter: "all" | "with-image" | "no-image";
   onHasImageChange: (val: "all" | "with-image" | "no-image") => void;
-  selectedLanguage: string;
-  onLanguageChange: (val: string) => void;
   pageSize: number;
   onPageSizeChange: (val: number) => void;
   onResetFilters: () => void;
@@ -18,16 +15,13 @@ export default function BlogsFiltersBar({
   onSearchChange,
   hasImageFilter,
   onHasImageChange,
-  selectedLanguage,
-  onLanguageChange,
   pageSize,
   onPageSizeChange,
   onResetFilters,
 }: BlogsFiltersBarProps) {
   const hasActiveFilters =
     searchQuery.trim() !== "" ||
-    hasImageFilter !== "all" ||
-    selectedLanguage !== "en";
+    hasImageFilter !== "all";
 
   return (
     <div className="bg-white rounded-2xl p-4 border border-[#102c4c]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-[family-name:var(--font-lato)]">
@@ -45,22 +39,6 @@ export default function BlogsFiltersBar({
 
       {/* Filters and Controls */}
       <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto">
-        <div className="relative inline-flex items-center">
-          <FiGlobe className="w-3.5 h-3.5 text-[#087ea5] absolute left-3 pointer-events-none" />
-          <select
-            value={selectedLanguage}
-            onChange={(e) => onLanguageChange(e.target.value)}
-            aria-label="Filter language"
-            className="pl-8 pr-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#102c4c] bg-white focus:outline-hidden cursor-pointer"
-          >
-            {BLOG_LANGUAGES.map((lang) => (
-              <option key={lang.key} value={lang.key}>
-                {lang.code} - {lang.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
         <select
           value={hasImageFilter}
           onChange={(e) =>

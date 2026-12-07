@@ -49,18 +49,24 @@ export default function TripPriceBreakdownRows({
         </div>
       )}
 
-      {!isOnContact && noChild > 0 && (
+      {noChild > 0 && (
         <div className="flex justify-between">
           <span>{dict.childrenLabel} ({noChild}x)</span>
-          <span className="font-semibold text-slate-900">{childTotal} &euro;</span>
+          <span className="font-semibold text-slate-900">
+            {isOnContact ? dict.onContact || "On contact" : `${childTotal} €`}
+          </span>
         </div>
       )}
 
-      {!isOnContact && noInf > 0 && (
+      {noInf > 0 && (
         <div className="flex justify-between">
           <span>{dict.infantsLabel} ({noInf}x)</span>
           <span className="font-semibold text-slate-900">
-            {infantTotal > 0 ? `${infantTotal} €` : dict.free}
+            {isOnContact
+              ? dict.onContact || "On contact"
+              : infantTotal > 0
+                ? `${infantTotal} €`
+                : dict.free}
           </span>
         </div>
       )}

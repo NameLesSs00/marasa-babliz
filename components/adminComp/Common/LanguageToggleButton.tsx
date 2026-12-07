@@ -1,6 +1,7 @@
 "use client";
 
 import { FiChevronDown, FiChevronUp, FiGlobe } from "react-icons/fi";
+import { isEnglishOnlyMode } from "@/features/i18n/adminLanguageConfig";
 
 interface LanguageToggleButtonProps {
   isExpanded: boolean;
@@ -15,6 +16,8 @@ export default function LanguageToggleButton({
   hiddenLanguageCount = 4,
   className = "",
 }: LanguageToggleButtonProps) {
+  if (isEnglishOnlyMode()) return null;
+
   return (
     <button
       type="button"

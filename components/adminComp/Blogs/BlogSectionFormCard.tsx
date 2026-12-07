@@ -3,6 +3,7 @@ import { BlogLocalizedText } from "@/models/blog";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 import SafeImage from "@/shared/components/SafeImage";
 import { BLOG_LANGUAGES, resolveBlogImageUrl } from "./blogHelpers";
+import { filterEnabledAdminLanguages } from "@/features/i18n/adminLanguageConfig";
 
 export interface BlogSectionDraft {
   id?: number;
@@ -15,7 +16,6 @@ export interface BlogSectionDraft {
 
 interface BlogSectionFormCardProps {
   index: number;
-  activeLang?: keyof BlogLocalizedText;
   section: BlogSectionDraft;
   canRemove: boolean;
   onChange: (updated: BlogSectionDraft) => void;
@@ -143,7 +143,7 @@ export default function BlogSectionFormCard({
         </div>
       </div>
 
-      {/* Section Translations Across All 5 Languages */}
+      {/* English section content */}
       <div className="pt-3 border-t border-gray-200/80 space-y-3">
         <div className="flex items-center justify-between">
           <div>
@@ -151,21 +151,21 @@ export default function BlogSectionFormCard({
               Section #{section.sectionNumber} Translations
             </label>
             <span className="text-[11px] text-[#4c6577]">
-              English is required; other languages auto-fallback to English if left blank.
+              Enter the section title and content in English.
             </span>
           </div>
-          <button
+          {filterEnabledAdminLanguages(BLOG_LANGUAGES).length > 1 && <button
             type="button"
             onClick={handleCopyEnToAll}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-white text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
           >
             <FiCopy className="w-3.5 h-3.5 text-[#087ea5]" />
             <span>Fill Empty from EN</span>
-          </button>
+          </button>}
         </div>
 
         <div className="space-y-3">
-          {BLOG_LANGUAGES.map((lang) => {
+          {filterEnabledAdminLanguages(BLOG_LANGUAGES).map((lang) => {
             const isEn = lang.key === "en";
             return (
               <div

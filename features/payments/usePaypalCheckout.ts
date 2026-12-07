@@ -1,17 +1,15 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import {
   useCapturePayPalPaymentMutation,
   useInitializePayPalPaymentMutation,
-  usePaymentDetailQuery,
 } from "./usePayments";
 import { usePaymentStore } from "./usePaymentStore";
 import {
-  initializeOrRecoverTripPayment,
   initializeOrRecoverDivingPayment,
 } from "./paymentInitHelper";
 import {
@@ -26,12 +24,6 @@ function isCompletedPaymentStatus(status?: string | null): boolean {
   if (!status) return false;
   const n = status.toLowerCase();
   return n === "completed" || n === "paid" || n === "captured";
-}
-
-function isFailedPaymentStatus(status?: string | null): boolean {
-  if (!status) return false;
-  const n = status.toLowerCase();
-  return n === "failed" || n === "cancelled" || n === "voided";
 }
 
 export function usePaypalCheckout() {
@@ -84,34 +76,6 @@ export function usePaypalCheckout() {
     };
   }, [effectiveRawSession, queryType]);
 
-  // GET /api/Payments/{id} only queries Trip payments; never call it for diving courses.
-  const tripPaymentId =
-    session?.bookingType === "trip" && session.paymentId && session.paymentId > 0
-      ? session.paymentId
-      : null;
-
-  const { data: livePaymentDetail } = usePaymentDetailQuery(
-    tripPaymentId,
-    hasHydrated && Boolean(tripPaymentId)
-  );
-
-  const matchesCurrentOrder = Boolean(
-    livePaymentDetail &&
-      session?.bookingType === "trip" &&
-      livePaymentDetail.payPalOrderId === session.payPalOrderId
-  );
-
-  const isAlreadyPaid = Boolean(
-    matchesCurrentOrder && isCompletedPaymentStatus(livePaymentDetail?.status)
-  );
-
-  useEffect(() => {
-    if (!matchesCurrentOrder || !livePaymentDetail) return;
-    if (isFailedPaymentStatus(livePaymentDetail.status) && livePaymentDetail.failureReason) {
-      setErrorMessage(livePaymentDetail.failureReason);
-    }
-  }, [matchesCurrentOrder, livePaymentDetail]);
-
   const navigateToSuccess = useCallback(
     (captureId?: string, _paidAmount?: number, paidCurrency?: string) => {
       const baseParams = new URLSearchParams(session?.successParams || {});
@@ -147,25 +111,18 @@ export function usePaypalCheckout() {
   );
 
   const handleRetryInitialize = useCallback(async () => {
-    if (!session) return;
+    if (!session || session.bookingType !== "diving") return;
     setErrorMessage(null);
     try {
       const fullTotal = session.fullTotalAmount || session.amount;
       const depositAmount = fullTotal * 0.5;
       const remainingOnArrival = fullTotal - depositAmount;
 
-      const recovered =
-        session.bookingType === "diving"
-          ? await initializeOrRecoverDivingPayment(
-              String(session.bookingId),
-              depositAmount,
-              (p) => initializeMutation.mutateAsync(p)
-            )
-          : await initializeOrRecoverTripPayment(
-              Number(session.bookingId),
-              depositAmount,
-              (p) => initializeMutation.mutateAsync(p)
-            );
+      const recovered = await initializeOrRecoverDivingPayment(
+        String(session.bookingId),
+        depositAmount,
+        (p) => initializeMutation.mutateAsync(p)
+      );
 
       const updated: PendingPaymentSession = {
         ...session,
@@ -188,8 +145,8 @@ export function usePaypalCheckout() {
   }, [initializeMutation, session, setStoreSession]);
 
   const createOrder = useCallback(async (): Promise<string> => {
-    if (!session?.payPalOrderId) {
-      throw new Error("Missing PayPal order ID.");
+    if (session?.bookingType !== "diving" || !session.payPalOrderId) {
+      throw new Error("Online payment is only available for diving bookings.");
     }
     setErrorMessage(null);
     return session.payPalOrderId;
@@ -197,14 +154,9 @@ export function usePaypalCheckout() {
 
   const handleApprove = useCallback(
     async (data: { orderID: string }) => {
-      if (!session) return;
+      if (!session || session.bookingType !== "diving") return;
       setIsPaying(true);
       setErrorMessage(null);
-
-      const category =
-        session.bookingType === "diving"
-          ? PaymentCaptureCategory.DivingCourse
-          : PaymentCaptureCategory.Trip;
 
       const numPaymentId = Number(session.paymentId);
       if (!Number.isFinite(numPaymentId) || numPaymentId <= 0) {
@@ -216,7 +168,7 @@ export function usePaypalCheckout() {
       }
 
       const payload: CapturePayPalPaymentPayload = {
-        category,
+        category: PaymentCaptureCategory.DivingCourse,
         paymentId: numPaymentId,
         payPalOrderId: session.payPalOrderId || data.orderID,
       };
@@ -260,9 +212,6 @@ export function usePaypalCheckout() {
   return {
     session,
     hydrated: hasHydrated,
-    isAlreadyPaid,
-    livePaymentDetail: matchesCurrentOrder ? livePaymentDetail : undefined,
-    navigateToSuccess,
     isPaying: isPaying || captureMutation.isPending,
     isReinitializing: initializeMutation.isPending,
     errorMessage,

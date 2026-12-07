@@ -21,7 +21,7 @@ export default function AdminBlogsPage() {
   const [hasImageFilter, setHasImageFilter] = useState<
     "all" | "with-image" | "no-image"
   >("all");
-  const [selectedLanguage, setSelectedLanguage] = useState("en");
+  const selectedLanguage = "en";
   const [pageNumber, setPageNumber] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
@@ -97,7 +97,6 @@ export default function AdminBlogsPage() {
   const handleResetFilters = () => {
     setSearchQuery("");
     setHasImageFilter("all");
-    setSelectedLanguage("en");
     setPageNumber(1);
   };
 
@@ -117,7 +116,7 @@ export default function AdminBlogsPage() {
     <AdminShell
       eyebrow="Content Management"
       title="Articles & Travel Blogs"
-      subtitle="Publish, edit, and organize destination travel guides, sections, and tourist insights across 5 languages."
+      subtitle="Publish, edit, and organize destination travel guides, sections, and tourist insights."
       action={
         <button
           type="button"
@@ -144,11 +143,6 @@ export default function AdminBlogsPage() {
           hasImageFilter={hasImageFilter}
           onHasImageChange={(val) => {
             setHasImageFilter(val);
-            setPageNumber(1);
-          }}
-          selectedLanguage={selectedLanguage}
-          onLanguageChange={(val) => {
-            setSelectedLanguage(val);
             setPageNumber(1);
           }}
           pageSize={pageSize}

@@ -10,6 +10,7 @@ import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 import IconPickerField from "@/components/adminComp/Common/IconPickerField";
 import DynamicIcon from "@/components/adminComp/Common/DynamicIcon";
+import { filterEnabledAdminLanguages } from "@/features/i18n/adminLanguageConfig";
 
 interface DivingCourseFacilityCardProps {
   facility: UpdateDivingCourseFacilityInput;
@@ -92,10 +93,10 @@ export default function DivingCourseFacilityCard({
 
       <div className="space-y-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#102c4c] block">
-          Feature Translations (All 5 Languages)
+          Feature Details
         </span>
         <div className="space-y-2">
-          {TRIP_TYPE_LANGUAGES.map((lang) => {
+          {filterEnabledAdminLanguages(TRIP_TYPE_LANGUAGES).map((lang) => {
             const key = lang.code.toLowerCase() as keyof DivingCourseLocalizedText;
             const isEn = lang.code === "EN";
 

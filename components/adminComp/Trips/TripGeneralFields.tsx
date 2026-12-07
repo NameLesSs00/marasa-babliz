@@ -253,6 +253,10 @@ export default function TripGeneralFields({
           </div>
         </div>
       )}
+      <p className="text-[11px] font-medium leading-relaxed text-amber-800">
+        If the adult price is €0, this excursion will be shown as “Price on
+        contact” to customers.
+      </p>
 
       {/* Available Days */}
       <TripAvailableDaysSelector

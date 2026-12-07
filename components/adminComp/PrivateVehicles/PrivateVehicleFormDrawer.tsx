@@ -9,6 +9,7 @@ import {
   TRANSFER_LOCATION_LANGUAGES,
 } from "@/models/transferLocation";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
+import { filterEnabledAdminLanguages } from "@/features/i18n/adminLanguageConfig";
 import {
   CreatePrivateVehiclePayload,
   PrivateVehicleApiItem,
@@ -129,7 +130,7 @@ export default function PrivateVehicleFormDrawer({
               </h2>
               <p className="text-xs text-[#4c6577]">
                 {isEdit
-                  ? "Update vehicle class name across all 5 languages"
+                  ? "Update the vehicle class name"
                   : "Add a vehicle class (e.g. Standard Sedan, VIP Minivan)"}
               </p>
             </div>
@@ -148,7 +149,7 @@ export default function PrivateVehicleFormDrawer({
         {isEdit && multiLangQuery.isLoading ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-2 text-gray-400">
             <FiLoader className="w-6 h-6 animate-spin text-[#102c4c]" />
-            <span className="text-xs font-medium">Loading translations...</span>
+            <span className="text-xs font-medium">Loading vehicle details...</span>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex-1 flex flex-col overflow-hidden">
@@ -156,24 +157,27 @@ export default function PrivateVehicleFormDrawer({
               <div className="flex items-center justify-between">
                 <div>
                   <label className="text-xs font-bold text-[#102c4c] uppercase tracking-wider block">
-                    Vehicle Name (5 Languages)
+                    Vehicle Name
                   </label>
                   <span className="text-[11px] text-[#4c6577]">
-                    English is required; others auto-fallback to English.
+                    Enter the vehicle name in English.
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopyEnToAll}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-[#f7fcfd] text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
-                >
-                  <FiCopy className="w-3.5 h-3.5 text-[#087ea5]" />
-                  <span>Fill Empty from EN</span>
-                </button>
+                {filterEnabledAdminLanguages(TRANSFER_LOCATION_LANGUAGES).length >
+                  1 && (
+                  <button
+                    type="button"
+                    onClick={handleCopyEnToAll}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-[#f7fcfd] text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
+                  >
+                    <FiCopy className="w-3.5 h-3.5 text-[#087ea5]" />
+                    <span>Fill Empty from EN</span>
+                  </button>
+                )}
               </div>
 
               <div className="space-y-3">
-                {TRANSFER_LOCATION_LANGUAGES.map((lang) => {
+                {filterEnabledAdminLanguages(TRANSFER_LOCATION_LANGUAGES).map((lang) => {
                   const isEn = lang.code === "en";
                   return (
                     <div

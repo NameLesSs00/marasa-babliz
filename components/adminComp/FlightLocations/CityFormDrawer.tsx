@@ -151,7 +151,7 @@ export default function CityFormDrawer({
       onClose={onClose}
       eyebrow="Flight Transfers"
       title={mode === "create" ? "Add Flight City" : "Edit Flight City"}
-      subtitle="Link a destination city to a country across 5 languages."
+      subtitle="Link a destination city to a country."
       disableClose={isPending}
       footer={
         <div className="flex items-center justify-end gap-3 w-full">
@@ -188,7 +188,7 @@ export default function CityFormDrawer({
         {isLoadingTranslations && (
           <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
             <FiLoader className="w-3.5 h-3.5 animate-spin" />
-            <span>Loading translations from server...</span>
+            <span>Loading city details...</span>
           </div>
         )}
 

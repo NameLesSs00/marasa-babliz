@@ -124,8 +124,8 @@ export default function DivingCourseFormDrawer({
               </h2>
               <p className="text-xs text-[#4c6577]">
                 {isEdit
-                  ? "Update course details & features across all languages"
-                  : "Create a new scuba diving course with multi-language support"}
+                  ? "Update course details and features"
+                  : "Create a new scuba diving course"}
               </p>
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function DivingCourseFormDrawer({
         {isLoadingMultiLang ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-2 text-gray-400">
             <FiLoader className="w-6 h-6 animate-spin text-[#102c4c]" />
-            <span className="text-xs font-medium">Loading course translations...</span>
+            <span className="text-xs font-medium">Loading course details...</span>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex-1 flex flex-col overflow-hidden">

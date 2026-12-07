@@ -1,7 +1,7 @@
 "use client";
 
 import { Dictionary } from "@/features/i18n/i18nConfig";
-import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
+import { hasConfiguredGuestPrice } from "@/shared/utils/tripPricing";
 
 interface TripPricingCardProps {
   adultPrice: number;
@@ -9,7 +9,6 @@ interface TripPricingCardProps {
   infPrice: number;
   currencyName?: string;
   categoryName?: string;
-  tripName?: string;
   dict: Dictionary["tripDetails"];
 }
 
@@ -19,20 +18,18 @@ export default function TripPricingCard({
   infPrice,
   currencyName = "EUR",
   categoryName,
-  tripName = "Trip",
   dict,
 }: TripPricingCardProps) {
-  const settings = useSiteSettings();
-  const whatsappDigits = getWhatsAppDigits(settings.whatsapp_number);
   const isOnContact = Number(adultPrice) <= 0;
   const isPrivate = categoryName?.toLowerCase().includes("private");
-
-  const whatsappMessage = encodeURIComponent(
-    `Hello! I would like to inquire about the full price for "${tripName}" (${isPrivate ? "Private" : "Group"}). Could you please provide details?`
-  );
-  const whatsappUrl = whatsappDigits
-    ? `https://wa.me/${whatsappDigits}?text=${whatsappMessage}`
-    : "";
+  const hasChildPrice = hasConfiguredGuestPrice(childPrice);
+  const hasInfantPrice = hasConfiguredGuestPrice(infPrice);
+  const pricingGridColumns =
+    hasChildPrice && hasInfantPrice
+      ? "grid-cols-3"
+      : hasChildPrice || hasInfantPrice
+        ? "grid-cols-2"
+        : "grid-cols-1";
 
   return (
     <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#e1f6fa]/30 shadow-xs space-y-5 font-[family-name:var(--font-lato)]">
@@ -62,20 +59,12 @@ export default function TripPricingCard({
           <p className="text-xs sm:text-sm text-[#102c4c]/85 leading-relaxed">
             {dict.whatsappFullPriceNotice || "Please contact us on WhatsApp to know the full price."}
           </p>
-          {whatsappUrl && (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
-            >
-              <span>{dict.contactOnWhatsapp || "Contact on WhatsApp"}</span>
-            </a>
-          )}
+          <p className="text-xs text-[#102c4c]/70">
+            Select your date, guests, and extra services in the trip panel to send a complete WhatsApp inquiry.
+          </p>
         </div>
       ) : (
-        /* 3-Column Pricing Grid */
-        <div className="grid grid-cols-3 rounded-2xl border border-gray-200/90 divide-x divide-gray-200/90 bg-[#FDFDFD] overflow-hidden text-center">
+        <div className={`grid ${pricingGridColumns} rounded-2xl border border-gray-200/90 divide-x divide-gray-200/90 bg-[#FDFDFD] overflow-hidden text-center`}>
           {/* Adults */}
           <div className="p-4 sm:p-5 space-y-1">
             <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 tracking-wider uppercase block">
@@ -91,32 +80,34 @@ export default function TripPricingCard({
             </div>
           </div>
 
-          {/* Child */}
-          <div className="p-4 sm:p-5 space-y-1">
-            <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 tracking-wider uppercase block">
-              {dict.child}
-            </span>
-            <div className="text-[#102c4c]">
-              <span className="text-xl sm:text-2xl font-extrabold">
-                {Number(childPrice).toFixed(0)}&nbsp;&euro;
+          {hasChildPrice && (
+            <div className="p-4 sm:p-5 space-y-1">
+              <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 tracking-wider uppercase block">
+                {dict.child}
               </span>
-              <span className="text-[10px] sm:text-xs text-gray-500 font-semibold ml-1">
-                {dict.person}
-              </span>
+              <div className="text-[#102c4c]">
+                <span className="text-xl sm:text-2xl font-extrabold">
+                  {Number(childPrice).toFixed(0)}&nbsp;&euro;
+                </span>
+                <span className="text-[10px] sm:text-xs text-gray-500 font-semibold ml-1">
+                  {dict.person}
+                </span>
+              </div>
             </div>
-          </div>
+          )}
 
-          {/* Infant */}
-          <div className="p-4 sm:p-5 space-y-1">
-            <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 tracking-wider uppercase block">
-              {dict.infant}
-            </span>
-            <div className="text-[#102c4c]">
-              <span className="text-xl sm:text-2xl font-extrabold text-[#1692a4]">
-                {Number(infPrice) > 0 ? `${Number(infPrice).toFixed(0)} €` : dict.free}
+          {hasInfantPrice && (
+            <div className="p-4 sm:p-5 space-y-1">
+              <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 tracking-wider uppercase block">
+                {dict.infant}
               </span>
+              <div className="text-[#102c4c]">
+                <span className="text-xl sm:text-2xl font-extrabold text-[#1692a4]">
+                  {Number(infPrice).toFixed(0)} €
+                </span>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       )}
     </div>

@@ -46,7 +46,9 @@ export default function TripServicesSelector({  services = [],
       {/* Services List */}
       <div className="space-y-3.5">
         {services.map((service) => {
-          const isSelected = selectedServiceIds.includes(service.id);
+          const hasValidAdultPrice = Number(service.adultPrice) > 0;
+          const isSelected =
+            hasValidAdultPrice && selectedServiceIds.includes(service.id);
           const isExpanded = expandedServiceId === service.id;
           const firstImg = service.images?.[0]?.imageUrl;
           const thumbSrc = resolveApiImageUrl(firstImg);
@@ -55,16 +57,28 @@ export default function TripServicesSelector({  services = [],
           return (
             <div
               key={service.id}
+              aria-disabled={!hasValidAdultPrice}
+              title={
+                hasValidAdultPrice
+                  ? undefined
+                  : "This service cannot be selected because its adult price is not set."
+              }
               className={`rounded-2xl border-2 transition-all overflow-hidden ${
-                isSelected
+                !hasValidAdultPrice
+                  ? "border-gray-200 bg-gray-50 opacity-70 cursor-not-allowed"
+                  : isSelected
                   ? "border-[#102c4c] bg-[#F8FAFB] shadow-xs"
                   : "border-[#e1f6fa]/40 bg-white hover:border-[#e1f6fa]"
               }`}
             >
               {/* Main Service Card Row */}
               <div
-                onClick={() => onToggleService(service)}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-4.5 cursor-pointer"
+                onClick={() => {
+                  if (hasValidAdultPrice) onToggleService(service);
+                }}
+                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-4.5 ${
+                  hasValidAdultPrice ? "cursor-pointer" : "cursor-not-allowed"
+                }`}
               >
                 <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
                   {/* Thumbnail & Gallery Toggle */}
@@ -106,7 +120,9 @@ export default function TripServicesSelector({  services = [],
                 {/* Price & Custom Checkbox */}
                 <div className="flex items-center justify-end sm:justify-start gap-3.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
                   <span className="font-extrabold text-lg sm:text-xl text-[#102c4c]">
-                    {Number(service.adultPrice || 0).toFixed(0)}&nbsp;&euro;
+                    {hasValidAdultPrice
+                      ? `${Number(service.adultPrice).toFixed(0)} €`
+                      : "Price unavailable"}
                   </span>
 
                   <div

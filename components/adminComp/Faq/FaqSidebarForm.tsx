@@ -70,7 +70,7 @@ export default function FaqSidebarForm({
     }
   }, [editTarget]);
 
-  // Load and preserve existing translations from server for all languages
+  // Load and preserve stored language values so saving English content does not erase them.
   useEffect(() => {
     if (translationsQuery.data && editTarget) {
       setText(translationsQuery.data.text);
@@ -213,10 +213,10 @@ export default function FaqSidebarForm({
                 </div>
                 <p className="font-[family-name:var(--font-lato)] text-xs text-[#4c6577] mt-0.5">
                   {translationsQuery.isFetching
-                    ? "Loading all saved translations from server..."
+                    ? "Loading saved content from server..."
                     : isEdit
-                    ? `Modifying question #${editTarget?.id} (all translations loaded)`
-                    : "Enter content for each language independently"}
+                    ? `Modifying question #${editTarget?.id}`
+                    : "Enter the question and answer in English"}
                 </p>
               </div>
             </div>

@@ -96,7 +96,7 @@ export default function ServiceTranslationsSection({
           Service Name & Description
         </label>
         <p className="text-[11px] text-[#4c6577] mt-0.5">
-          English is required. Other languages are optional and will fallback to English if left blank.
+          Enter the service name and description in English.
         </p>
       </div>
 

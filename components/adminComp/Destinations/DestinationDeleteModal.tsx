@@ -52,7 +52,7 @@ export default function DestinationDeleteModal({
             Delete Destination
           </h3>
           <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#4c6577] mt-2 leading-relaxed">
-            Are you sure you want to remove &quot;{item.name}&quot; (ID #{item.id})? This action cannot be undone and will remove the destination from listings across all languages.
+            Are you sure you want to remove &quot;{item.name}&quot; (ID #{item.id})? This action cannot be undone and will remove the destination from listings.
           </p>
           {item.tripsCount > 0 && (
             <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">

@@ -119,6 +119,11 @@ export default function ServiceFormDrawer({
       return;
     }
 
+    if (!Number.isFinite(adultPrice) || adultPrice <= 0) {
+      toast.error("Adult service price must be greater than €0.");
+      return;
+    }
+
     const payload: CreateServicePayload = {
       name: {
         en: name.en.trim(),
@@ -177,7 +182,7 @@ export default function ServiceFormDrawer({
       title={isEdit ? "Edit Private Service" : "New Private Service"}
       subtitle={
         isEdit
-          ? "Update service pricing, translations, and details."
+          ? "Update service pricing and details."
           : "Create an add-on service for private excursion bookings."
       }
       widthClassName="max-w-2xl sm:max-w-3xl"
@@ -217,7 +222,7 @@ export default function ServiceFormDrawer({
       {isLoadingDetails ? (
         <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#102c4c]">
           <FiLoader className="w-6 h-6 animate-spin text-[#087ea5]" />
-          <span>Loading service details across 5 languages...</span>
+          <span>Loading service details...</span>
         </div>
       ) : (
         <form

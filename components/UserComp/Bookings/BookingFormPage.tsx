@@ -67,16 +67,22 @@ export default function BookingFormPage() {
             </Link>
             <FiChevronRight className="w-3.5 h-3.5" />
             <span className="font-bold text-[#102c4c]">
-              {t?.bookingFormBreadcrumb || "Booking Form"}
+              {summary.hasOnContactTrip
+                ? "Pricing Inquiry"
+                : t?.bookingFormBreadcrumb || "Booking Form"}
             </span>
           </nav>
 
           <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102c4c]">
-            {t?.bookingFormPageTitle || "Complete Your Booking"}
+            {summary.hasOnContactTrip
+              ? "Request full trip pricing"
+              : t?.bookingFormPageTitle || "Complete Your Booking"}
           </h1>
           <p className="text-sm sm:text-base text-[#102c4c]/75 max-w-xl mt-1">
-            {t?.bookingFormPageDesc ||
-              "Enter your lead guest and hotel pickup details to confirm your itinerary and dispatch your booking voucher."}
+            {summary.hasOnContactTrip
+              ? "Your itinerary includes a trip priced on contact. We will confirm its full price and availability before you can book."
+              : t?.bookingFormPageDesc ||
+                "Enter your lead guest and hotel pickup details to confirm your itinerary and dispatch your booking voucher."}
           </p>
         </div>
 

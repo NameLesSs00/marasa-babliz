@@ -3,6 +3,7 @@
 import { DivingCourseLocalizedText } from "@/models/divingCourse";
 import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
+import { filterEnabledAdminLanguages } from "@/features/i18n/adminLanguageConfig";
 
 interface DivingCourseTranslationsSectionProps {
   name: DivingCourseLocalizedText;
@@ -24,16 +25,15 @@ export default function DivingCourseTranslationsSection({
     <div className="space-y-4 pt-4 border-t border-gray-100">
       <div>
         <label className="text-xs font-bold uppercase tracking-wider text-[#102c4c] block">
-          Course Information Across All 5 Languages
+          Course Information
         </label>
         <p className="text-[11px] text-[#4c6577] mt-0.5">
-          All translations appear simultaneously. English is required; other
-          languages auto-fallback to English if left blank.
+          Enter the course name and description in English.
         </p>
       </div>
 
       <div className="space-y-3.5">
-        {TRIP_TYPE_LANGUAGES.map((lang) => {
+        {filterEnabledAdminLanguages(TRIP_TYPE_LANGUAGES).map((lang) => {
           const key = lang.code.toLowerCase() as keyof DivingCourseLocalizedText;
           const isEn = lang.code === "EN";
 

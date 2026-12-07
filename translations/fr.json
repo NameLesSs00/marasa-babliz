@@ -1176,7 +1176,7 @@
     "totalTravelers": "Nombre de voyageurs",
     "estimatedTotal": "Total estime",
     "includesOnContact": "Prix partiel (exclut les elements sur contact)",
-    "onContactAlert": "Vous pouvez toujours reserver directement ci-dessous ! Le montant indique n'est pas le prix total car certaines excursions sont sur contact. Veuillez nous contacter sur WhatsApp pour obtenir le prix total.",
+    "onContactAlert": "Les excursions avec un prix sur demande ne peuvent pas etre reservees avant confirmation du tarif. Envoyez-nous cet itineraire sur WhatsApp pour verifier le prix et la disponibilite.",
     "inquireWhatsApp": "Contacter sur WhatsApp pour le prix total",
     "addMoreTrips": "Ajouter d'autres excursions",
     "clearCart": "Vider le panier",

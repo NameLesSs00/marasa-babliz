@@ -117,7 +117,7 @@ export default function AdminTripTypesPage() {
     <AdminShell
       eyebrow="Tours & Content"
       title="Trip Types & Categories"
-      subtitle="Manage excursion classifications, activity styles, and 5-language category names."
+      subtitle="Manage excursion classifications, activity styles, and category names."
       action={
         <button
           type="button"

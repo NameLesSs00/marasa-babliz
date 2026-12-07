@@ -127,7 +127,7 @@ export default function CountryFormDrawer({
       onClose={onClose}
       eyebrow="Flight Transfers"
       title={mode === "create" ? "Add Flight Country" : "Edit Flight Country"}
-      subtitle="Define country name across all 5 supported languages."
+      subtitle="Define the country name in English."
       disableClose={isPending}
       footer={
         <div className="flex items-center justify-end gap-3 w-full">
@@ -164,7 +164,7 @@ export default function CountryFormDrawer({
         {isLoadingTranslations && (
           <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
             <FiLoader className="w-3.5 h-3.5 animate-spin" />
-            <span>Loading translations from server...</span>
+            <span>Loading country details...</span>
           </div>
         )}
 

@@ -39,7 +39,7 @@ const emptyNames: DestinationLocalizedNames = {
 const DRAWER_COPY = {
   create: {
     title: "Create Destination",
-    subtitle: "Add a tourist hub or city guide across all 5 supported languages.",
+    subtitle: "Add a tourist hub or city guide.",
   },
   "edit-image": {
     title: "Update Destination Photo",
@@ -47,7 +47,7 @@ const DRAWER_COPY = {
   },
   "edit-full": {
     title: "Edit Destination",
-    subtitle: "Modify translations, toggle featured visibility, or update cover photo.",
+    subtitle: "Edit destination details, featured visibility, or the cover photo.",
   },
 } as const;
 
@@ -249,7 +249,7 @@ export default function DestinationFormDrawer({
       {isLoadingData ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3 text-sm text-[#102c4c]">
           <FiLoader className="w-6 h-6 animate-spin text-[#087ea5]" />
-          <span>Loading destination details across 5 languages...</span>
+          <span>Loading destination details...</span>
         </div>
       ) : (
         <form id="destination-drawer-form" onSubmit={handleSubmit} className="space-y-6">

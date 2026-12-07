@@ -64,7 +64,7 @@ export default function DestinationNamesFields({
           Destination Name
         </label>
         <p className="text-[11px] text-[#4c6577] mt-0.5">
-          English is required. Other languages are optional.
+          Enter the destination name in English.
         </p>
       </div>
       <div className="space-y-3">

@@ -3,10 +3,9 @@ import { BlogLocalizedText } from "@/models/blog";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 import SafeImage from "@/shared/components/SafeImage";
 import { BLOG_LANGUAGES, resolveBlogImageUrl } from "./blogHelpers";
+import { filterEnabledAdminLanguages } from "@/features/i18n/adminLanguageConfig";
 
 interface BlogFormCoverCardProps {
-  activeLang?: keyof BlogLocalizedText;
-  onActiveLangChange?: (lang: keyof BlogLocalizedText) => void;
   title: BlogLocalizedText;
   setTitle: (val: BlogLocalizedText) => void;
   content: BlogLocalizedText;
@@ -117,24 +116,24 @@ export default function BlogFormCoverCard({
         <div className="flex items-center justify-between">
           <div>
             <label className="text-xs font-bold text-[#102c4c] uppercase tracking-wider block">
-              Article Content Across All 5 Languages
+              Article Content
             </label>
             <span className="text-[11px] text-[#4c6577]">
-              English is required; other languages auto-fallback to English if left blank.
+              Enter the article title and content in English.
             </span>
           </div>
-          <button
+          {filterEnabledAdminLanguages(BLOG_LANGUAGES).length > 1 && <button
             type="button"
             onClick={handleCopyEnToAll}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-[#f7fcfd] text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
           >
             <FiCopy className="w-3.5 h-3.5 text-[#087ea5]" />
             <span>Fill Empty from EN</span>
-          </button>
+          </button>}
         </div>
 
         <div className="space-y-3">
-          {BLOG_LANGUAGES.map((lang) => {
+          {filterEnabledAdminLanguages(BLOG_LANGUAGES).map((lang) => {
             const isEn = lang.key === "en";
             return (
               <div

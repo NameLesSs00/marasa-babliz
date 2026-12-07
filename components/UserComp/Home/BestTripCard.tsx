@@ -14,6 +14,8 @@ import { TripApiItem } from "@/models/trip";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { buildTripDetailsPath } from "@/shared/utils/slugify";
 import SafeImage from "@/shared/components/SafeImage";
+import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
+import { buildTripWhatsAppUrl } from "@/shared/utils/tripInquiry";
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -62,13 +64,26 @@ export default function BestTripCard({
   const t = dict.homePage.bestTrips;
   const router = useRouter();
   const addTrip = useCartStore((state) => state.addTrip);
+  const settings = useSiteSettings();
   const detailsPath = buildTripDetailsPath(locale, trip.id, trip.name);
+  const isPriceOnContact = Number(trip.adultPrice) <= 0;
+  const whatsappDigits = getWhatsAppDigits(settings.whatsapp_number);
+  const inquiryUrl = buildTripWhatsAppUrl(whatsappDigits, [
+    { name: trip.name, category: trip.categoryName || trip.tripTypeName },
+  ]);
 
-  const badgeLabel = trip.tripTypeName || trip.categoryName;
+  const badgeLabel = [trip.tripTypeName, trip.categoryName].find((label) => {
+    const normalizedLabel = label?.trim().toLowerCase();
+    return (
+      normalizedLabel &&
+      !["normal", "group", "groups"].includes(normalizedLabel)
+    );
+  })?.trim();
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
+    if (isPriceOnContact) return;
     if (rawTrip) {
       addTrip(rawTrip);
       toast.success(`"${trip.name}" added to cart.`, {
@@ -142,7 +157,7 @@ export default function BestTripCard({
         {/* Price & Actions Bar */}
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#dbe8ed] pt-[19px]">
           <div>
-            {Number(trip.adultPrice) <= 0 ? (
+            {isPriceOnContact ? (
               <span className="inline-flex items-center rounded-full bg-[#f1fafb] px-3 py-1 font-[family-name:var(--font-lato)] text-xs font-bold text-[#102c4c]">
                 {t.priceOnContact || "Price available on contact"}
               </span>
@@ -159,23 +174,53 @@ export default function BestTripCard({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              aria-label={t.addToCart || "Add to Cart"}
-              title={t.addToCart || "Add to Cart"}
-              className="grid h-[46px] w-[46px] shrink-0 cursor-pointer place-items-center rounded-full border border-[#b5d5e0] bg-white text-[#076b8b] transition hover:border-[#087ea5] hover:bg-[#e6f9fb]"
-            >
-              <FiShoppingCart className="h-4 w-4" />
-            </button>
+            {isPriceOnContact ? (
+              <>
+                {whatsappDigits ? (
+                  <a
+                    href={inquiryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#25D366] px-4 py-2.5 font-[family-name:var(--font-lato)] text-sm font-bold whitespace-nowrap text-white transition hover:brightness-95"
+                  >
+                    Contact Us
+                  </a>
+                ) : (
+                  <Link
+                    href={detailsPath}
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#25D366] px-4 py-2.5 font-[family-name:var(--font-lato)] text-sm font-bold whitespace-nowrap text-white transition hover:brightness-95"
+                  >
+                    Contact Us
+                  </Link>
+                )}
+                <Link
+                  href={detailsPath}
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#b5d5e0] px-4 py-2.5 font-[family-name:var(--font-lato)] text-sm font-bold whitespace-nowrap text-[#076b8b] transition hover:bg-[#e6f9fb]"
+                >
+                  View Details
+                </Link>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  aria-label={t.addToCart || "Add to Cart"}
+                  title={t.addToCart || "Add to Cart"}
+                  className="grid h-[46px] w-[46px] shrink-0 cursor-pointer place-items-center rounded-full border border-[#b5d5e0] bg-white text-[#076b8b] transition hover:border-[#087ea5] hover:bg-[#e6f9fb]"
+                >
+                  <FiShoppingCart className="h-4 w-4" />
+                </button>
 
-            <Link
-              href={detailsPath}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#e1f6fa] px-4 py-2.5 font-[family-name:var(--font-lato)] text-sm font-bold whitespace-nowrap text-[#102c4c] transition hover:brightness-95"
-            >
-              <span>{t.bookNow || "Plan trip"}</span>
-              <FiArrowRight className="h-4 w-4" />
-            </Link>
+                <Link
+                  href={detailsPath}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#e1f6fa] px-4 py-2.5 font-[family-name:var(--font-lato)] text-sm font-bold whitespace-nowrap text-[#102c4c] transition hover:brightness-95"
+                >
+                  <span>{t.bookNow || "Plan trip"}</span>
+                  <FiArrowRight className="h-4 w-4" />
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

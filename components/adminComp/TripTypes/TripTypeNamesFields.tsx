@@ -6,6 +6,7 @@ import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 import { useAdminLanguageToggle } from "@/features/i18n/useAdminLanguageToggle";
 import LanguageToggleButton from "@/components/adminComp/Common/LanguageToggleButton";
 import CollapsibleLanguageSection from "@/components/adminComp/Common/CollapsibleLanguageSection";
+import { filterEnabledAdminLanguages } from "@/features/i18n/adminLanguageConfig";
 
 interface TripTypeNamesFieldsProps {
   names: TripTypeLocalizedNames;
@@ -90,7 +91,7 @@ export default function TripTypeNamesFields({
 
   return (
     <div className="rounded-2xl border border-[#102c4c]/10 bg-[#f7fcfd]/50 divide-y divide-[#102c4c]/5">
-      {TRIP_TYPE_LANGUAGES.map((lang) => (
+      {filterEnabledAdminLanguages(TRIP_TYPE_LANGUAGES).map((lang) => (
         <div
           key={lang.code}
           className="px-4 py-2.5 flex items-center justify-between gap-4 text-xs"

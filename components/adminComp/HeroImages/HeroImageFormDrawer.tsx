@@ -17,6 +17,7 @@ import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import SafeImage from "@/shared/components/SafeImage";
 import AdminDrawer from "@/components/adminComp/Common/AdminDrawer";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
+import { filterEnabledAdminLanguages } from "@/features/i18n/adminLanguageConfig";
 
 interface HeroImageFormDrawerProps {
   isOpen: boolean;
@@ -144,7 +145,7 @@ export default function HeroImageFormDrawer({
       title={isEditing ? "Edit Hero Image" : "Add Hero Image"}
       subtitle={
         isEditing
-          ? "Update slide image, display order, or localized text"
+          ? "Update slide image, display order, or English text"
           : "Upload a new background slide for the homepage hero"
       }
       disableClose={isPending}
@@ -239,12 +240,12 @@ export default function HeroImageFormDrawer({
             </span>
             {isFetchingMulti && (
               <span className="text-[11px] text-[#102c4c]/50">
-                Loading translations...
+                Loading slide text...
               </span>
             )}
           </div>
 
-          {TRIP_TYPE_LANGUAGES.map((lang) => (
+          {filterEnabledAdminLanguages(TRIP_TYPE_LANGUAGES).map((lang) => (
             <div
               key={lang.formKey}
               className="space-y-3 p-4 rounded-xl border border-[#102c4c]/10 bg-[#f7fcfd]/50"

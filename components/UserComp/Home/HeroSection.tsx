@@ -5,15 +5,13 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   FiArrowRight,
-  FiChevronLeft,
-  FiChevronRight,
-  FiMapPin,
 } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { HeroImageItem } from "@/models/heroImage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import SafeImage from "@/shared/components/SafeImage";
-import HeroCompassStamp from "./HeroCompassStamp";
+import HeroLocationCue from "./HeroLocationCue";
+import HeroSlideControls from "./HeroSlideControls";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const AUTO_SLIDE_MS = 5000;
@@ -207,45 +205,16 @@ export default function HeroSection({
         </motion.div>
       </AnimatePresence>
 
-      {/* Multi-slide controls when more than 1 slide exists */}
-      {slides.length > 1 && (
-        <div className="absolute right-6 bottom-20 z-20 flex items-center gap-2.5 lg:right-14 lg:bottom-24">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous hero slide"
-            className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur-xs transition hover:bg-black/60"
-          >
-            <FiChevronLeft className="h-5 w-5" />
-          </button>
-          <div className="flex items-center gap-1.5 rounded-full border border-white/20 bg-black/30 px-2.5 py-2 backdrop-blur-xs">
-            {slides.map((slide, idx) => (
-              <button
-                key={slide.id}
-                type="button"
-                aria-label={`Go to slide ${idx + 1}`}
-                onClick={() => {
-                  setActiveIndex(idx);
-                  startTimer();
-                }}
-                className={`h-2 cursor-pointer rounded-full transition-all ${
-                  idx === activeIndex
-                    ? "w-6 bg-[#e1f6fa]"
-                    : "w-2 bg-white/50 hover:bg-white/80"
-                }`}
-              />
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next hero slide"
-            className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur-xs transition hover:bg-black/60"
-          >
-            <FiChevronRight className="h-5 w-5" />
-          </button>
-        </div>
-      )}
+      <HeroSlideControls
+        slides={slides}
+        activeIndex={activeIndex}
+        onPrevious={handlePrev}
+        onNext={handleNext}
+        onSelect={(index) => {
+          setActiveIndex(index);
+          startTimer();
+        }}
+      />
 
       {/* Main Hero Content */}
       <div className="relative z-10 mx-auto flex h-full w-[calc(100%-36px)] max-w-[1240px] items-end md:w-[calc(100%-56px)] sm:items-center xl:w-[calc(100%-112px)]">
@@ -318,20 +287,12 @@ export default function HeroSection({
           </motion.div>
         </motion.div>
 
-        {/* Bottom Location & Scroll Cue */}
-        <div className="absolute right-0 bottom-[23px] left-0 flex items-center justify-between text-[13px] text-[#e4f1ef] sm:bottom-[32px]">
-          <div className="flex items-center gap-2">
-            <FiMapPin className="h-[18px] w-[18px] shrink-0" />
-            <span>{t.location}</span>
-          </div>
-          <div className="hidden items-center gap-3 text-[10px] uppercase tracking-[0.12em] sm:flex">
-            <span aria-hidden="true" className="h-[30px] w-px bg-white/60" />
-            <span>{t.scrollCue}</span>
-          </div>
-        </div>
-
-        {/* Right Compass Stamp */}
-        <HeroCompassStamp topLabel={t.stampTop} bottomLabel={t.stampBottom} />
+        <HeroLocationCue
+          location={t.location}
+          scrollCue={t.scrollCue}
+          stampTop={t.stampTop}
+          stampBottom={t.stampBottom}
+        />
       </div>
     </section>
   );

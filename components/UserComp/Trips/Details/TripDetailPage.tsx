@@ -21,6 +21,7 @@ import {
   getNextAvailableDate,
   toLocalIsoDate,
 } from "@/shared/utils/tripAvailability";
+import { hasConfiguredGuestPrice } from "@/shared/utils/tripPricing";
 
 import TripGalleryCard from "./TripGalleryCard";
 import TripOverviewCard from "./TripOverviewCard";
@@ -107,6 +108,11 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
       );
     }
   }, [trip?.availableDays]);
+
+  React.useEffect(() => {
+    if (!hasConfiguredGuestPrice(trip?.childPrice)) setNoChild(0);
+    if (!hasConfiguredGuestPrice(trip?.infPrice)) setNoInf(0);
+  }, [trip?.childPrice, trip?.infPrice]);
 
   const reviews = reviewsResponse?.data || [];
   const averageRating = averageData?.data?.averageRate ?? 0;
@@ -222,7 +228,6 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
               infPrice={trip.infPrice}
               currencyName={trip.currencyName}
               categoryName={trip.categoryName}
-              tripName={trip.name}
               dict={dict}
             />
 

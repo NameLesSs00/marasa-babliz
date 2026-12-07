@@ -153,7 +153,7 @@ export default function TransferVehicleFormDrawer({
       onClose={onClose}
       eyebrow="Transfer Service & Fleet"
       title={mode === "create" ? "Add Vehicle Type" : "Edit Vehicle Type"}
-      subtitle="Configure passenger limits, extra hour rates in EUR, and multi-language titles."
+      subtitle="Configure passenger limits, extra hour rates in EUR, and the vehicle title."
       disableClose={isPending}
       footer={
         <div className="flex items-center justify-end gap-3 w-full">
@@ -196,7 +196,7 @@ export default function TransferVehicleFormDrawer({
         {isLoadingMultiLang && (
           <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
             <FiLoader className="w-3.5 h-3.5 animate-spin" />
-            <span>Loading vehicle translations from server...</span>
+            <span>Loading vehicle details...</span>
           </div>
         )}
 

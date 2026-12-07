@@ -260,7 +260,7 @@ export default function HotelFormDrawer({
       {isLoadingDetails ? (
         <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#102c4c]">
           <FiLoader className="w-6 h-6 animate-spin text-[#087ea5]" />
-          <span>Loading hotel details across 5 languages...</span>
+          <span>Loading hotel details...</span>
         </div>
       ) : (
         <form

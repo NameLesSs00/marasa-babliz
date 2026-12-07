@@ -28,7 +28,6 @@ export default function BlogFormDrawer({
   onClose,
   editingBlog,
 }: BlogFormDrawerProps) {
-  const [activeLang, setActiveLang] = useState<keyof BlogLocalizedText>("en");
   const [title, setTitle] = useState<BlogLocalizedText>(emptyBlogLocalizedText());
   const [content, setContent] = useState<BlogLocalizedText>(emptyBlogLocalizedText());
   const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
@@ -50,7 +49,6 @@ export default function BlogFormDrawer({
 
   useEffect(() => {
     if (!isOpen) return;
-    setActiveLang("en");
     const draft = buildBlogDraftState(editingBlog, multiLangBlog);
     setTitle(draft.title);
     setContent(draft.content);
@@ -93,14 +91,12 @@ export default function BlogFormDrawer({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.en.trim() || !content.en.trim()) {
-      setActiveLang("en");
       toast.error("Please provide both an English article title and English content.");
       return;
     }
 
     const invalidSection = sections.find((s) => !s.title.en.trim() || !s.content.en.trim());
     if (invalidSection) {
-      setActiveLang("en");
       toast.error(
         `Please provide an English title and content for Section #${invalidSection.sectionNumber}.`
       );
@@ -136,8 +132,8 @@ export default function BlogFormDrawer({
 
       toast.success(
         editingBlog
-          ? `Article #${editingBlog.id} updated across all languages.`
-          : "New multi-language article published successfully."
+          ? `Article #${editingBlog.id} updated successfully.`
+          : "New article published successfully."
       );
 
       if (coverImageFile && savedBlog?.id) {
@@ -207,14 +203,12 @@ export default function BlogFormDrawer({
             <div className="flex-1 flex flex-col items-center justify-center gap-2 text-gray-400">
               <FiLoader className="w-6 h-6 animate-spin text-[#102c4c]" />
               <span className="text-xs font-medium">
-                Loading article translations across 5 languages...
+                Loading article details...
               </span>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6">
               <BlogFormCoverCard
-                activeLang={activeLang}
-                onActiveLangChange={setActiveLang}
                 title={title}
                 setTitle={setTitle}
                 content={content}
@@ -237,7 +231,6 @@ export default function BlogFormDrawer({
               />
 
               <BlogFormSectionsList
-                activeLang={activeLang}
                 sections={sections}
                 onAddSection={handleAddSection}
                 onUpdateSection={(idx, updated) =>

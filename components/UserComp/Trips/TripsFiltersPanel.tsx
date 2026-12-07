@@ -1,90 +1,133 @@
 "use client";
 
-import { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  FiSearch,
-  FiMapPin,
-  FiTag,
-  FiUsers,
-  FiX,
-  FiChevronDown,
-} from "react-icons/fi";
-import { useTripTypesQuery } from "@/features/tripTypes/useTripTypes";
-import { useDestinationsQuery } from "@/features/destinations/useDestinations";
+import { FiSearch, FiX } from "react-icons/fi";
+import { DestinationApiItem } from "@/models/destination";
+import { TripTypeItem } from "@/models/tripType";
 import { useLocale } from "@/shared/providers/LocaleProvider";
-import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import TripsPriceFilterFields from "./TripsPriceFilterFields";
 
 export interface TripsFilterValues {
-  typeId?: number;
-  destinationId?: number;
-  category?: number;
+  typeIds: number[];
+  destinationIds: number[];
   minPrice?: number;
   maxPrice?: number;
   search: string;
+}
+
+interface CheckboxFilterGroupProps {
+  title: string;
+  options: { id: number; label: string }[];
+  selectedIds: number[];
+  onToggle: (id: number) => void;
+}
+
+function CheckboxFilterGroup({
+  title,
+  options,
+  selectedIds,
+  onToggle,
+}: CheckboxFilterGroupProps) {
+  return (
+    <fieldset className="space-y-2 border-b border-gray-100 pb-4">
+      <legend className="text-xs font-bold uppercase tracking-wider text-[#102c4c]">
+        {title}
+      </legend>
+      <div className="max-h-44 space-y-2 overflow-y-auto pr-1">
+        {options.map((option) => (
+          <label
+            key={option.id}
+            className="flex cursor-pointer items-center gap-2.5 rounded-lg px-1 py-1 text-sm text-[#4c6577] transition hover:bg-[#f1fafb]"
+          >
+            <input
+              type="checkbox"
+              checked={selectedIds.includes(option.id)}
+              onChange={() => onToggle(option.id)}
+              className="h-4 w-4 shrink-0 accent-[#087ea5]"
+            />
+            <span className="min-w-0 flex-1">{option.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
 }
 
 interface TripsFiltersPanelProps {
   filters: TripsFilterValues;
   onChange: (next: TripsFilterValues) => void;
   onReset: () => void;
+  tripTypes: TripTypeItem[];
+  destinations: DestinationApiItem[];
+  layout?: "horizontal" | "sidebar";
 }
 
 export default function TripsFiltersPanel({
   filters,
   onChange,
   onReset,
+  tripTypes,
+  destinations,
+  layout = "horizontal",
 }: TripsFiltersPanelProps) {
-  const { locale, dictionary } = useLocale();
+  const { dictionary } = useLocale();
   const shouldReduce = useReducedMotion();
   const t = dictionary.tripsPage?.filters || {
     searchPlaceholder: "Search trips...",
     allTypes: "All Types",
     allDestinations: "All Destinations",
-    allCategories: "All Categories",
-    categoryPrivate: "Private Tour",
-    categoryGroup: "Group Tour",
     minPrice: "Min Price",
     maxPrice: "Max Price",
     priceRange: "Price Range",
     clearFilters: "Clear Filters",
   };
 
-  const backendLanguage = useMemo(
-    () => localeToBackendLanguage(locale),
-    [locale]
-  );
-
-  const { data: tripTypes = [] } = useTripTypesQuery({
-    PageSize: 100,
-    language: backendLanguage,
-  });
-
-  const { data: destinations = [] } = useDestinationsQuery({
-    PageSize: 100,
-    language: backendLanguage,
-  });
-
   const hasActiveFilters = Boolean(
-    filters.typeId !== undefined ||
-      filters.destinationId !== undefined ||
-      filters.category !== undefined ||
+    filters.typeIds.length > 0 ||
+      filters.destinationIds.length > 0 ||
       filters.minPrice !== undefined ||
       filters.maxPrice !== undefined ||
       filters.search.trim() !== ""
   );
+  const isSidebar = layout === "sidebar";
+  const toggleSelection = (
+    field: "typeIds" | "destinationIds",
+    id: number
+  ) => {
+    const selectedIds = filters[field];
+    onChange({
+      ...filters,
+      [field]: selectedIds.includes(id)
+        ? selectedIds.filter((selectedId) => selectedId !== id)
+        : [...selectedIds, id],
+    });
+  };
 
   return (
     <motion.div
       initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
       animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.45 }}
-      className="w-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 shadow-[0px_12px_32px_0px_#102c4c1A] border border-gray-100 font-[family-name:var(--font-lato)]"
+      className="w-full rounded-2xl border border-gray-100 bg-white p-4 shadow-[0px_12px_32px_0px_#102c4c1A] font-[family-name:var(--font-lato)] sm:p-5"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-12 gap-3 sm:gap-4 items-center">
+      {isSidebar && (
+        <h2 className="mb-4 text-base font-bold text-[#102c4c]">
+          Filter trips
+        </h2>
+      )}
+      <div
+        className={`grid grid-cols-1 gap-3 sm:gap-4 ${
+          isSidebar
+            ? ""
+            : "sm:grid-cols-2 lg:grid-cols-6 lg:items-center xl:grid-cols-12"
+        }`}
+      >
         {/* Search Input */}
-        <div className="sm:col-span-2 lg:col-span-3 xl:col-span-3 relative">
+        <div
+          className={`relative ${
+            isSidebar ? "" : "sm:col-span-2 lg:col-span-3 xl:col-span-3"
+          }`}
+        >
           <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
           <input
             type="text"
@@ -105,85 +148,46 @@ export default function TripsFiltersPanel({
           )}
         </div>
 
-        {/* Trip Type Dropdown */}
-        <div className="sm:col-span-1 lg:col-span-3 xl:col-span-2 relative">
-          <FiTag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
-          <select
-            value={filters.typeId !== undefined ? String(filters.typeId) : ""}
-            onChange={(e) =>
-              onChange({
-                ...filters,
-                typeId: e.target.value ? Number(e.target.value) : undefined,
-              })
-            }
-            aria-label="Filter by trip type"
-            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#102c4c] focus:border-[#102c4c] focus:ring-1 focus:ring-[#102c4c] outline-hidden appearance-none cursor-pointer truncate"
-          >
-            <option value="">{t.allTypes}</option>
-            {tripTypes.map((type) => (
-              <option key={type.id} value={type.id}>
-                {type.name}
-              </option>
-            ))}
-          </select>
-          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
+        {/* Trip Types */}
+        <div
+          className={`relative ${
+            isSidebar ? "" : "sm:col-span-1 lg:col-span-3 xl:col-span-2"
+          }`}
+        >
+          <CheckboxFilterGroup
+            title="Trip Types"
+            options={tripTypes.map((type) => ({
+              id: type.id,
+              label: type.name,
+            }))}
+            selectedIds={filters.typeIds}
+            onToggle={(id) => toggleSelection("typeIds", id)}
+          />
         </div>
 
-        {/* Destination Dropdown */}
-        <div className="sm:col-span-1 lg:col-span-2 xl:col-span-3 relative">
-          <FiMapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
-          <select
-            value={
-              filters.destinationId !== undefined
-                ? String(filters.destinationId)
-                : ""
-            }
-            onChange={(e) =>
-              onChange({
-                ...filters,
-                destinationId: e.target.value
-                  ? Number(e.target.value)
-                  : undefined,
-              })
-            }
-            aria-label="Filter by destination"
-            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#102c4c] focus:border-[#102c4c] focus:ring-1 focus:ring-[#102c4c] outline-hidden appearance-none cursor-pointer truncate"
-          >
-            <option value="">{t.allDestinations}</option>
-            {destinations.map((dest) => (
-              <option key={dest.id} value={dest.id}>
-                {dest.name}
-              </option>
-            ))}
-          </select>
-          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
-        </div>
-
-        {/* Category Dropdown */}
-        <div className="sm:col-span-1 lg:col-span-2 xl:col-span-2 relative">
-          <FiUsers className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
-          <select
-            value={
-              filters.category !== undefined ? String(filters.category) : ""
-            }
-            onChange={(e) =>
-              onChange({
-                ...filters,
-                category: e.target.value ? Number(e.target.value) : undefined,
-              })
-            }
-            aria-label="Filter by category"
-            className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#102c4c] focus:border-[#102c4c] focus:ring-1 focus:ring-[#102c4c] outline-hidden appearance-none cursor-pointer truncate"
-          >
-            <option value="">{t.allCategories}</option>
-            <option value="1">{t.categoryPrivate}</option>
-            <option value="2">{t.categoryGroup}</option>
-          </select>
-          <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#102c4c]/50 pointer-events-none" />
+        {/* Destinations */}
+        <div
+          className={`relative ${
+            isSidebar ? "" : "sm:col-span-1 lg:col-span-2 xl:col-span-3"
+          }`}
+        >
+          <CheckboxFilterGroup
+            title="Destinations"
+            options={destinations.map((destination) => ({
+              id: destination.id,
+              label: destination.name,
+            }))}
+            selectedIds={filters.destinationIds}
+            onToggle={(id) => toggleSelection("destinationIds", id)}
+          />
         </div>
 
         {/* Price Inputs */}
-        <div className="sm:col-span-1 lg:col-span-2 xl:col-span-2">
+        <div
+          className={
+            isSidebar ? "" : "sm:col-span-1 lg:col-span-2 xl:col-span-2"
+          }
+        >
           <TripsPriceFilterFields
             minPrice={filters.minPrice}
             maxPrice={filters.maxPrice}

@@ -30,8 +30,8 @@ export default function TripsHeroBanner() {
           className="absolute inset-0"
         >
           <Image
-            src="/Trips/heroTrips.png"
-            alt="Pyramids of Giza and Sphinx in Egypt"
+            src="/Trips/heroReefSchool.jpg"
+            alt="A school of tropical fish swimming above a colorful coral reef"
             fill
             priority
             sizes="100vw"

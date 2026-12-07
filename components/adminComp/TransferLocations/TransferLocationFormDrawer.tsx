@@ -146,7 +146,7 @@ export default function TransferLocationFormDrawer({
       onClose={onClose}
       eyebrow={`Transfer Management (${type === "from" ? "From" : "To"})`}
       title={mode === "create" ? `Add ${typeLabel}` : `Edit ${typeLabel}`}
-      subtitle="Define localized location titles across all 5 supported languages."
+      subtitle="Define the location title in English."
       disableClose={isPending}
       footer={
         <div className="flex items-center justify-end gap-3 w-full">
@@ -189,7 +189,7 @@ export default function TransferLocationFormDrawer({
         {isLoadingTranslations && (
           <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
             <FiLoader className="w-3.5 h-3.5 animate-spin" />
-            <span>Loading translations from server...</span>
+            <span>Loading location details...</span>
           </div>
         )}
 

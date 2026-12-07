@@ -7,25 +7,57 @@ export type SiteSettings = Record<string, string>;
  * Next.js reuses the result across requests and revalidates it every five minutes.
  */
 export async function fetchSiteSettings(): Promise<SiteSettings> {
-  try {
-    const url = `${API_BASE_URL}/api/Setting/GetAll?PageNumber=1&PageSize=100`;
+  const url = `${API_BASE_URL}/api/Setting/GetAll?PageNumber=1&PageSize=100`;
+  let res: Response;
 
-    const res = await fetch(url, {
+  try {
+    res = await fetch(url, {
       next: { revalidate: 300 },
     });
-
-    if (!res.ok) return {};
-
-    const json = await res.json();
-    const items: Array<{ key: string; value?: string }> = json?.data ?? [];
-
-    const map: SiteSettings = {};
-    for (const item of items) {
-      const trimmed = item.value?.trim() ?? "";
-      map[item.key] = trimmed === "#" ? "" : trimmed;
-    }
-    return map;
-  } catch {
+  } catch (error) {
+    console.error("[site-settings] Request failed.", error);
     return {};
   }
+
+  if (!res.ok) {
+    console.error(
+      `[site-settings] Request failed with HTTP ${res.status} ${res.statusText}.`
+    );
+    return {};
+  }
+
+  let json: unknown;
+  try {
+    json = await res.json();
+  } catch (error) {
+    console.error("[site-settings] Response was not valid JSON.", error);
+    return {};
+  }
+
+  if (
+    !json ||
+    typeof json !== "object" ||
+    !("data" in json) ||
+    !Array.isArray(json.data)
+  ) {
+    console.error("[site-settings] Response did not contain a settings array.");
+    return {};
+  }
+
+  const map: SiteSettings = {};
+  for (const [index, item] of json.data.entries()) {
+    if (
+      !item ||
+      typeof item !== "object" ||
+      typeof item.key !== "string" ||
+      (item.value != null && typeof item.value !== "string")
+    ) {
+      console.error(`[site-settings] Skipped malformed setting at index ${index}.`);
+      continue;
+    }
+
+    const trimmed = item.value?.trim() ?? "";
+    map[item.key] = trimmed === "#" ? "" : trimmed;
+  }
+  return map;
 }

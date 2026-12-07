@@ -75,12 +75,6 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
   const onContact = searchParams.get("onContact") === "1";
   const paymentStatus = searchParams.get("paymentStatus") || undefined;
   const captureId = searchParams.get("captureId") || undefined;
-  const bookingRef = searchParams.get("bookingRef") || undefined;
-  const paidAmount = searchParams.get("paidAmount") || undefined;
-  const paidCurrency = searchParams.get("paidCurrency") || undefined;
-  const fullTotal = searchParams.get("fullTotal") || undefined;
-  const depositPaid = searchParams.get("depositPaid") || paidAmount || undefined;
-  const remainingAmount = searchParams.get("remainingAmount") || undefined;
 
   // Transfer params (All mapped from backend TransferBookingApiItem)
   const fromLocation = searchParams.get("from") || "";
@@ -156,14 +150,7 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
             pickupLocation={pickupLocation}
             tripsCount={tripsCount}
             totalAmount={totalAmount}
-            fullTotal={fullTotal || totalAmount}
-            depositPaid={depositPaid}
-            remainingAmount={remainingAmount}
-            currency={paidCurrency}
             onContact={onContact}
-            paymentStatus={paymentStatus}
-            captureId={captureId}
-            bookingRef={bookingRef}
           />
         )}
 

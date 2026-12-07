@@ -3,7 +3,10 @@ import { API_BASE_URL } from "@/clientApi/apiConfig";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/features/i18n/i18nConfig";
 import { SITE_URL } from "@/shared/utils/seo";
 import {
+  buildAccommodationDetailsPath,
   buildBlogDetailsPath,
+  buildDivingCourseDetailsPath,
+  buildShipDetailsPath,
   buildTripDetailsPath,
 } from "@/shared/utils/slugify";
 
@@ -12,6 +15,11 @@ export const revalidate = 3600;
 const STATIC_PATHS = [
   { path: "", changeFrequency: "daily" as const, priority: 1.0 },
   { path: "/trips", changeFrequency: "daily" as const, priority: 0.9 },
+  { path: "/ships", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/accommodation", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/diving-courses", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/flights", changeFrequency: "monthly" as const, priority: 0.7 },
+  { path: "/transfers", changeFrequency: "monthly" as const, priority: 0.7 },
   { path: "/dive-sites", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/categories", changeFrequency: "weekly" as const, priority: 0.75 },
   { path: "/experiences", changeFrequency: "weekly" as const, priority: 0.75 },
@@ -76,9 +84,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const [tripItems, blogItems] = await Promise.all([
+  const [tripItems, blogItems, shipItems, hotelItems, divingCourseItems] =
+    await Promise.all([
     fetchItems("/api/Trips?PageNumber=1&PageSize=100"),
     fetchItems("/api/Blogs?PageNumber=1&PageSize=100"),
+    fetchItems("/api/Ships?PageNumber=1&PageSize=100&Language=EN"),
+    fetchItems("/api/Hotels?PageNumber=1&PageSize=100&Language=EN"),
+    fetchItems("/api/DivingCourses?pageNumber=1&pageSize=100", true),
   ]);
 
   const dynamicGroups = [
@@ -93,6 +105,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.75,
       buildPath: (locale: string, item: SitemapItemRecord) =>
         buildBlogDetailsPath(locale, item.id, item.label),
+    },
+    {
+      items: shipItems,
+      priority: 0.75,
+      buildPath: (locale: string, item: SitemapItemRecord) =>
+        buildShipDetailsPath(locale, item.id, item.label),
+    },
+    {
+      items: hotelItems,
+      priority: 0.75,
+      buildPath: (locale: string, item: SitemapItemRecord) =>
+        buildAccommodationDetailsPath(locale, item.id, item.label),
+    },
+    {
+      items: divingCourseItems,
+      priority: 0.75,
+      buildPath: (locale: string, item: SitemapItemRecord) =>
+        buildDivingCourseDetailsPath(locale, item.id, item.label),
     },
   ];
 

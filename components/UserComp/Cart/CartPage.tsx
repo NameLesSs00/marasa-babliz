@@ -62,11 +62,15 @@ export default function CartPage() {
           </nav>
 
           <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102c4c]">
-            {t?.title || "Trip Cart & Booking"}
+            {summary.hasOnContactTrip
+              ? "Trip Cart & Price Inquiry"
+              : t?.title || "Trip Cart & Booking"}
           </h1>
           <p className="text-sm sm:text-base text-[#102c4c]/75 max-w-xl mt-1">
-            {t?.description ||
-              "Review your selected excursions, choose departure dates, and complete your multi-trip booking in one seamless step."}
+            {summary.hasOnContactTrip
+              ? "Review your dates, guest counts, and selected services, then contact us to confirm the full price before booking."
+              : t?.description ||
+                "Review your selected excursions, choose departure dates, and complete your multi-trip booking in one seamless step."}
           </p>
         </div>
 

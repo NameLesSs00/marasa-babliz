@@ -22,6 +22,9 @@ export default function ServicePricingFields({
       <label className="block text-xs font-bold uppercase tracking-wider text-[#102c4c]">
         Service Pricing (EUR)
       </label>
+      <p className="text-[11px] text-gray-500">
+        Adult service price must be greater than €0. Child and infant prices may be zero.
+      </p>
       <div className="grid grid-cols-3 gap-3">
         <div className="space-y-1.5">
           <label className="block text-[11px] font-bold text-gray-600 uppercase">
@@ -29,7 +32,7 @@ export default function ServicePricingFields({
           </label>
           <input
             type="number"
-            min="0"
+            min="0.01"
             step="0.01"
             required
             value={adultPrice}

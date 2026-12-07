@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FiArrowRight, FiMenu, FiX } from "react-icons/fi";
+import { FiArrowRight, FiMenu, FiShoppingCart, FiX } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useModalDismiss } from "@/shared/utils/useModalDismiss";
+import { useCartStore } from "@/features/cart/useCartStore";
 import NavMobileMenu from "./NavMobileMenu";
 
 interface NavigationLink {
@@ -20,6 +21,7 @@ export default function Navbar() {
   const { locale, dictionary } = useLocale();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const cartItemCount = useCartStore((state) => state.items.length);
 
   const normalizedPath = pathname.replace(/\/+$/, "");
   const isHomePage = normalizedPath === `/${locale}` || normalizedPath === "";
@@ -67,7 +69,7 @@ export default function Navbar() {
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 font-[family-name:var(--font-lato)] text-[14px] font-semibold lg:flex">
-          {navLinks.map((link) => (
+          {navLinks.filter((link) => link.key !== "contact").map((link) => (
             <Link key={link.key} href={link.href} className={`whitespace-nowrap transition-colors hover:text-[#087ea5] ${isLinkActive(link.href) ? "text-[#087ea5]" : "text-white"}`}>
               {link.label}
             </Link>
@@ -75,8 +77,21 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href={`/${locale}/trips`} className="hidden min-h-11 items-center gap-2 rounded-full bg-[#e1f6fa] px-5 py-2.5 text-sm font-bold whitespace-nowrap text-[#122E43] transition hover:bg-[#c2e8ee] sm:inline-flex">
-            <span>{navDict.bookNow || "Book a trip"}</span>
+          <Link
+            href={`/${locale}/cart`}
+            aria-label={`Shopping cart, ${cartItemCount} ${
+              cartItemCount === 1 ? "item" : "items"
+            }`}
+            title="Shopping cart"
+            className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition hover:bg-white/10"
+          >
+            <FiShoppingCart className="h-5 w-5" />
+            <span className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#e1f6fa] px-1 text-[10px] font-bold text-[#102c4c]">
+              {cartItemCount}
+            </span>
+          </Link>
+          <Link href={`/${locale}/get-in-touch`} className="hidden min-h-11 items-center gap-2 rounded-full bg-[#e1f6fa] px-5 py-2.5 text-sm font-bold whitespace-nowrap text-[#122E43] transition hover:bg-[#c2e8ee] sm:inline-flex">
+            <span>{navDict.contactUs}</span>
             <FiArrowRight className="h-4 w-4" />
           </Link>
           <button type="button" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen} className="grid h-11 w-11 place-items-center rounded-lg text-white transition hover:bg-white/10 lg:hidden">

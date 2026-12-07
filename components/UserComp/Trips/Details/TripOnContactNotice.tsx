@@ -1,16 +1,19 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 
 interface TripOnContactNoticeProps {
   whatsappUrl: string;
+  fallbackHref: string;
   dict: Dictionary["tripDetails"];
 }
 
 export default function TripOnContactNotice({
   whatsappUrl,
+  fallbackHref,
   dict,
 }: TripOnContactNoticeProps) {
   return (
@@ -32,6 +35,14 @@ export default function TripOnContactNotice({
           <FaWhatsapp className="w-4 h-4" />
           <span>{dict.contactOnWhatsapp || "Contact on WhatsApp"}</span>
         </a>
+      )}
+      {!whatsappUrl && (
+        <Link
+          href={fallbackHref}
+          className="w-full py-2.5 px-4 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] text-white text-xs font-bold transition-colors flex items-center justify-center gap-2"
+        >
+          <span>Contact Us</span>
+        </Link>
       )}
     </div>
   );

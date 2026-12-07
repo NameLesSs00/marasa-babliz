@@ -4,6 +4,7 @@ import {
   TransferLocationLocalizedName,
 } from "@/models/transferLocation";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
+import { filterEnabledAdminLanguages } from "@/features/i18n/adminLanguageConfig";
 
 interface TransferVehicleNameFieldsProps {
   names: TransferLocationLocalizedName;
@@ -21,24 +22,24 @@ export default function TransferVehicleNameFields({
       <div className="flex items-center justify-between">
         <div>
           <label className="text-xs font-bold text-[#102c4c] uppercase tracking-wider block">
-            Vehicle Name Across All 5 Languages
+            Vehicle Name
           </label>
           <span className="text-[11px] text-[#4c6577]">
-            English is required; other languages auto-fallback to English if blank.
+            Enter the vehicle name in English.
           </span>
         </div>
-        <button
+        {filterEnabledAdminLanguages(TRANSFER_LOCATION_LANGUAGES).length > 1 && <button
           type="button"
           onClick={onCopyEnToAll}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#102c4c]/20 bg-[#f7fcfd] text-xs font-bold text-[#102c4c] hover:bg-[#102c4c] hover:text-white transition cursor-pointer"
         >
           <FiCopy className="w-3.5 h-3.5 text-[#087ea5]" />
           <span>Fill Empty from EN</span>
-        </button>
+        </button>}
       </div>
 
       <div className="space-y-3">
-        {TRANSFER_LOCATION_LANGUAGES.map((lang) => {
+        {filterEnabledAdminLanguages(TRANSFER_LOCATION_LANGUAGES).map((lang) => {
           const isEn = lang.code === "en";
           return (
             <div

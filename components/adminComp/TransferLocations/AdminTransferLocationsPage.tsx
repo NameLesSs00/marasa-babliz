@@ -99,7 +99,7 @@ export default function AdminTransferLocationsPage() {
     <AdminShell
       eyebrow="Transfers & Transport"
       title="Transfer Locations"
-      subtitle="Manage pick-up origins and drop-off destinations across Egypt with 5-language localization."
+      subtitle="Manage pick-up origins and drop-off destinations across Egypt."
       action={
         <button
           type="button"

@@ -10,6 +10,7 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { getWhatsAppDigits, useSiteSettings } from "@/features/settings/useSettings";
 import CartPromoCodeSection from "./CartPromoCodeSection";
+import { buildTripWhatsAppUrl } from "@/shared/utils/tripInquiry";
 
 interface CartOrderSummaryProps {
   summary: CartPricingSummary;
@@ -27,16 +28,21 @@ export default function CartOrderSummary({
   const whatsappDigits = getWhatsAppDigits(settings.whatsapp_number);
 
   const whatsappInquiryUrl = useMemo(() => {
-    if (!whatsappDigits) return "";
-    const lines = [
-      "Hello Egypt Travel Swiss! I have excursions in my booking cart with 'Price on contact':",
-      ...items.map(
-        (it) =>
-          `- ${it.name} (${it.categoryLabel}) for ${it.noAdult} Adults, ${it.noChild} Children on ${it.leaveDate}`
-      ),
-      "Please let me know the full confirmed price for my booking.",
-    ];
-    return `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(lines.join("\n"))}`;
+    return buildTripWhatsAppUrl(
+      whatsappDigits,
+      items.map((item) => ({
+        name: item.name,
+        category: item.categoryLabel,
+        date: item.leaveDate,
+        guests: {
+          adults: item.noAdult,
+          children: item.noChild,
+          infants: item.noInf,
+        },
+        privateTransfer: item.transferVehicleName,
+        serviceNames: (item.selectedServices || []).map((service) => service.name),
+      }))
+    );
   }, [items, whatsappDigits]);
 
   return (
@@ -137,8 +143,7 @@ export default function CartOrderSummary({
           <div className="flex items-start gap-2">
             <FiInfo className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
             <p className="leading-relaxed font-medium">
-              {t?.onContactAlert ||
-                "You can still book directly below! Note that the price shown here is not the full total as some excursions have prices available on contact. Please contact us on WhatsApp so you have the full price."}
+              Trips priced on contact cannot be booked until we confirm the full price. Send us this itinerary on WhatsApp to confirm pricing and availability.
             </p>
           </div>
           {whatsappInquiryUrl && (
@@ -152,18 +157,28 @@ export default function CartOrderSummary({
               <span>{t?.inquireWhatsApp || "Contact on WhatsApp for Full Price"}</span>
             </a>
           )}
+          {!whatsappInquiryUrl && (
+            <Link
+              href={`/${locale}/get-in-touch`}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102c4c] hover:bg-[#0c5675] text-white text-xs font-bold transition-colors shadow-xs"
+            >
+              Contact Us
+            </Link>
+          )}
         </div>
       )}
 
       {/* Actions */}
       <div className="space-y-2.5 pt-2 border-t border-gray-100">
-        <Link
-          href={`/${locale}/bookings`}
-          className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#e1f6fa] to-[#c2e8ee] text-[#102c4c] font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
-        >
-          <span>{t?.proceedToBooking || "Proceed to Booking"}</span>
-          <FiArrowRight className="w-4 h-4 text-[#102c4c]" />
-        </Link>
+        {!summary.hasOnContactTrip && (
+          <Link
+            href={`/${locale}/bookings`}
+            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#e1f6fa] to-[#c2e8ee] text-[#102c4c] font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
+          >
+            <span>{t?.proceedToBooking || "Proceed to Booking"}</span>
+            <FiArrowRight className="w-4 h-4 text-[#102c4c]" />
+          </Link>
+        )}
 
         <Link
           href={`/${locale}/trips`}

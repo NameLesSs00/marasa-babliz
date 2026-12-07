@@ -18,9 +18,6 @@ export default function CheckoutPaymentPage() {
   const {
     session,
     hydrated,
-    isAlreadyPaid,
-    livePaymentDetail,
-    navigateToSuccess,
     isPaying,
     isReinitializing,
     errorMessage,
@@ -48,6 +45,34 @@ export default function CheckoutPaymentPage() {
     return (
       <div className="w-full bg-[#f1fafb] min-h-screen py-16 flex items-center justify-center">
         <div className="w-8 h-8 rounded-full border-2 border-[#102c4c] border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
+  if (session?.bookingType === "trip") {
+    const confirmationParams = new URLSearchParams(session.successParams);
+    const confirmationHref = `/${locale}/booking-success?${confirmationParams.toString()}`;
+
+    return (
+      <div className="w-full bg-[#f1fafb] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#102c4c]/10 shadow-sm text-center space-y-4">
+            <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#102c4c]">
+              Trip booking submitted
+            </h1>
+            <p className="text-sm text-[#102c4c]/70 max-w-md mx-auto">
+              Online payment is not required for trip bookings. Your booking
+              details have been sent to our team for confirmation.
+            </p>
+            <Link
+              href={confirmationHref}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#102c4c] text-white text-sm font-bold hover:bg-[#09395a] transition"
+            >
+              <FiCheck className="w-4 h-4" />
+              View booking confirmation
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -124,30 +149,7 @@ export default function CheckoutPaymentPage() {
                 />
               )}
 
-              {isAlreadyPaid ? (
-                <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-emerald-200 bg-emerald-50/20 space-y-4">
-                  <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm sm:text-base">
-                    <FiCheck className="w-5 h-5 text-emerald-600" />
-                    <span>50% Deposit Already Paid</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    The 50% deposit for this booking has already been recorded and confirmed.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      navigateToSuccess(
-                        livePaymentDetail?.payPalCaptureId || undefined,
-                        livePaymentDetail?.amount,
-                        livePaymentDetail?.currency
-                      )
-                    }
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#102c4c] text-white text-xs sm:text-sm font-bold hover:bg-[#09395a] transition cursor-pointer"
-                  >
-                    <span>View Booking Voucher</span>
-                  </button>
-                </div>
-              ) : configured ? (
+              {configured ? (
                 <PayPalProvider currency={session.currency} locale={locale}>
                   <PaymentCardForm
                     key={session.payPalOrderId}

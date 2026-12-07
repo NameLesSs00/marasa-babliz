@@ -141,7 +141,11 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
       {/* Trust Notice */}
       <div className="pt-3 border-t border-gray-100 flex items-start gap-2 text-xs text-slate-500 leading-snug">
         <FiShield className="w-4 h-4 text-[#087ea5] shrink-0 mt-0.5" />
-        <span>Free cancellation up to 24h before excursion departure. No booking fees.</span>
+        <span>
+          {summary.hasOnContactTrip
+            ? "This is a pricing inquiry only. Booking details will be confirmed after we agree on the full price and availability."
+            : "Free cancellation up to 24h before excursion departure. No booking fees."}
+        </span>
       </div>
     </div>
   );
