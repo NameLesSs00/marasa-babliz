@@ -20,7 +20,7 @@ export default function HeroSlideControls({
   if (slides.length <= 1) return null;
 
   return (
-    <div className="absolute right-6 bottom-20 z-20 flex items-center gap-2.5 lg:right-14 lg:bottom-24">
+    <div className="absolute right-4 bottom-5 z-20 flex items-center gap-2 sm:right-8 sm:bottom-7 lg:right-14">
       <button
         type="button"
         onClick={onPrevious}

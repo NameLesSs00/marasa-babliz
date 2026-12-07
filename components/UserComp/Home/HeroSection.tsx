@@ -213,7 +213,7 @@ export default function HeroSection({
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-[780px] pb-[76px] sm:pt-[44px] sm:pb-0"
+          className="max-w-[780px] pb-[88px] sm:pt-[44px] sm:pb-0"
         >
           <motion.div
             variants={itemVariants}
@@ -223,38 +223,44 @@ export default function HeroSection({
             <span>{t.eyebrow}</span>
           </motion.div>
 
-          <motion.h1
-            variants={itemVariants}
-            style={{ fontFamily: '"Segoe UI", Arial, sans-serif' }}
-            className="max-w-[720px] text-[40px] font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-[51px] md:text-[64px] lg:text-[86px]"
-          >
-            {parsedTitle ? (
-              <>
-                <span>{parsedTitle.prefix}</span>
-                <br />
-                <em className="relative inline-block not-italic font-extrabold tracking-[-0.05em] text-[#e1f6fa] after:absolute after:left-1 after:-bottom-2 after:h-[9px] after:w-[95%] after:-rotate-2 after:rounded-[50%] after:border-t-[3px] after:border-[#e1f6fa] sm:after:-bottom-2.5">
-                  {parsedTitle.highlight}
-                </em>
-              </>
-            ) : currentSlide.title ? (
-              currentSlide.title
-            ) : (
-              <>
-                <span>{t.titlePart1}</span>
-                <br />
-                <em className="relative inline-block not-italic font-extrabold tracking-[-0.05em] text-[#e1f6fa] after:absolute after:left-1 after:-bottom-2 after:h-[9px] after:w-[95%] after:-rotate-2 after:rounded-[50%] after:border-t-[3px] after:border-[#e1f6fa] sm:after:-bottom-2.5">
-                  {t.titleHighlight}
-                </em>
-              </>
-            )}
-          </motion.h1>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentSlide.id}
+              initial={shouldReduce ? undefined : { opacity: 0, y: 8 }}
+              animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
+              exit={shouldReduce ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.3, ease: BRAND_EASE }}
+            >
+              <h1
+                style={{ fontFamily: '"Segoe UI", Arial, sans-serif' }}
+                className="max-w-[720px] text-[40px] font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-[51px] md:text-[64px] lg:text-[86px]"
+              >
+                {parsedTitle ? (
+                  <>
+                    <span>{parsedTitle.prefix}</span>
+                    <br />
+                    <em className="relative inline-block not-italic font-extrabold tracking-[-0.05em] text-[#e1f6fa] after:absolute after:left-1 after:-bottom-2 after:h-[9px] after:w-[95%] after:-rotate-2 after:rounded-[50%] after:border-t-[3px] after:border-[#e1f6fa] sm:after:-bottom-2.5">
+                      {parsedTitle.highlight}
+                    </em>
+                  </>
+                ) : currentSlide.title ? (
+                  currentSlide.title
+                ) : (
+                  <>
+                    <span>{t.titlePart1}</span>
+                    <br />
+                    <em className="relative inline-block not-italic font-extrabold tracking-[-0.05em] text-[#e1f6fa] after:absolute after:left-1 after:-bottom-2 after:h-[9px] after:w-[95%] after:-rotate-2 after:rounded-[50%] after:border-t-[3px] after:border-[#e1f6fa] sm:after:-bottom-2.5">
+                      {t.titleHighlight}
+                    </em>
+                  </>
+                )}
+              </h1>
 
-          <motion.p
-            variants={itemVariants}
-            className="mt-4 mb-5 max-w-[540px] text-[15px] leading-[1.55] text-[#e4f1ef] sm:mt-[35px] sm:mb-[34px] sm:text-[19px]"
-          >
-            {currentSlide.description || t.description}
-          </motion.p>
+              <p className="mt-4 mb-5 max-w-[540px] text-[15px] leading-[1.55] text-[#e4f1ef] sm:mt-[35px] sm:mb-[34px] sm:text-[19px]">
+                {currentSlide.description || t.description}
+              </p>
+            </motion.div>
+          </AnimatePresence>
 
           <motion.div variants={itemVariants} className="flex flex-wrap gap-[14px]">
             {[
