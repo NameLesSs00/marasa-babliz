@@ -56,7 +56,7 @@ export default async function LocaleLayout({
       description:
         "Red Sea diving, house reef & offshore excursions, liveaboard & day-boat ships, PADI courses, and coastal stays in Marsa Alam, Egypt.",
       url: `${SITE_URL}/${locale}`,
-      logo: `${SITE_URL}/logo.png`,
+      logo: `${SITE_URL}/logo-dark.png`,
       image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
       address: {
         "@type": "PostalAddress",

@@ -18,7 +18,7 @@ const RAW_SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://marsababliz.com";
 
 export const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
-export const SITE_NAME = "Marsa Babliz";
+export const SITE_NAME = "Marsa Bubbles";
 export const DEFAULT_OG_IMAGE = "/home/hero/diver-underwater.jpg";
 
 const LOCALE_TO_OG: Record<SupportedLocale, string> = {

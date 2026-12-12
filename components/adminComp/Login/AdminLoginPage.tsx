@@ -79,7 +79,7 @@ export default function AdminLoginPage() {
               {/* Card Header */}
               <div className="mb-6 sm:mb-8">
                 <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#102c4c] block mb-1.5">
-                  Marsa Babliz Admin
+                  Marsa Bubbles Admin
                 </span>
                 <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#102c4c]">
                   Sign in

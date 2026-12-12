@@ -1,12 +1,13 @@
 "use client";
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 import { CartTripItem } from "@/models/cart";
 import { TripApiItem } from "@/models/trip";
 import { PromoCodeItem } from "@/models/promoCode";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { getTomorrowIsoDate } from "@/shared/utils/cartPricing";
+import { createMigratingStorage } from "@/shared/utils/createMigratingStorage";
 import {
   getNextAvailableDate,
   isDateAvailableForTrip,
@@ -246,7 +247,10 @@ export const useCartStore = create<CartStoreState>()(
       },
     }),
     {
-      name: "egypt-dreams-cart",
+      name: "marsa-bubbles-cart",
+      storage: createJSONStorage(() =>
+        createMigratingStorage("egypt-dreams-cart")
+      ),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

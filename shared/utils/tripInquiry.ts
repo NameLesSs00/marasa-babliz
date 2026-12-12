@@ -43,7 +43,7 @@ export function buildTripWhatsAppMessage(
   });
 
   return [
-    "Hello Marsa Babliz!",
+    "Hello Marsa Bubbles!",
     "I would like to request full pricing and availability for:",
     "",
     tripSections.join("\n\n"),

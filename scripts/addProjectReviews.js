@@ -17,7 +17,7 @@ const projectReviews = [
     lastName: "Martin",
     email: "sophie.martin@email.fr",
     phone: "+33 6 12 34 56 78",
-    comment: "Outstanding travel experience! The Egypt Travel Swiss team coordinated everything perfectly from our Red Sea diving adventures to the historical tours in Luxor. Every detail was handled with precision and care. The local guides were knowledgeable and the accommodations exceeded our expectations. Highly recommend for anyone wanting an authentic Egyptian experience.",
+    comment: "Outstanding travel experience! The Marsa Bubbles team coordinated everything perfectly from our Red Sea diving adventures to the historical tours in Luxor. Every detail was handled with precision and care. The local guides were knowledgeable and the accommodations exceeded our expectations. Highly recommend for anyone wanting an authentic Egyptian experience.",
     rate: 5,
   },
   {
@@ -49,7 +49,7 @@ const projectReviews = [
     lastName: "Sokolova",
     email: "a.sokolova@email.ru",
     phone: "+7 916 123 4567",
-    comment: "Beautiful experience discovering Egypt! The desert safari was thrilling, the temples in Luxor were breathtaking, and snorkeling in the Red Sea was magical. Our guide spoke perfect Russian which made the cultural explanations so much richer. The hotels were comfortable and well-located. Egypt Travel Swiss made our dream vacation a reality!",
+    comment: "Beautiful experience discovering Egypt! The desert safari was thrilling, the temples in Luxor were breathtaking, and snorkeling in the Red Sea was magical. Our guide spoke perfect Russian which made the cultural explanations so much richer. The hotels were comfortable and well-located. Marsa Bubbles made our dream vacation a reality!",
     rate: 5,
   },
 ];

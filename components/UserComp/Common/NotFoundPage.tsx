@@ -34,10 +34,10 @@ export default function NotFoundPage() {
             {/* Brand Typography */}
             <div className="flex flex-col leading-tight">
               <span className="font-[family-name:var(--font-cormorant)] text-2xl font-bold tracking-[0.14em] text-[#102c4c] uppercase transition-colors group-hover:text-[#0c5675]">
-                Egypt Travel
+                Marsa
               </span>
               <span className="font-[family-name:var(--font-lato)] text-[10px] font-semibold tracking-[0.32em] text-[#087ea5] uppercase -mt-0.5">
-                Swiss
+                Bubbles
               </span>
             </div>
           </Link>
@@ -118,7 +118,7 @@ export default function NotFoundPage() {
 
       {/* Brand Footer Strip */}
       <footer className="w-full py-6 text-center text-xs text-[#4c6577] border-t border-[#4c6577]/15 bg-white">
-        <p>© 2026 Marsa Babliz. All rights reserved.</p>
+        <p>© 2026 Marsa Bubbles. All rights reserved.</p>
       </footer>
     </div>
   );

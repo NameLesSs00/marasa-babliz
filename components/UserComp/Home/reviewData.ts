@@ -95,7 +95,7 @@ export const REVIEW_SLIDES: ReviewSlide[] = [
         id: "r6",
         rating: 5,
         title: "Hand-picked luxury resort",
-        text: "The boutique resort in Marsa Alam recommended by Marsa Babliz was pristine with exceptional beachfront views.",
+        text: "The boutique resort in Marsa Alam recommended by Marsa Bubbles was pristine with exceptional beachfront views.",
         author: "Hannah Schmidt",
         initials: "HS",
         avatarBg: "bg-[#102c4c]",

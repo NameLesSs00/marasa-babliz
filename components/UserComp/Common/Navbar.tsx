@@ -72,8 +72,8 @@ export default function Navbar() {
       className={headerClasses}
     >
       <div className="mx-auto flex h-[76px] w-[calc(100%_-_36px)] max-w-[1240px] items-center justify-between gap-5 border-b border-white/20 md:w-[calc(100%_-_56px)] lg:h-[92px] xl:w-[calc(100%_-_112px)]">
-        <Link href={`/${locale}`} aria-label="Marsa Babliz home" className="shrink-0 transition-transform duration-200 hover:scale-[1.02]">
-          <Image src="/logo.png" alt="Marsa Babliz" width={128} height={72} priority className="h-11 w-auto object-contain lg:h-14" />
+        <Link href={`/${locale}`} aria-label="Marsa Bubbles home" className="shrink-0 transition-transform duration-200 hover:scale-[1.02]">
+          <Image src="/marsa-bubbles-logo-light.svg" alt="Marsa Bubbles" width={360} height={80} priority unoptimized className="h-10 w-auto object-contain lg:h-12" />
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 font-[family-name:var(--font-lato)] text-[14px] font-semibold lg:flex">

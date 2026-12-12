@@ -15,7 +15,7 @@ export async function generateMetadata({
     locale: local,
     pathSuffix: "/booking-success",
     title: "Booking Confirmed",
-    description: "Your Marsa Babliz booking has been confirmed.",
+    description: "Your Marsa Bubbles booking has been confirmed.",
     noIndex: true,
   });
 }

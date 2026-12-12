@@ -1,13 +1,16 @@
 "use client";
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 import { apiClient } from "@/clientApi/apiConfig";
 import { attachAuthInterceptors } from "@/clientApi/authApi";
 import { AdminRole, AuthTokenData, CurrentAdminSession } from "@/models/auth";
 import { parseJwtPayload, isJwtExpired } from "@/shared/utils/jwt";
+import { createMigratingStorage } from "@/shared/utils/createMigratingStorage";
 
 export { isJwtExpired, parseJwtPayload };
+
+const AUTH_STORAGE_KEY = "marsa-bubbles-admin-auth";
 
 export function isSuperAdminSession(
   user: CurrentAdminSession | null,
@@ -148,7 +151,10 @@ export const useAuthStore = create<AuthState>()(
         }),
     }),
     {
-      name: "egypt-dreams-admin-auth",
+      name: AUTH_STORAGE_KEY,
+      storage: createJSONStorage(() =>
+        createMigratingStorage("egypt-dreams-admin-auth")
+      ),
       onRehydrateStorage: () => (state) => {
         if (state) {
           state.setHasHydrated(true);
@@ -161,7 +167,7 @@ export const useAuthStore = create<AuthState>()(
 function getEffectiveStoredToken(key: "accessToken" | "refreshToken"): string | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = localStorage.getItem("egypt-dreams-admin-auth");
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return parsed?.state?.[key] || null;

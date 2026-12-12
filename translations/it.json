@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Egypt Travel Swiss",
+    "appName": "Marsa Bubbles",
     "home": "Home",
     "destinations": "Destinazioni",
     "trips": "Viaggi",
@@ -22,7 +22,7 @@
     "whoWeAre": {
       "eyebrow": "IL MAR ROSSO, A MODO NOSTRO",
       "heading": "Più vicini al Mar Rosso",
-      "para1": "Marsa Babliz mette il Mar Rosso al centro: dal tempo trascorso a bordo delle nostre navi alle barriere coralline e alle esperienze costiere che rendono questa regione indimenticabile.",
+      "para1": "Marsa Bubbles mette il Mar Rosso al centro: dal tempo trascorso a bordo delle nostre navi alle barriere coralline e alle esperienze costiere che rendono questa regione indimenticabile.",
       "para2": "Riuniamo uscite in mare, immersioni, soggiorni e modi per esplorare la costa, così ogni ospite può creare un viaggio secondo i propri desideri.",
       "tags": [
         "Giornate in mare",
@@ -127,7 +127,7 @@
   },
   "contact": {
     "hero": {
-      "eyebrow": "MARSA BABLIZ | MAR ROSSO",
+      "eyebrow": "MARSA BUBBLES | MAR ROSSO",
       "heading": "Contattaci lungo il Mar Rosso",
       "description": "Organizza escursioni nel Mar Rosso, immersioni e avventure sulla costa con il nostro team di Marsa Alam.",
       "location": "Marsa Alam, Mar Rosso, Egitto",
@@ -165,7 +165,7 @@
       "unavailableMessage": "L'invio dei messaggi non e ancora configurato. I contatti appariranno qui quando saranno aggiunti.",
       "popupBlocked": "Il browser ha bloccato la finestra WhatsApp. Consenti i popup e riprova.",
       "whatsappOpened": "WhatsApp si e aperto con il messaggio. Invialo per completare la richiesta.",
-      "inquiryTitle": "Nuova richiesta per Marsa Babliz",
+      "inquiryTitle": "Nuova richiesta per Marsa Bubbles",
       "notProvided": "Non indicato",
       "errorRequired": "Si prega di compilare i campi obbligatori",
       "subjects": [
@@ -468,7 +468,7 @@
       "totalReviews": "Recensioni totali",
       "writeReview": "Scrivi una Recensione",
       "noReviews": "Nessuna recensione al momento",
-      "noReviewsDesc": "Sii il primo viaggiatore a condividere la tua esperienza Egypt Travel Swiss con la comunità.",
+      "noReviewsDesc": "Sii il primo viaggiatore a condividere la tua esperienza Marsa Bubbles con la comunità.",
       "loadError": "Impossibile caricare le recensioni in questo momento.",
       "retry": "Riprova",
       "refreshError": "Impossibile aggiornare le recensioni. Sono ancora visibili quelle già caricate.",
@@ -768,7 +768,7 @@
     },
     "actions": {
       "chatWhatsApp": "Chatta con il Concierge su WhatsApp",
-      "defaultInquiry": "Ciao Egypt Travel Swiss, ho appena completato una prenotazione per \"{title}\". Potete confermare i miei dettagli di arrivo?"
+      "defaultInquiry": "Ciao Marsa Bubbles, ho appena completato una prenotazione per \"{title}\". Potete confermare i miei dettagli di arrivo?"
     }
   },
   "transfers": {

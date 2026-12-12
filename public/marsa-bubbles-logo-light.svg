@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="80" viewBox="0 0 360 80" role="img" aria-labelledby="logo-title"><title id="logo-title">Marsa Bubbles</title><style>.st4 { fill: #ffffff !important; }</style><defs>
+    <style>
+      .st0 {
+        fill: url(#linear-gradient2);
+      }
+
+      .st1, .st2 {
+        fill: #fff;
+      }
+
+      .st3 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st4 {
+        fill: #065093;
+        font-size: 120.05px;
+      }
+
+      .st4, .st5, .st2 {
+        isolation: isolate;
+      }
+
+      .st4, .st2 {
+        font-family: Impact, Impact;
+      }
+
+      .st6 {
+        fill: url(#linear-gradient4);
+      }
+
+      .st7 {
+        fill: url(#linear-gradient5);
+      }
+
+      .st8 {
+        fill: url(#linear-gradient3);
+      }
+
+      .st2 {
+        font-size: 174.37px;
+      }
+
+      .st9 {
+        fill: url(#linear-gradient);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="1037.86" y1="-722.94" x2="1750.24" y2="-722.94" gradientTransform="translate(0 2014)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7fc4ff"/>
+      <stop offset=".2" stop-color="#7bc1fc"/>
+      <stop offset=".35" stop-color="#72b7f3"/>
+      <stop offset=".49" stop-color="#62a8e5"/>
+      <stop offset=".61" stop-color="#4b92d0"/>
+      <stop offset=".73" stop-color="#2d75b6"/>
+      <stop offset=".84" stop-color="#095396"/>
+      <stop offset=".85" stop-color="#065093"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient1" x1="1719.91" y1="-724.37" x2="1074.44" y2="-724.37" gradientTransform="translate(0 2014)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7fc4ff"/>
+      <stop offset="0" stop-color="#7cc1fc"/>
+      <stop offset=".14" stop-color="#589edc"/>
+      <stop offset=".28" stop-color="#3a82c1"/>
+      <stop offset=".43" stop-color="#236bad"/>
+      <stop offset=".59" stop-color="#125c9e"/>
+      <stop offset=".77" stop-color="#095295"/>
+      <stop offset="1" stop-color="#065093"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient2" x1="904.85" y1="-932.97" x2="988.62" y2="-932.97" gradientTransform="translate(0 2014)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7fc4ff"/>
+      <stop offset=".23" stop-color="#7bc1fc"/>
+      <stop offset=".41" stop-color="#72b7f3"/>
+      <stop offset=".57" stop-color="#62a8e5"/>
+      <stop offset=".72" stop-color="#4b92d0"/>
+      <stop offset=".86" stop-color="#2d75b6"/>
+      <stop offset=".99" stop-color="#095396"/>
+      <stop offset="1" stop-color="#065093"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient3" x1="1025.13" y1="-971.68" x2="1133.51" y2="-971.68" xlink:href="#linear-gradient2"/>
+    <linearGradient id="linear-gradient4" x1="960.14" y1="-1014.59" x2="1003.36" y2="-1014.59" xlink:href="#linear-gradient2"/>
+    <linearGradient id="linear-gradient5" x1="1008" y1="-890.91" x2="1053.84" y2="-890.91" gradientTransform="translate(0 2014)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7fc4ff"/>
+      <stop offset=".23" stop-color="#7bc1fc"/>
+      <stop offset=".41" stop-color="#72b7f3"/>
+      <stop offset=".57" stop-color="#62a8e5"/>
+      <stop offset=".72" stop-color="#4b92d0"/>
+      <stop offset=".86" stop-color="#2d75b6"/>
+      <stop offset=".99" stop-color="#095396"/>
+      <stop offset="1" stop-color="#065093"/>
+    </linearGradient>
+  </defs><svg x="0" y="0" width="142" height="80" viewBox="850 950 950 540"><path class="st9" d="M1487.08,1418.24c-53.64-40.32-136.37-40.82-189.62.48-33.9,26.29-72.52,39.15-116.15,36.22-80.09-5.38-136.02-71.13-142.8-151.18-8.1-95.61,60.42-176.54,147.67-176.62l408.08-.37c39.88-.04,76.58,17.79,105.84,42.38,42.9,36.05,55.17,85.82,48.4,140.99-7.2,58.7-40.27,109.5-89.54,131.04-59.9,26.19-121.99,14.56-171.88-22.94h0ZM1406.35,1254.2c79.19,51.48,88.36,109.58,149.9,132.78,60.17,22.68,157.05-24.98,153.52-107.46-.38-8.85-2.08-16.67-4.7-24.36-6.22-18.26-16.43-34.99-29.83-48.86-22.51-23.3-53.08-39.57-87.04-39.58l-401.62-.05c-64.74,0-117.9,59.38-112.44,133.54,4.43,60.19,47.95,111.32,107.59,115.07,53.43,3.35,106.07-15.83,130-83.01,34.1-95.75-68.63-184.18,94.62-78.07h0Z"/>
+<path class="st3" d="M1481.46,1404.85c-48.6-36.53-123.56-36.98-171.81.44-30.71,23.82-65.7,35.48-105.24,32.82-72.57-4.88-123.24-64.45-129.38-136.98-7.33-86.63,54.74-159.95,133.8-160.03l369.74-.33c36.13-.03,69.38,16.12,95.9,38.4,38.87,32.66,49.99,77.76,43.86,127.74-6.53,53.18-36.49,99.21-81.13,118.73-54.28,23.73-110.53,13.19-155.74-20.79h0ZM1408.32,1256.22c71.75,46.64,80.06,99.29,135.82,120.31,54.52,20.55,142.3-22.63,139.09-97.37-.34-8.02-1.89-15.1-4.26-22.07-5.63-16.55-14.88-31.7-27.03-44.27-20.39-21.11-48.09-35.86-78.86-35.86l-363.89-.04c-58.66,0-106.82,53.8-101.88,120.99,4.02,54.54,43.44,100.87,97.49,104.26,48.41,3.04,96.11-14.34,117.79-75.22,30.89-86.75-62.18-166.87,85.73-70.73h0Z"/>
+<path class="st0" d="M988.54,1082.83c-1.29,18.05-18.7,28.87-36.72,30.48-13.11,1.17-26.45-2.65-36.58-10.79-3.02-2.43-4.51-5.14-6.52-8.27-5.91-9.17-4.98-21.49,2.27-30.3,15.42-18.74,48.67-20.58,67.59-4.44,7.19,6.13,10.64,13.83,9.96,23.33h0ZM966.84,1096.29c8.1-5.98,10.89-16.49,5.24-24.89-3.07-4.56-5.74-6.88-10.82-9.1-14.75-6.46-33.02-3.01-41.26,11.94-1.53,2.78-1.08,9.29-.16,12.14,5.51,17.13,31.51,21.37,47.01,9.92h-.01Z"/>
+<path class="st8" d="M1133.4,1044.65c-1.67,23.35-24.19,37.35-47.5,39.43-16.96,1.51-34.22-3.43-47.32-13.96-3.91-3.14-5.83-6.65-8.43-10.7-7.65-11.86-6.44-27.8,2.94-39.2,19.95-24.24,62.96-26.62,87.44-5.74,9.3,7.93,13.76,17.89,12.88,30.18h0ZM1105.33,1062.06c10.48-7.74,14.09-21.33,6.78-32.2-3.97-5.9-7.43-8.9-14-11.77-19.08-8.36-42.71-3.89-53.37,15.45-1.98,3.6-1.4,12.02-.21,15.7,7.13,22.16,40.76,27.64,60.81,12.83h-.01Z"/>
+<path class="st6" d="M1003.32,1000.42c-.67,10.11-9.65,16.17-18.94,17.07-6.76.66-13.65-1.48-18.87-6.04-1.56-1.36-2.33-2.88-3.36-4.63-3.05-5.14-2.57-12.04,1.17-16.97,7.96-10.5,25.11-11.53,34.87-2.49,3.71,3.43,5.49,7.75,5.14,13.07h0ZM992.12,1007.96c4.18-3.35,5.62-9.24,2.7-13.94-1.58-2.55-2.96-3.85-5.58-5.1-7.61-3.62-17.03-1.69-21.29,6.69-.79,1.56-.56,5.2-.08,6.8,2.84,9.59,16.26,11.97,24.25,5.56h0Z"/>
+<path class="st7" d="M1050.64,1131.52c-9.3,11.55-27.99,12.78-39.12.85-.46-.5-.91-1.11-1.35-1.79-2.31-3.64-2.79-8.15-1.41-12.22.01-.03.02-.06.03-.09.76-2.24,2.06-4.26,3.79-5.86,10.44-9.62,27.67-9.33,37.37,1.05,5.15,5.52,4.96,12.75.68,18.07h0ZM1039.57,1124.17c.57-5.71-5.61-8.24-9.88-7.66-4.72.64-7.8,2.65-7.48,7,.27,3.66,2.92,6.02,7.74,6.56,3.16.35,9.25-2.16,9.62-5.91Z"/></svg><svg x="155" y="25" width="200" height="42" viewBox="1010 1500 800 150"><text class="st4" transform="translate(1035.79 1623.79)"><tspan x="0" y="0">Marsa Bubbles</tspan></text></svg></svg>

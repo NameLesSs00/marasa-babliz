@@ -14,7 +14,7 @@ describe("fetchSiteSettings failures", () => {
         new Response(
           JSON.stringify({
             data: [
-              { key: "company_name", value: " Marsa Babliz " },
+              { key: "company_name", value: " Marsa Bubbles " },
               { key: "phone", value: "#" },
             ],
           }),
@@ -24,7 +24,7 @@ describe("fetchSiteSettings failures", () => {
     );
 
     await expect(fetchSiteSettings()).resolves.toEqual({
-      company_name: "Marsa Babliz",
+      company_name: "Marsa Bubbles",
       phone: "",
     });
   });

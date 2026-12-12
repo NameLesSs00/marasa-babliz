@@ -1,110 +1,110 @@
 export const SEO_COPY_DISCOVERY = {
   home: {
     en: {
-      title: "Marsa Babliz | Red Sea Diving, Ships & Sea Trips in Marsa Alam",
+      title: "Marsa Bubbles | Red Sea Diving, Ships & Sea Trips in Marsa Alam",
       description:
-        "Explore Marsa Alam and the Red Sea with Marsa Babliz. Guided house reef & offshore diving, Red Sea ships, PADI courses, snorkeling trips, and coastal stays.",
+        "Explore Marsa Alam and the Red Sea with Marsa Bubbles. Guided house reef & offshore diving, Red Sea ships, PADI courses, snorkeling trips, and coastal stays.",
     },
     fr: {
-      title: "Marsa Babliz | Plongee en Mer Rouge & Excursions a Marsa Alam",
+      title: "Marsa Bubbles | Plongee en Mer Rouge & Excursions a Marsa Alam",
       description:
-        "Decouvrez Marsa Alam et la mer Rouge avec Marsa Babliz : plongee sur recifs, bateaux, cours PADI, snorkeling et sejours sur la cote.",
+        "Decouvrez Marsa Alam et la mer Rouge avec Marsa Bubbles : plongee sur recifs, bateaux, cours PADI, snorkeling et sejours sur la cote.",
     },
     ru: {
-      title: "Marsa Babliz | Дайвинг в Красном море и поездки в Марса-Аламе",
+      title: "Marsa Bubbles | Дайвинг в Красном море и поездки в Марса-Аламе",
       description:
-        "Откройте Марса-Алам и Красное море с Marsa Babliz: дайвинг на рифах, морские суда, курсы PADI, снорклинг и отдых у моря.",
+        "Откройте Марса-Алам и Красное море с Marsa Bubbles: дайвинг на рифах, морские суда, курсы PADI, снорклинг и отдых у моря.",
     },
     ro: {
-      title: "Marsa Babliz | Scufundari la Marea Rosie & Excursii in Marsa Alam",
+      title: "Marsa Bubbles | Scufundari la Marea Rosie & Excursii in Marsa Alam",
       description:
-        "Exploreaza Marsa Alam si Marea Rosie cu Marsa Babliz: scufundari pe recif, nave maritime, cursuri PADI, snorkeling si cazari pe coasta.",
+        "Exploreaza Marsa Alam si Marea Rosie cu Marsa Bubbles: scufundari pe recif, nave maritime, cursuri PADI, snorkeling si cazari pe coasta.",
     },
     it: {
-      title: "Marsa Babliz | Immersioni nel Mar Rosso e Uscite a Marsa Alam",
+      title: "Marsa Bubbles | Immersioni nel Mar Rosso e Uscite a Marsa Alam",
       description:
-        "Scopri Marsa Alam e il Mar Rosso con Marsa Babliz: immersioni sulla barriera corallina, imbarcazioni, corsi PADI, snorkeling e soggiorni sul mare.",
+        "Scopri Marsa Alam e il Mar Rosso con Marsa Bubbles: immersioni sulla barriera corallina, imbarcazioni, corsi PADI, snorkeling e soggiorni sul mare.",
     },
   },
   about: {
     en: {
-      title: "Our Story | Marsa Babliz",
+      title: "Our Story | Marsa Bubbles",
       description:
-        "Meet Marsa Babliz and discover Red Sea ship trips, Marsa Alam diving, house reef experiences, and coastal journeys in Egypt.",
+        "Meet Marsa Bubbles and discover Red Sea ship trips, Marsa Alam diving, house reef experiences, and coastal journeys in Egypt.",
     },
     fr: {
-      title: "Notre histoire | Marsa Babliz",
+      title: "Notre histoire | Marsa Bubbles",
       description:
-        "Decouvrez Marsa Babliz : sorties en mer Rouge, plongee a Marsa Alam, experiences cotieres et voyages en Egypte.",
+        "Decouvrez Marsa Bubbles : sorties en mer Rouge, plongee a Marsa Alam, experiences cotieres et voyages en Egypte.",
     },
     ru: {
-      title: "Наша история | Marsa Babliz",
+      title: "Наша история | Marsa Bubbles",
       description:
-        "Познакомьтесь с Marsa Babliz: морские поездки по Красному морю, дайвинг в Марса-Аламе и прибрежные впечатления.",
+        "Познакомьтесь с Marsa Bubbles: морские поездки по Красному морю, дайвинг в Марса-Аламе и прибрежные впечатления.",
     },
     ro: {
-      title: "Povestea noastra | Marsa Babliz",
+      title: "Povestea noastra | Marsa Bubbles",
       description:
-        "Descopera Marsa Babliz: excursii pe Marea Rosie, scufundari in Marsa Alam si experiente de coasta in Egipt.",
+        "Descopera Marsa Bubbles: excursii pe Marea Rosie, scufundari in Marsa Alam si experiente de coasta in Egipt.",
     },
     it: {
-      title: "La nostra storia | Marsa Babliz",
+      title: "La nostra storia | Marsa Bubbles",
       description:
-        "Scopri Marsa Babliz: uscite in mare sul Mar Rosso, immersioni a Marsa Alam ed esperienze costiere in Egitto.",
+        "Scopri Marsa Bubbles: uscite in mare sul Mar Rosso, immersioni a Marsa Alam ed esperienze costiere in Egitto.",
     },
   },
   trips: {
     en: {
       title: "Red Sea Trips & Diving Excursions in Marsa Alam",
       description:
-        "Browse curated Marsa Alam boat trips, reef diving excursions, snorkeling outings, and Red Sea adventures with Marsa Babliz.",
+        "Browse curated Marsa Alam boat trips, reef diving excursions, snorkeling outings, and Red Sea adventures with Marsa Bubbles.",
     },
     fr: {
       title: "Excursions en Mer Rouge & Plongee a Marsa Alam",
       description:
-        "Explorez nos sorties en bateau a Marsa Alam, excursions de plongee, snorkeling et aventures en mer Rouge avec Marsa Babliz.",
+        "Explorez nos sorties en bateau a Marsa Alam, excursions de plongee, snorkeling et aventures en mer Rouge avec Marsa Bubbles.",
     },
     ru: {
       title: "Морские поездки и дайвинг в Марса-Аламе",
       description:
-        "Выбирайте морские прогулки, дайвинг-туры, снорклинг и приключения на Красном море в Марса-Аламе с Marsa Babliz.",
+        "Выбирайте морские прогулки, дайвинг-туры, снорклинг и приключения на Красном море в Марса-Аламе с Marsa Bubbles.",
     },
     ro: {
       title: "Excursii la Marea Rosie & Scufundari in Marsa Alam",
       description:
-        "Exploreaza excursii cu barca in Marsa Alam, scufundari pe recif, snorkeling si aventuri la Marea Rosie cu Marsa Babliz.",
+        "Exploreaza excursii cu barca in Marsa Alam, scufundari pe recif, snorkeling si aventuri la Marea Rosie cu Marsa Bubbles.",
     },
     it: {
       title: "Escursioni sul Mar Rosso & Immersioni a Marsa Alam",
       description:
-        "Scopri gite in barca a Marsa Alam, immersioni sulla barriera corallina, snorkeling e avventure sul Mar Rosso con Marsa Babliz.",
+        "Scopri gite in barca a Marsa Alam, immersioni sulla barriera corallina, snorkeling e avventure sul Mar Rosso con Marsa Bubbles.",
     },
   },
   ships: {
     en: {
       title: "Red Sea Ships & Fleet",
       description:
-        "Discover the Marsa Babliz fleet behind our Red Sea adventures. Explore vessel specifications, onboard facilities, and gallery photos.",
+        "Discover the Marsa Bubbles fleet behind our Red Sea adventures. Explore vessel specifications, onboard facilities, and gallery photos.",
     },
     fr: {
       title: "Flotte & Bateaux de la Mer Rouge",
       description:
-        "Decouvrez les bateaux de Marsa Babliz en mer Rouge, leurs equipements a bord et les photos de notre flotte.",
+        "Decouvrez les bateaux de Marsa Bubbles en mer Rouge, leurs equipements a bord et les photos de notre flotte.",
     },
     ru: {
       title: "Флот и суда Красного моря",
       description:
-        "Познакомьтесь с судами Marsa Babliz для путешествий по Красному морю, удобствами на борту и фотографиями флота.",
+        "Познакомьтесь с судами Marsa Bubbles для путешествий по Красному морю, удобствами на борту и фотографиями флота.",
     },
     ro: {
       title: "Flota & Navele Marii Rosii",
       description:
-        "Descopera navele Marsa Babliz pentru aventurile la Marea Rosie, facilitatile de la bord si fotografiile flotei.",
+        "Descopera navele Marsa Bubbles pentru aventurile la Marea Rosie, facilitatile de la bord si fotografiile flotei.",
     },
     it: {
       title: "Flotta & Imbarcazioni del Mar Rosso",
       description:
-        "Scopri le imbarcazioni Marsa Babliz per le avventure sul Mar Rosso, i servizi a bordo e le foto della flotta.",
+        "Scopri le imbarcazioni Marsa Bubbles per le avventure sul Mar Rosso, i servizi a bordo e le foto della flotta.",
     },
   },
   destinations: {
@@ -138,12 +138,12 @@ export const SEO_COPY_DISCOVERY = {
     en: {
       title: "Red Sea Experience Categories",
       description:
-        "Explore Marsa Babliz experiences by category: house reef diving, offshore boat trips, snorkeling adventures, and private sea charters.",
+        "Explore Marsa Bubbles experiences by category: house reef diving, offshore boat trips, snorkeling adventures, and private sea charters.",
     },
     fr: {
       title: "Categories d'Experiences en Mer Rouge",
       description:
-        "Explorez les experiences Marsa Babliz par categorie : plongee, sorties en mer, snorkeling et excursions privees.",
+        "Explorez les experiences Marsa Bubbles par categorie : plongee, sorties en mer, snorkeling et excursions privees.",
     },
     ru: {
       title: "Категории морских программ",
@@ -153,12 +153,12 @@ export const SEO_COPY_DISCOVERY = {
     ro: {
       title: "Categorii de Experiente",
       description:
-        "Alege experiente Marsa Babliz dupa categorie: scufundari pe recif, croaziere de o zi, snorkeling si excursii private.",
+        "Alege experiente Marsa Bubbles dupa categorie: scufundari pe recif, croaziere de o zi, snorkeling si excursii private.",
     },
     it: {
       title: "Categorie di Esperienze",
       description:
-        "Esplora le esperienze Marsa Babliz per categoria: immersioni, uscite in barca, snorkeling e tour privati sul Mar Rosso.",
+        "Esplora le esperienze Marsa Bubbles per categoria: immersioni, uscite in barca, snorkeling e tour privati sul Mar Rosso.",
     },
   },
 } as const;

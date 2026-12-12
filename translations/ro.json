@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Egypt Travel Swiss",
+    "appName": "Marsa Bubbles",
     "home": "Acasa",
     "destinations": "Destinatii",
     "trips": "Calatorii",
@@ -22,7 +22,7 @@
     "whoWeAre": {
       "eyebrow": "MAREA ROSIE, IN FELUL NOSTRU",
       "heading": "Mai aproape de Marea Rosie",
-      "para1": "Marsa Babliz aduce Marea Rosie in prim-plan: de la timpul petrecut la bordul navelor noastre pana la recifele si experientele de coasta care fac regiunea de neuitat.",
+      "para1": "Marsa Bubbles aduce Marea Rosie in prim-plan: de la timpul petrecut la bordul navelor noastre pana la recifele si experientele de coasta care fac regiunea de neuitat.",
       "para2": "Reunim excursii pe mare, scufundari, cazare si moduri de a explora litoralul, astfel incat fiecare oaspete sa isi poata crea o calatorie dupa propriile preferinte.",
       "tags": [
         "Zile pe mare",
@@ -127,7 +127,7 @@
   },
   "contact": {
     "hero": {
-      "eyebrow": "MARSA BABLIZ | MAREA ROSIE",
+      "eyebrow": "MARSA BUBBLES | MAREA ROSIE",
       "heading": "Contactati-ne la Marea Rosie",
       "description": "Planificati excursii la Marea Rosie, scufundari si aventuri pe coasta alaturi de echipa noastra din Marsa Alam.",
       "location": "Marsa Alam, Marea Rosie, Egipt",
@@ -165,7 +165,7 @@
       "unavailableMessage": "Trimiterea mesajelor nu este configurata inca. Datele de contact vor aparea aici dupa adaugare.",
       "popupBlocked": "Browserul a blocat fereastra WhatsApp. Permite ferestrele pop-up si incearca din nou.",
       "whatsappOpened": "WhatsApp s-a deschis cu mesajul tau. Trimite-l pentru a finaliza solicitarea.",
-      "inquiryTitle": "Solicitare noua pentru Marsa Babliz",
+      "inquiryTitle": "Solicitare noua pentru Marsa Bubbles",
       "notProvided": "Necompletat",
       "errorRequired": "Completati campurile obligatorii",
       "subjects": [
@@ -468,7 +468,7 @@
       "totalReviews": "Recenzii în total",
       "writeReview": "Scrie o Recenzie",
       "noReviews": "Momentan nu există recenzii",
-      "noReviewsDesc": "Fii primul călător care îți împărtășește experiența Egypt Travel Swiss cu comunitatea.",
+      "noReviewsDesc": "Fii primul călător care îți împărtășește experiența Marsa Bubbles cu comunitatea.",
       "loadError": "Recenziile nu pot fi încărcate momentan.",
       "retry": "Încearcă din nou",
       "refreshError": "Recenziile nu au putut fi actualizate. Cele încărcate anterior sunt afișate în continuare.",
@@ -768,7 +768,7 @@
     },
     "actions": {
       "chatWhatsApp": "Discutati cu Concierge pe WhatsApp",
-      "defaultInquiry": "Buna ziua Egypt Travel Swiss, tocmai am finalizat o cerere de rezervare pentru \"{title}\". Puteti confirma detaliile de sosire?"
+      "defaultInquiry": "Buna ziua Marsa Bubbles, tocmai am finalizat o cerere de rezervare pentru \"{title}\". Puteti confirma detaliile de sosire?"
     }
   },
   "transfers": {

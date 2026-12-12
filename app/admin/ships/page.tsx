@@ -1,7 +1,7 @@
 import AdminShipsPage from "@/components/adminComp/Ships/AdminShipsPage";
 
 export const metadata = {
-  title: "Ships | Marsa Babliz Admin",
+  title: "Ships | Marsa Bubbles Admin",
   description: "Manage ships, facilities, and photos.",
 };
 

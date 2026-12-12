@@ -103,7 +103,7 @@ export default function AccommodationBookingCard({
           Reserve Your Stay
         </h3>
         <p className="font-[family-name:var(--font-lato)] text-xs text-[#4c6577] mt-1">
-          Best rates guaranteed directly with Marsa Babliz Concierge.
+          Best rates guaranteed directly with Marsa Bubbles Concierge.
         </p>
       </div>
 

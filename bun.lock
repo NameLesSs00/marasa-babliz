@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "egypt-dreams",
+      "name": "marsa-bubbles",
       "dependencies": {
         "@paypal/react-paypal-js": "^10.6.1",
         "@tanstack/react-query": "^5.107.1",

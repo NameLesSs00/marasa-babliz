@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Explore Marsa Alam and the Red Sea with Marsa Babliz. Guided house reef & offshore diving, day boats & liveaboard ships, PADI courses, snorkeling trips, and coastal stays.",
+    "Explore Marsa Alam and the Red Sea with Marsa Bubbles. Guided house reef & offshore diving, day boats & liveaboard ships, PADI courses, snorkeling trips, and coastal stays.",
   keywords: [
-    "Marsa Babliz",
+    "Marsa Bubbles",
     "Marsa Alam diving",
     "Red Sea dive sites",
     "Marsa Alam sea trips",
@@ -51,22 +51,22 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/marsa-bubbles-icon.png",
+    apple: "/marsa-bubbles-apple-icon.png",
   },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: `${SITE_NAME} | Red Sea Diving, Ships & Sea Trips in Marsa Alam`,
     description:
-      "Explore Marsa Alam and the Red Sea with Marsa Babliz. Guided house reef & offshore diving, day boats & liveaboard ships, PADI courses, snorkeling trips, and coastal stays.",
+      "Explore Marsa Alam and the Red Sea with Marsa Bubbles. Guided house reef & offshore diving, day boats & liveaboard ships, PADI courses, snorkeling trips, and coastal stays.",
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} | Red Sea Diving, Ships & Sea Trips in Marsa Alam`,
     description:
-      "Explore Marsa Alam and the Red Sea with Marsa Babliz. Guided diving, Red Sea ships, PADI courses, and coastal adventures.",
+      "Explore Marsa Alam and the Red Sea with Marsa Bubbles. Guided diving, Red Sea ships, PADI courses, and coastal adventures.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

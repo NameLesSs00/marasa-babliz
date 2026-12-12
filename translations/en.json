@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Marsa Babliz",
+    "appName": "Marsa Bubbles",
     "home": "Home",
     "destinations": "Destinations",
     "trips": "Trips",
@@ -22,7 +22,7 @@
     "whoWeAre": {
       "eyebrow": "THE RED SEA, OUR WAY",
       "heading": "Closer to the Red Sea",
-      "para1": "Marsa Babliz brings the Red Sea into focus—from time aboard our ships to the reefs and coastal experiences that make this region unforgettable.",
+      "para1": "Marsa Bubbles brings the Red Sea into focus—from time aboard our ships to the reefs and coastal experiences that make this region unforgettable.",
       "para2": "We bring together sea trips, diving, stays, and ways to explore the coast, so guests can build a journey around what matters most to them.",
       "tags": [
         "Days at sea",
@@ -127,7 +127,7 @@
   },
   "contact": {
     "hero": {
-      "eyebrow": "MARSA BABLIZ | RED SEA",
+      "eyebrow": "MARSA BUBBLES | RED SEA",
       "heading": "Get in Touch Along the Red Sea",
       "description": "Plan Red Sea excursions, diving trips, and coastal adventures with our Marsa Alam team.",
       "location": "Marsa Alam, Red Sea, Egypt",
@@ -165,7 +165,7 @@
       "unavailableMessage": "Message sending is not configured yet. Contact details will appear here once they are added.",
       "popupBlocked": "Your browser blocked the WhatsApp window. Allow pop-ups and try again.",
       "whatsappOpened": "WhatsApp opened with your message. Send it there to complete your inquiry.",
-      "inquiryTitle": "New inquiry for Marsa Babliz",
+      "inquiryTitle": "New inquiry for Marsa Bubbles",
       "notProvided": "Not provided",
       "errorRequired": "Please fill in the required fields",
       "subjects": [
@@ -810,7 +810,7 @@
     },
     "actions": {
       "chatWhatsApp": "Chat with Concierge on WhatsApp",
-      "defaultInquiry": "Hello Marsa Babliz, I just completed a booking inquiry for \"{title}\". Could you please confirm my reservation details?"
+      "defaultInquiry": "Hello Marsa Bubbles, I just completed a booking inquiry for \"{title}\". Could you please confirm my reservation details?"
     }
   },
   "transfers": {

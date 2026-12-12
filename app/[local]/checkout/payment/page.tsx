@@ -13,7 +13,7 @@ export async function generateMetadata({
     locale: local,
     pathSuffix: "/checkout/payment",
     title: "Payment",
-    description: "Complete your Marsa Babliz reservation details.",
+    description: "Complete your Marsa Bubbles reservation details.",
     noIndex: true,
   });
 }

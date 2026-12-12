@@ -47,7 +47,7 @@ export default function Footer() {
             transition={homeStaggerTransition(0, 0.07)}
             className="col-span-2 md:col-span-1"
           >
-            <Link href={`/${locale}`} aria-label="Marsa Babliz home" className="inline-block transition-transform duration-200 hover:scale-[1.02]"><Image src="/logo.png" alt="Marsa Babliz" width={136} height={78} className="h-14 w-auto object-contain" /></Link>
+            <Link href={`/${locale}`} aria-label="Marsa Bubbles home" className="inline-block transition-transform duration-200 hover:scale-[1.02]"><Image src="/marsa-bubbles-logo-light.svg" alt="Marsa Bubbles" width={360} height={80} unoptimized className="h-12 w-auto object-contain" /></Link>
             <p className="mt-5 max-w-xs font-[family-name:var(--font-lato)] text-sm leading-relaxed text-[#B8CDD1]">{dictionary.footer.tagline}</p>
             {socialLinks.length > 0 && <div className="mt-5 flex gap-3">{socialLinks.map((social) => { const Icon = social.icon; return <motion.a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow us on ${social.label}`} whileHover={shouldReduce ? undefined : { y: -2, scale: 1.06 }} whileTap={shouldReduce ? undefined : { scale: 0.94 }} className="grid h-9 w-9 place-items-center rounded-full border border-[#B8CDD1]/60 text-[#B8CDD1] transition hover:border-[#e1f6fa] hover:text-[#087ea5]"><Icon className="h-4 w-4" /></motion.a>; })}</div>}
           </motion.div>
@@ -70,7 +70,7 @@ export default function Footer() {
           transition={{ duration: 0.45, delay: 0.22, ease: HOME_EASE }}
           className="mt-11 flex flex-col gap-2 border-t border-[#31515A] pt-5 font-[family-name:var(--font-lato)] text-xs text-[#B8CDD1] sm:flex-row sm:items-center sm:justify-between"
         >
-          <span>&copy; {new Date().getFullYear()} Marsa Babliz. {dictionary.footer.allRights}</span>
+          <span>&copy; {new Date().getFullYear()} Marsa Bubbles. {dictionary.footer.allRights}</span>
           <span>
             {dictionary.footer.poweredBy}{" "}
             <a
