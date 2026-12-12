@@ -71,7 +71,7 @@ export default function Navbar() {
       transition={{ duration: 0.45, ease: HOME_EASE }}
       className={headerClasses}
     >
-      <div className="mx-auto flex h-[76px] w-[calc(100%_-_36px)] max-w-[1240px] items-center justify-between gap-5 border-b border-white/20 md:w-[calc(100%_-_56px)] lg:h-[92px] xl:w-[calc(100%_-_112px)]">
+      <div className="mx-auto flex h-[76px] w-[calc(100%_-_36px)] max-w-[1240px] items-center justify-between gap-2 border-b border-white/20 sm:gap-5 md:w-[calc(100%_-_56px)] lg:h-[92px] xl:w-[calc(100%_-_112px)]">
         <Link href={`/${locale}`} aria-label="Marsa Bubbles home" className="shrink-0 transition-transform duration-200 hover:scale-[1.02]">
           <Image src="/marsa-bubbles-logo-light.svg" alt="Marsa Bubbles" width={360} height={80} priority unoptimized className="h-10 w-auto object-contain lg:h-12" />
         </Link>
@@ -94,7 +94,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <motion.div
             whileHover={shouldReduce ? undefined : { scale: 1.05 }}
             whileTap={shouldReduce ? undefined : { scale: 0.95 }}
@@ -105,7 +105,7 @@ export default function Navbar() {
                 cartItemCount === 1 ? "item" : "items"
               }`}
               title="Shopping cart"
-              className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition hover:bg-white/10"
+              className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-white transition hover:bg-white/10 sm:h-11 sm:w-11"
             >
               <FiShoppingCart className="h-5 w-5" />
               <motion.span
@@ -129,7 +129,7 @@ export default function Navbar() {
               <FiArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
-          <button type="button" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen} className="grid h-11 w-11 place-items-center rounded-lg text-white transition hover:bg-white/10 lg:hidden">
+          <button type="button" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen} className="grid h-10 w-10 place-items-center rounded-lg text-white transition hover:bg-white/10 sm:h-11 sm:w-11 lg:hidden">
             {isMenuOpen ? <FiX className="h-6 w-6" /> : <FiMenu className="h-6 w-6" />}
           </button>
         </div>
